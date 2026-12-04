@@ -6,7 +6,7 @@ import styles from './WhatsAppButton.module.css';
 
 export default function WhatsAppButton() {
     const phoneNumber = '573007543238';
-    const message = encodeURIComponent('¡Hola! Me gustaría conocer más sobre los servicios de Turbo Brand para impulsar mi negocio 🚀');
+    const message = encodeURIComponent('¡Hola! Me gustaría conocer más sobre los servicios de Turbo Brand para impulsar mi negocio');
 
     return (
         <Link

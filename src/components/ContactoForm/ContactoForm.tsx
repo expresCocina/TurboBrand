@@ -1,6 +1,9 @@
 "use client";
 import React, { useState } from 'react';
+import Link from 'next/link';
 import styles from './ContactoForm.module.css';
+
+const WHATSAPP = '573007543238';
 
 export default function ContactoForm() {
     const [step, setStep] = useState(1);
@@ -14,6 +17,7 @@ export default function ContactoForm() {
         sector: ''
     });
     const [submitted, setSubmitted] = useState(false);
+    const [waUrl, setWaUrl] = useState('');
 
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -21,7 +25,7 @@ export default function ContactoForm() {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleNext = async (e: React.FormEvent) => {
+    const handleNext = (e: React.FormEvent) => {
         e.preventDefault();
         if (step === 1) {
             // Basic validation for step 1
@@ -29,60 +33,58 @@ export default function ContactoForm() {
                 setStep(2);
             }
         } else {
-            // Submit logic with dual tracking
+            // El envío a /api/leads/web-form no existe en el proyecto (respondía 404 y el formulario
+            // mostraba error). La solicitud sale por WhatsApp con los datos ya escritos, que es la
+            // vía que hoy sí le llega al equipo.
             setIsSubmitting(true);
-            try {
-                const response = await fetch('/api/leads/web-form', {
+            const lines = [
+                '¡Hola Turbo Brand! Quiero hablar de negocios. Estos son mis datos:',
+                `Nombre: ${formData.name}`,
+                `Email: ${formData.email}`,
+                `País: ${formData.country}`,
+                `Empresa: ${formData.company}`,
+                formData.role ? `Cargo: ${formData.role}` : '',
+                `Teléfono: +57 ${formData.phone}`,
+                `Sector: ${formData.sector}`,
+            ].filter(Boolean);
+            const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+            setWaUrl(url);
+
+            // Client-side Facebook Pixel tracking
+            if (typeof window !== 'undefined' && (window as any).fbq) {
+                // Generate unique event ID for deduplication
+                const eventId = `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+
+                (window as any).fbq('track', 'Lead', {
+                    content_name: 'Contact Form',
+                    content_category: 'Web Form',
+                    value: 0,
+                    currency: 'COP',
+                }, { eventID: eventId });
+
+                // Server-side CAPI tracking with same event_id for deduplication
+                fetch('/api/capi', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(formData),
-                });
-
-                if (response.ok) {
-                    const result = await response.json();
-
-                    // Client-side Facebook Pixel tracking
-                    if (typeof window !== 'undefined' && (window as any).fbq) {
-                        // Generate unique event ID for deduplication
-                        const eventId = `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-
-                        (window as any).fbq('track', 'Lead', {
+                    body: JSON.stringify({
+                        eventName: 'Lead',
+                        eventId: eventId,
+                        emails: [formData.email],
+                        phones: formData.phone ? [`+57${formData.phone}`] : undefined,
+                        sourceUrl: window.location.href,
+                        clientIp: undefined, // Will be captured server-side if needed
+                        userAgent: navigator.userAgent,
+                        customData: {
                             content_name: 'Contact Form',
                             content_category: 'Web Form',
-                            value: 0,
-                            currency: 'COP',
-                        }, { eventID: eventId });
-
-                        // Server-side CAPI tracking with same event_id for deduplication
-                        fetch('/api/capi', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                eventName: 'Lead',
-                                eventId: eventId,
-                                emails: [formData.email],
-                                phones: formData.phone ? [`+57${formData.phone}`] : undefined,
-                                sourceUrl: window.location.href,
-                                clientIp: undefined, // Will be captured server-side if needed
-                                userAgent: navigator.userAgent,
-                                customData: {
-                                    content_name: 'Contact Form',
-                                    content_category: 'Web Form',
-                                },
-                            }),
-                        }).catch(err => console.error('CAPI tracking failed:', err));
-                    }
-
-                    setSubmitted(true);
-                } else {
-                    alert('Hubo un error al enviar el formulario. Intenta de nuevo.');
-                }
-            } catch (error) {
-                console.error('Error submitting form:', error);
-                alert('Error de conexión.');
-            } finally {
-                setIsSubmitting(false);
+                        },
+                    }),
+                }).catch(err => console.error('CAPI tracking failed:', err));
             }
+
+            setSubmitted(true);
+            setIsSubmitting(false);
         }
     };
 
@@ -90,7 +92,14 @@ export default function ContactoForm() {
         return (
             <div className={`container ${styles.section} ${styles.successContainer}`}>
                 <h2>¡Gracias!</h2>
-                <p>Hemos recibido tus datos correctamente. Nuestro equipo se pondrá en contacto contigo pronto.</p>
+                <p>
+                    Abrimos WhatsApp con tus datos ya escritos: envía el mensaje y nuestro equipo se pondrá en
+                    contacto contigo pronto.
+                </p>
+                <p className={styles.successLinks}>
+                    <a href={waUrl} target="_blank" rel="noopener noreferrer">Abrir WhatsApp de nuevo</a>
+                    <Link href="/agenda">Agendar Reunión</Link>
+                </p>
             </div>
         );
     }

@@ -2,7 +2,8 @@
   position: relative;
   min-height: 85vh;
   overflow: hidden;
-  background: var(--bg);
+  /* --sec-bg: la portada lo vuelve transparente para dejar ver la película de fondo */
+  background: var(--sec-bg, var(--bg));
   --zigzag-color: var(--bg);
   /* Contiene los repaints dentro de esta sección */
   contain: layout style;
@@ -47,12 +48,13 @@
   z-index: 2;
   pointer-events: none;
 
-  /* Oscurece de forma natural SIN recuadro */
-  background: linear-gradient(to right,
+  /* Oscurece de forma natural SIN recuadro.
+     Con la película de fondo, la sombra de lectura la pone la película (--hero-overlay: none). */
+  background: var(--hero-overlay, linear-gradient(to right,
       rgba(0, 0, 0, 0.85) 0%,
       rgba(0, 0, 0, 0.55) 35%,
       rgba(0, 0, 0, 0.25) 60%,
-      rgba(0, 0, 0, 0.15) 100%);
+      rgba(0, 0, 0, 0.15) 100%));
 }
 
 
@@ -129,26 +131,17 @@
   height: 56px;
 }
 
+/* Con la película de fondo el zigzag se vuelve translúcido para no cortar la imagen. */
+.divider svg path {
+  fill: var(--zigzag-fill, #484343);
+}
+
 
 
 .typewriter {
   color: var(--brand);
   position: relative;
   display: inline-block;
-}
-
-.typewriter::after {
-  content: '|';
-  position: absolute;
-  right: -10px;
-  color: var(--brand);
-  font-weight: 200;
-  animation: blink 1s step-end infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
 }
 
 /* Texto SSR oculto visualmente para SEO (solo lo leen crawlers y lectores de pantalla) */

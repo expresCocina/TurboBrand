@@ -48,7 +48,7 @@ export default function Footer() {
                 </div>
 
                 <div className={styles.madeBy}>
-                    Hecho con ❤️ por{' '}
+                    Hecho por{' '}
                     <Link
                         href="https://wa.me/573007543238"
                         target="_blank"

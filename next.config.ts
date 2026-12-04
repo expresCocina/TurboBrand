@@ -45,6 +45,12 @@ const nextConfig: NextConfig = {
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
     ];
 
+    // En desarrollo los archivos no llevan hash en el nombre: con caché "immutable" el navegador
+    // se queda con versiones viejas y la página entra en un bucle de recargas. Producción no cambia.
+    if (process.env.NODE_ENV !== 'production') {
+      return [{ source: '/(.*)', headers: securityHeaders }];
+    }
+
     return [
       // Assets estáticos del build — inmutables (hash en nombre)
       { source: '/_next/static/:path*', headers: longCache },

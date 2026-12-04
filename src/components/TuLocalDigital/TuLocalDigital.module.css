@@ -1,19 +1,9 @@
 .section {
     padding: 8rem 0;
-    background: var(--bg);
+    background: var(--sec-bg, var(--bg));
     color: var(--white);
     position: relative;
     overflow: hidden;
-}
-
-.section::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 10% 20%, rgba(158, 0, 96, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 90% 80%, rgba(0, 255, 136, 0.1) 0%, transparent 50%);
-    pointer-events: none;
 }
 
 /* Hero Statement */
@@ -31,16 +21,11 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: linear-gradient(135deg, rgba(158, 0, 96, 0.2), rgba(0, 255, 136, 0.2));
-    border: 1px solid rgba(0, 255, 136, 0.5);
-    padding: 0.5rem 1.25rem;
-    border-radius: 50px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: #00ff88;
-    margin-bottom: 2rem;
-    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1.5rem;
 }
 
 .mainTitle {
@@ -48,16 +33,38 @@
     margin-bottom: 1.5rem;
     line-height: 1.2;
     font-weight: 800;
-    background: linear-gradient(135deg, #fff 0%, #00ff88 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--white);
+    text-wrap: balance;
 }
 
+/* El magenta de la marca, aclarado lo justo para leerse como texto sobre fondo oscuro. */
 .highlight {
-    color: #9E0060;
-    -webkit-text-fill-color: #9E0060;
-    text-shadow: 0 0 30px rgba(158, 0, 96, 0.5);
+    color: #e0218a;
+}
+
+/* Exclusividad: una frase destacada entre los pasos y el mapa. */
+.exclusivity {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.5rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.exclusivity h3 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+}
+
+.exclusivity p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .heroSubtitle {
@@ -242,9 +249,9 @@
 }
 
 .mapIcon {
-    color: #00ff88;
-    margin-bottom: 1rem;
-    filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.5));
+    display: block;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0 auto 1rem;
 }
 
 .mapIntro h3 {
@@ -289,8 +296,7 @@
     text-align: center;
     margin-top: 2rem;
     font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.6);
-    font-style: italic;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .ctaWrapper {
@@ -304,13 +310,12 @@
     font-size: 1.1rem;
     font-weight: bold;
     border-radius: var(--radius-sm);
-    transition: transform 0.2s;
+    transition: filter 0.16s ease;
     display: inline-block;
 }
 
 .cta:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(158, 0, 96, 0.4);
+    filter: brightness(1.12);
 }
 
 @media (max-width: 1024px) {
@@ -333,8 +338,15 @@
     }
 
     .badge {
-        font-size: 0.7rem;
-        padding: 0.4rem 1rem;
+        font-size: 0.72rem;
+    }
+
+    .exclusivity h3 {
+        font-size: 1.4rem;
+    }
+
+    .exclusivity p {
+        font-size: 1rem;
     }
 
     .mainTitle {

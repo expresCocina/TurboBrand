@@ -1,0 +1,118 @@
+/* Página de Turbi — base.
+   Misma tipografía (Outfit) y mismo magenta (--brand) que el resto del sitio; superficies planas,
+   sin brillos ni adornos. Detrás va la foto fija con profundidad (film.css) y encima el contenido.
+   Todo cuelga de .cine, que solo envuelve /turbi. */
+
+html:has(.cine) { scroll-behavior: smooth; }
+html:has(.cine), body:has(.cine) { background: #0e0c10; }
+
+.cine {
+  --bg: #0e0c10;
+  --fg: #ffffff;
+  --fg-2: rgba(255, 255, 255, 0.74);
+  --line: rgba(255, 255, 255, 0.14);
+  --mag: var(--brand, #9E0060);     /* botones y fondos de marca */
+  --accent: #e0218a;                /* la misma marca, aclarada para leerse como texto sobre oscuro */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad: 1.5rem;
+  --wrap: 72rem;                    /* mismo ancho útil que .container del sitio */
+  --top-h: var(--header-height, 80px);
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.cine h1, .cine h2, .cine h3, .cine h4 { font-family: inherit; color: inherit; }
+.cine ::selection { background: var(--mag); color: #fff; }
+.cine :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 2px; }
+
+.cine .wrap { width: min(100% - 2 * var(--pad), var(--wrap)); margin-inline: auto; }
+
+/* ---------- Portada ---------- */
+.cine .cine-main { position: relative; z-index: 1; }
+.cine .scene { position: relative; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; }
+.cine .scene__in { padding-block: calc(var(--top-h) + 2rem) 4rem; }
+.cine .col { max-width: 39rem; }
+
+/* ---------- Tipografía (las mismas medidas que el hero del sitio) ---------- */
+.cine .eyebrow {
+  margin-bottom: 14px;
+  font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7);
+}
+.cine .title { font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 800; line-height: 1.1; text-wrap: balance; }
+.cine .title--xl { font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1.05; }
+.cine .title--long { font-size: clamp(1.7rem, 2.8vw, 2.5rem); }
+.cine .title em { font-style: normal; color: var(--accent); }
+.cine .ln, .cine .ln > span { display: block; }
+
+.cine .lede {
+  margin-top: 1.25rem; max-width: 56ch;
+  font-size: 1.1rem; line-height: 1.6; color: rgba(255, 255, 255, 0.82); text-wrap: pretty;
+}
+.cine .lede strong { color: var(--fg); font-weight: 700; }
+.cine .fact {
+  margin-top: 1.75rem; padding-top: 1.1rem; border-top: 1px solid var(--line); max-width: 40rem;
+  font-size: 0.875rem; color: var(--fg-2);
+}
+.cine .fact b { display: block; margin-bottom: 0.3rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg); }
+.cine .tag { display: block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); }
+
+/* ---------- Botones (como el botón "Contacto" del menú) ---------- */
+.cine .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin-top: 2rem; }
+.cine .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 52px; padding: 0.9rem 1.9rem;
+  border: 1px solid transparent; border-radius: 999px;
+  font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.15; text-align: center;
+  color: var(--fg); text-decoration: none; cursor: pointer;
+  transition: filter 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+.cine .btn--solid { background: var(--mag); border-color: rgba(158, 0, 96, 0.85); color: #fff; }
+.cine .btn--ghost { border-color: rgba(255, 255, 255, 0.28); background: transparent; }
+.cine .btn--sm { min-height: 44px; padding: 0.6rem 1.3rem; font-size: 0.9rem; }
+.cine .btn__i { flex: none; width: 1.1rem; height: 1.1rem; }
+@media (hover: hover) and (pointer: fine) {
+  .cine .btn--solid:hover { filter: brightness(1.12); }
+  .cine .btn--ghost:hover { border-color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.06); }
+}
+
+.cine .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.24em; transition: color 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .cine .link:hover { color: var(--accent); } }
+
+/* ---------- Pestañas ---------- */
+.cine .tabs__btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: transparent;
+  font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--fg); cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.cine .tabs__btn[aria-selected="true"] { background: #fff; border-color: #fff; color: #141414; }
+
+/* ---------- Entradas ----------
+   Cada sección aparece una vez, con un fundido corto, al llegar a ella. La portada no se anima.
+   Solo se oculta lo pendiente cuando el script ya está observando (.is-ready): si el script
+   fallara o no hubiera JavaScript, todo el contenido queda a la vista. */
+.cine.is-ready [data-reveal]:not(.is-in) .rise,
+.cine.is-ready [data-reveal]:not(.is-in) .ln > span { opacity: 0; transform: translateY(12px); }
+.cine [data-reveal].is-in .rise,
+.cine [data-reveal].is-in .ln > span {
+  transition: opacity 450ms ease, transform 450ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 40ms);
+}
+
+/* ---------- Tablet y móvil ---------- */
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .cine .scene { align-items: flex-start; }
+  .cine .scene__in { padding-block: calc(var(--top-h) + 1.5rem) 3.5rem; }
+  .cine .actions .btn { flex: 1 1 14rem; }
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html:has(.cine) { scroll-behavior: auto; }
+  .cine *, .cine *::before, .cine *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation: none !important; }
+}

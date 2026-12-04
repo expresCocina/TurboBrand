@@ -5,10 +5,7 @@
  * Si Hero fuera Client Component, el browser tendría que
  * descargar + ejecutar JS antes de mostrarlo → LCP alto.
  * Como Server Component, el <h1> está en el HTML inicial → LCP rápido.
- *
- * La animación del cursor (typewriter::after) es puro CSS → no necesita JS.
  */
-import Image from "next/image";
 import styles from "./Hero.module.css";
 import HeroCards from "../HeroCards/HeroCards";
 
@@ -16,22 +13,10 @@ export default function Hero() {
     return (
         <section id="home" className={styles.hero}>
             {/*
-              Imagen de fondo solo en desktop (≥769px).
-              En móvil el nodo no se renderiza → no se descarga la imagen.
-              Esto elimina el LCP image de 192KB en móvil.
+              El fondo del hero es la primera toma de la película (el personaje mirando Medellín
+              de noche, con profundidad): la pinta la capa .film de la portada, detrás de esta sección.
+              Antes aquí iba la imagen /fondohero.webp.
             */}
-            <div className={`${styles.imageBackground} ${styles.desktopOnly}`}>
-                <Image
-                    src="/fondohero.webp"
-                    alt="Background Turbo Brand"
-                    fill
-                    priority
-                    fetchPriority="high"
-                    quality={75}
-                    sizes="(max-width: 768px) 0px, (max-width: 1200px) 100vw, 100vw"
-                    className={styles.heroImage}
-                />
-            </div>
             <div className={styles.overlay} />
 
             <div className={styles.container}>

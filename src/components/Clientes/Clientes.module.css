@@ -1,6 +1,6 @@
 .section {
     padding: 6rem 0;
-    background: var(--bg);
+    background: var(--sec-bg, var(--bg));
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -18,10 +18,6 @@
     margin-bottom: 1.5rem;
     color: var(--white);
     font-weight: 800;
-    background: linear-gradient(135deg, #fff 0%, #9E0060 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
 }
 
 .intro {
@@ -44,24 +40,21 @@
 }
 
 .statCard {
-    background: linear-gradient(135deg, rgba(158, 0, 96, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    background: rgba(18, 18, 20, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
     padding: 2rem 1.5rem;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
+    transition: border-color 0.2s ease;
 }
 
 .statCard:hover {
-    transform: translateY(-5px);
-    border-color: #9E0060;
-    box-shadow: 0 10px 40px rgba(158, 0, 96, 0.3);
+    border-color: rgba(255, 255, 255, 0.26);
 }
 
 .statIcon {
-    width: 40px;
-    height: 40px;
-    color: #9E0060;
+    width: 32px;
+    height: 32px;
+    color: rgba(255, 255, 255, 0.6);
     margin-bottom: 1rem;
     stroke-width: 2;
 }
@@ -91,12 +84,11 @@
 
 /* Case Study Card - Kanban style */
 .caseCard {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 20px;
+    background: rgba(18, 18, 20, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
     padding: 2rem;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    backdrop-filter: blur(10px);
+    transition: border-color 0.2s ease;
     text-align: left;
     position: relative;
     overflow: hidden;
@@ -109,26 +101,8 @@
     flex-direction: column;
 }
 
-.caseCard::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, #9E0060 0%, #ff0080 100%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.caseCard:hover::before {
-    opacity: 1;
-}
-
 .caseCard:hover {
-    transform: translateY(-8px);
-    border-color: rgba(158, 0, 96, 0.5);
-    box-shadow: 0 20px 60px rgba(158, 0, 96, 0.25);
+    border-color: rgba(255, 255, 255, 0.28);
 }
 
 /* Card Header */
@@ -153,7 +127,6 @@
     height: auto;
     max-width: 140px;
     object-fit: contain;
-    filter: brightness(1.1);
 }
 
 .companyName {
@@ -167,7 +140,9 @@
 }
 
 .industryBadge {
-    padding: 0.5rem 0.75rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.8);
     border-radius: 20px;
     font-size: 0.75rem;
     font-weight: 600;
@@ -190,7 +165,7 @@
 .sectionLabel {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #9E0060;
+    color: rgba(255, 255, 255, 0.55);
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: 0.5rem;
@@ -224,6 +199,7 @@
 .metricValue {
     font-size: 1.75rem;
     font-weight: 800;
+    color: var(--white);
     margin-bottom: 0.25rem;
     line-height: 1;
     word-break: break-word;
@@ -251,7 +227,7 @@
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background 0.2s ease, border-color 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -263,7 +239,7 @@
 
 .toggleButton:hover {
     background: rgba(255, 255, 255, 0.1);
-    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.3);
 }
 
 /* Expanded Content */
@@ -288,8 +264,7 @@
 
 /* Testimonial */
 .testimonial {
-    background: rgba(158, 0, 96, 0.1);
-    border-left: 3px solid #9E0060;
+    background: rgba(255, 255, 255, 0.05);
     padding: 1.25rem;
     border-radius: 8px;
 }
@@ -651,4 +626,30 @@
     .caseCard:hover {
         transform: none;
     }
+}
+
+/* Cifras de cada caso: se ajustan al ancho de su columna para no partirse en dos lineas,
+   y las etiquetas largas bajan de renglon en vez de cortarse con puntos suspensivos.
+   Va al final para valer en todos los anchos de pantalla. */
+.metricsGrid {
+    container-type: inline-size;
+    gap: 0.5rem;
+    padding: 1.25rem 1rem;
+}
+
+.metricsGrid .metricValue {
+    font-size: clamp(1.05rem, 8cqi, 1.75rem);
+    white-space: nowrap;
+    word-break: normal;
+}
+
+.metricsGrid .metricLabel {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    line-height: 1.3;
+    text-transform: none;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: normal;
+    text-overflow: clip;
 }

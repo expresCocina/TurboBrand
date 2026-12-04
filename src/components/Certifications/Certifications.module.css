@@ -1,5 +1,5 @@
 .certificationsSection {
-    background: var(--bg);
+    background: var(--sec-bg, var(--bg));
     padding: 4rem 0;
     position: relative;
     overflow: hidden;
@@ -12,7 +12,7 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #9E0060, transparent);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .certificationsSection::after {
@@ -22,7 +22,7 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #9E0060, transparent);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .container {
@@ -98,16 +98,14 @@
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 12px;
     padding: 20px;
-    transition: all 0.3s ease;
+    transition: background 0.2s ease, border-color 0.2s ease;
     position: relative;
     overflow: hidden;
 }
 
 .logoBox:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: #9E0060;
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(158, 0, 96, 0.3);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.32);
 }
 
 .logoImage {
@@ -118,8 +116,6 @@
 
 .logoBox:hover .logoImage {
     opacity: 1;
-    /* Solo scale en hover — compositor-safe */
-    transform: scale(1.05);
 }
 
 /* Animación de scroll infinito */

@@ -253,10 +253,7 @@ export default function Clientes() {
                                         className={styles.companyLogo}
                                     />
                                 </div>
-                                <div
-                                    className={styles.industryBadge}
-                                    style={{ backgroundColor: `${study.color}20`, color: study.color }}
-                                >
+                                <div className={styles.industryBadge}>
                                     {study.industry}
                                 </div>
                             </div>
@@ -265,7 +262,7 @@ export default function Clientes() {
                             <div className={styles.metricsGrid}>
                                 {study.results.map((result, idx) => (
                                     <div key={idx} className={styles.metric}>
-                                        <div className={styles.metricValue} style={{ color: study.color }}>
+                                        <div className={styles.metricValue}>
                                             {result.value}
                                         </div>
                                         <div className={styles.metricLabel}>{result.label}</div>
@@ -277,7 +274,6 @@ export default function Clientes() {
                             <button
                                 className={styles.toggleButton}
                                 onClick={() => toggleCard(index)}
-                                style={{ borderColor: study.color }}
                             >
                                 {expandedCards.includes(index) ? (
                                     <>

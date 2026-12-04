@@ -1,5 +1,5 @@
 .serviciosSection {
-  background: var(--bg);
+  background: var(--sec-bg, var(--bg));
   padding: 140px 0;
   color: #fff;
 }
@@ -34,48 +34,18 @@
   gap: 30px;
 }
 
-/* 🔑 TARJETA AMIGABLE */
+/* Tarjeta: blanca y quieta. Antes flotaba sola todo el tiempo. */
 .card {
   background: #ffffff;
-  border-radius: 30px;
+  border-radius: 20px;
   padding: 40px;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  animation: cardFloat 6s ease-in-out infinite;
-  will-change: transform;
-  /* GPU compositor para flotación */
-}
-
-.card:nth-child(1) {
-  animation-delay: 0s;
-}
-
-.card:nth-child(2) {
-  animation-delay: 1s;
-}
-
-.card:nth-child(3) {
-  animation-delay: 2s;
-}
-
-.card:nth-child(4) {
-  animation-delay: 0.5s;
-}
-
-.card:nth-child(5) {
-  animation-delay: 1.5s;
-}
-
-.card:nth-child(6) {
-  animation-delay: 2.5s;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
 .card:hover {
-  transform: translate(0, -15px);
-  box-shadow: 0 35px 70px rgba(158, 0, 96, 0.2);
-  /* Brillo magenta suave */
-  animation-play-state: paused;
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
 }
 
 .cardHeader {
@@ -85,14 +55,12 @@
   margin-bottom: 30px;
 }
 
-/* 🔑 ICONOS LLAMATIVOS */
 .iconContainer {
-  background: linear-gradient(135deg, #9E0060, #ff009d);
-  /* Degradado Turbo Brand */
+  background: #9E0060;
   color: #fff;
-  padding: 18px;
-  border-radius: 20px;
-  box-shadow: 0 10px 20px rgba(158, 0, 96, 0.3);
+  padding: 16px;
+  border-radius: 14px;
+  line-height: 0;
 }
 
 .cardTag {
@@ -141,27 +109,6 @@
   /* Efecto flecha se mueve */
 }
 
-/* Animación de flotación para las tarjetas */
-@keyframes cardFloat {
-
-  0%,
-  100% {
-    transform: translate(0px, 0px);
-  }
-
-  25% {
-    transform: translate(3px, -4px);
-  }
-
-  50% {
-    transform: translate(-2px, -8px);
-  }
-
-  75% {
-    transform: translate(2px, 3px);
-  }
-}
-
 /* Responsive Design */
 @media (max-width: 1024px) {
   .serviciosSection {
@@ -180,7 +127,7 @@
 @media (max-width: 768px) {
   .serviciosSection {
     padding: 80px 0;
-    background: var(--bg);
+    background: var(--sec-bg, var(--bg));
   }
 
   .title {
@@ -230,18 +177,12 @@
   }
 }
 
-/* En móvil desactivamos la flotación (reduce TBT en dispositivos lentos) */
-@media (max-width: 768px) {
-  .card {
-    animation: none;
-    will-change: auto;
-  }
-}
-
-/* Respetamos la preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   .card {
-    animation: none;
-    will-change: auto;
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
   }
 }

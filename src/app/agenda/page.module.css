@@ -1,7 +1,7 @@
 /* ─── Page Layout ──────────────────────────────────────────────────────────── */
 .page {
   min-height: 100vh;
-  background: linear-gradient(160deg, #0a0a0a 0%, #150010 50%, #0a0a0a 100%);
+  background: #141414;
   padding-top: var(--header-height, 80px);
 }
 
@@ -28,16 +28,12 @@
 
 .badge {
   display: inline-block;
-  padding: 8px 20px;
-  background: rgba(158, 0, 96, 0.15);
-  border: 1px solid rgba(158, 0, 96, 0.4);
-  border-radius: 100px;
-  color: #ff60b0;
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  margin-bottom: 24px;
-  box-shadow: 0 0 20px rgba(158, 0, 96, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
 }
 
 .heroTitle {
@@ -49,11 +45,9 @@
   letter-spacing: -0.5px;
 }
 
+/* El nombre se conserva por el marcado; ya no es un degradado. */
 .gradient {
-  background: linear-gradient(135deg, #FF0080 0%, #9E0060 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #e0218a;
 }
 
 .heroSub {
@@ -70,13 +64,10 @@
 }
 
 .formCard {
-  background: rgba(20, 20, 20, 0.6);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
+  background: #1c1c1e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
   padding: 3rem 2.5rem;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .formHeader {
@@ -186,21 +177,20 @@
 .submitBtn {
   width: 100%;
   padding: 1rem;
-  background: linear-gradient(135deg, #9E0060 0%, #FF0080 100%);
+  background: var(--brand);
   border: none;
   border-radius: 12px;
   color: #fff;
   font-size: 1.05rem;
   font-weight: 700;
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.2s;
+  transition: filter 0.2s;
   margin-top: 0.5rem;
   font-family: inherit;
 }
 
 .submitBtn:hover:not(:disabled) {
-  opacity: 0.9;
-  transform: translateY(-2px);
+  filter: brightness(1.12);
 }
 
 .submitBtn:disabled {
@@ -231,15 +221,16 @@
 }
 
 .successIcon {
-  font-size: 4rem;
-  margin-bottom: 1rem;
-  animation: pop 0.4s ease;
-}
-
-@keyframes pop {
-  0%   { transform: scale(0.5); opacity: 0; }
-  80%  { transform: scale(1.1); }
-  100% { transform: scale(1);   opacity: 1; }
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  border: 1px solid rgba(87, 201, 141, 0.5);
+  background: rgba(87, 201, 141, 0.12);
+  color: #57c98d;
 }
 
 .successState h2 {
@@ -265,18 +256,17 @@
 .whatsappBtn {
   display: inline-block;
   padding: 0.85rem 2rem;
-  background: linear-gradient(135deg, #9E0060 0%, #FF0080 100%);
+  background: var(--brand);
   color: #fff;
   text-decoration: none;
   border-radius: 10px;
   font-weight: 700;
   font-size: 1rem;
-  transition: opacity 0.2s, transform 0.2s;
+  transition: filter 0.2s;
 }
 
 .whatsappBtn:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
+  filter: brightness(1.12);
 }
 
 .newBtn {
@@ -323,9 +313,10 @@
 }
 
 .benefitIcon {
-  font-size: 1.5rem;
+  display: inline-flex;
   flex-shrink: 0;
   margin-top: 2px;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .benefitList strong {

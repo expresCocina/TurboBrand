@@ -1,0 +1,38 @@
+/* Sitio real + fondo con profundidad.
+   .rs-cine marca la portada: el fondo (.film, definido en film.css) queda fijo detrás y las
+   secciones reales van encima sin moverse de lugar. Lo único que cambia en ellas es el fondo:
+   el gris liso se vuelve transparente a través de estas variables, que cada sección lee con su
+   valor original como respaldo. Quitar la clase .rs-cine devuelve el sitio a como estaba. */
+
+.rs-cine {
+  --sec-bg: transparent;
+  --hero-overlay: none;
+  --zigzag-fill: transparent;   /* sin franja en zigzag: el hero termina en línea recta contra el recorrido de Turbi */
+  --sec-panel: linear-gradient(135deg, rgba(10, 10, 10, 0.8) 0%, rgba(26, 26, 26, 0.72) 50%, rgba(10, 10, 10, 0.8) 100%);
+}
+
+.rs-cine .film { background: #050408; }
+.rs-cine__content { position: relative; z-index: 1; }
+
+/* Sombras de lectura.
+   Hero: oscuro a la izquierda, donde van el título y las tarjetas; limpio a la derecha, donde está el personaje. */
+.rs-cine .scrim--hero {
+  opacity: 1;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.62) 34%, rgba(0, 0, 0, 0.2) 60%, rgba(0, 0, 0, 0) 80%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 74%, rgba(0, 0, 0, 0.5) 100%);
+}
+/* Resto de secciones: su contenido ocupa todo el ancho, así que el velo es parejo. */
+.rs-cine .scrim--veil {
+  background: linear-gradient(180deg, rgba(14, 12, 16, 0.82) 0%, rgba(14, 12, 16, 0.72) 50%, rgba(14, 12, 16, 0.82) 100%);
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  /* En móvil el texto del hero va centrado encima de la toma. */
+  .rs-cine .scrim--hero {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.74) 0%, rgba(0, 0, 0, 0.54) 50%, rgba(0, 0, 0, 0.78) 100%);
+  }
+  .rs-cine .scrim--veil {
+    background: rgba(14, 12, 16, 0.84);
+  }
+}

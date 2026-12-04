@@ -19,6 +19,7 @@ export default function Navbar() {
       { label: "Servicios", href: "#servicios" },
       { label: "Clientes", href: "#clientes" },
       { label: "Tu Local Digital", href: "#tu-local-digital" },
+      { label: "Turbi", href: "/turbi" },
       { label: "Agendar Reunión", href: "/agenda" },
     ],
     []
@@ -233,7 +234,7 @@ export default function Navbar() {
                   borderRadius: '12px',
                   fontSize: '1.1rem',
                   fontWeight: 600,
-                  background: 'linear-gradient(135deg, #9E0060 0%, #FF0080 100%)',
+                  background: '#9E0060',
                   textAlign: 'center',
                   marginTop: '16px'
                 }}

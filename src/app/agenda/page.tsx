@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import { Target, TrendingUp, BadgeCheck, MessageCircle, Check } from "lucide-react";
 import styles from "./page.module.css";
 
 const MEETING_TYPES = [
@@ -139,7 +140,7 @@ export default function AgendaPage() {
         {/* Left Column: Hero + Info */}
         <section className={styles.leftCol}>
           <div className={styles.heroContent}>
-            <span className={styles.badge}>📅 Agenda tu reunión</span>
+            <span className={styles.badge}>Agenda tu reunión</span>
             <h1 className={styles.heroTitle}>
               Hablemos de hacer<br />
               <span className={styles.gradient}>crecer tu marca</span>
@@ -153,28 +154,28 @@ export default function AgendaPage() {
             <h3>¿Por qué reunirte con nosotros?</h3>
             <ul className={styles.benefitList}>
               <li>
-                <span className={styles.benefitIcon}>🚀</span>
+                <span className={styles.benefitIcon} aria-hidden="true"><Target size={22} /></span>
                 <div>
                   <strong>Estrategia personalizada</strong>
                   <p>Analizamos tu negocio y te damos un plan de acción claro.</p>
                 </div>
               </li>
               <li>
-                <span className={styles.benefitIcon}>📊</span>
+                <span className={styles.benefitIcon} aria-hidden="true"><TrendingUp size={22} /></span>
                 <div>
                   <strong>Expertos en Marketing 5.0</strong>
                   <p>IA + creatividad para escalar marcas en Colombia.</p>
                 </div>
               </li>
               <li>
-                <span className={styles.benefitIcon}>🎯</span>
+                <span className={styles.benefitIcon} aria-hidden="true"><BadgeCheck size={22} /></span>
                 <div>
                   <strong>Resultados comprobados</strong>
                   <p>Clientes con crecimiento real en ventas y reconocimiento.</p>
                 </div>
               </li>
               <li>
-                <span className={styles.benefitIcon}>💬</span>
+                <span className={styles.benefitIcon} aria-hidden="true"><MessageCircle size={22} /></span>
                 <div>
                   <strong>Sin compromisos</strong>
                   <p>La primera sesión es completamente gratuita.</p>
@@ -189,7 +190,7 @@ export default function AgendaPage() {
           <div className={styles.formCard}>
             {success ? (
               <div className={styles.successState}>
-                <div className={styles.successIcon}>🎉</div>
+                <div className={styles.successIcon} aria-hidden="true"><Check size={28} /></div>
                 <h2>¡Reunión agendada exitosamente!</h2>
                 <p>
                   Recibirás un correo de confirmación con los detalles de tu cita.
@@ -202,7 +203,7 @@ export default function AgendaPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    📲 Contactar por WhatsApp
+                    Contactar por WhatsApp
                   </a>
                   <button
                     className={styles.newBtn}
@@ -221,7 +222,7 @@ export default function AgendaPage() {
 
                 {apiError && (
                   <div className={styles.apiError}>
-                    ⚠️ {apiError}
+                    {apiError}
                   </div>
                 )}
 
@@ -366,7 +367,7 @@ export default function AgendaPage() {
                     {loading ? (
                       <span className={styles.spinner}>Agendando...</span>
                     ) : (
-                      "📅 Agendar Reunión"
+                      "Agendar Reunión"
                     )}
                   </button>
                 </form>

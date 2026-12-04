@@ -134,13 +134,21 @@ export default function RootLayout({
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://connect.facebook.net" crossOrigin="anonymous" />
 
-        {/* Preload imagen hero SOLO en desktop — reduce LCP desktop */}
+        {/* Preload del fondo del hero (primera toma de la película): versión grande en escritorio,
+            versión liviana en móvil. Mismas condiciones que usa film.css. Antes: /fondohero.webp. */}
         <link
           rel="preload"
           as="image"
-          href="/fondohero.webp"
+          href="/cine/s1.webp"
           type="image/webp"
-          media="(min-width: 769px)"
+          media="(min-width: 901px) and (min-aspect-ratio: 1/1)"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/cine/s1-m.webp"
+          type="image/webp"
+          media="(max-width: 900px), (max-aspect-ratio: 1/1)"
         />
 
         {/* JSON-LD Schema */}

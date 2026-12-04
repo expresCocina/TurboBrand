@@ -40,7 +40,6 @@
   letter-spacing: 0.02em;
   color: var(--white);
   line-height: 1;
-  animation: waveMove 3s ease-in-out infinite;
   display: inline-block;
 }
 
@@ -53,33 +52,6 @@
   width: auto;
   max-height: 55px;
   object-fit: contain;
-  transition: transform 0.3s ease;
-  animation: logoWave 3s ease-in-out infinite;
-  will-change: transform;
-}
-
-.logoImage:hover {
-  transform: scale(1.05);
-  animation-play-state: paused;
-}
-
-@keyframes logoWave {
-  0%, 100% { transform: translateY(0); }
-  25% { transform: translateY(-3px); }
-  75% { transform: translateY(3px); }
-}
-
-/* Wave Animation - Moves from right to left smoothly */
-@keyframes waveMove {
-
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-
-  50% {
-    transform: translateX(-8px);
-  }
 }
 
 .links {
@@ -511,18 +483,17 @@
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, var(--brand) 0%, #c20078 100%);
+  background: var(--brand);
   color: var(--white);
   padding: 16px 24px;
   border-radius: 14px;
   font-weight: 700;
   font-size: 1.1rem;
   border: 1px solid rgba(158, 0, 96, 0.5);
-  transition: all 0.3s ease;
+  transition: filter 0.2s ease;
   opacity: 0;
   transform: translateY(20px);
   animation: slideInFromBottom 0.4s ease forwards;
-  box-shadow: 0 4px 20px rgba(158, 0, 96, 0.3);
 }
 
 .mobileOpen .mobileCta {
@@ -531,8 +502,7 @@
 }
 
 .mobileCta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 30px rgba(158, 0, 96, 0.5);
+  filter: brightness(1.12);
 }
 
 @keyframes slideInFromRight {

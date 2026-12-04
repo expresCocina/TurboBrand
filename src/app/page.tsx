@@ -1,6 +1,11 @@
+import type { CSSProperties } from 'react';
 import dynamic from 'next/dynamic';
 import Hero from '@/components/Hero/Hero';
 import SectionWrapper from '@/components/SectionWrapper/SectionWrapper';
+import TurbiStory from '@/components/TurbiStory/TurbiStory';
+import CineRuntime from '@/components/cine/CineRuntime';
+import '@/components/cine/film.css';
+import '@/components/cine/site-film.css';
 
 /*
  * Hero: Server Component — el h1 (LCP móvil) está en el HTML inicial.
@@ -27,29 +32,90 @@ const ContactoForm = dynamic(() => import('@/components/ContactoForm/ContactoFor
     loading: () => <div style={{ minHeight: '500px' }} aria-hidden="true" />,
 });
 
+/*
+ * Fondo: una foto por bloque de la portada, en el mismo orden que los <div data-scene> de abajo.
+ * Cada foto trae su mapa de profundidad (el personaje y la ciudad se mueven a distinta velocidad
+ * con el mouse y el scroll) y su sombra de lectura: "hero" deja limpio el lado derecho, donde va
+ * el personaje; "veil" es un velo parejo para el contenido a todo el ancho.
+ * "delay" retrasa el cambio de foto (en alturas de pantalla): el recorrido de Turbi empieza con
+ * capítulos de color opaco, así que su foto entra cuando ya tapan toda la pantalla.
+ */
+const SHOTS = [
+    { file: 's1', pos: '74 50', kind: 'std', scrim: 'hero', delay: 0 },        // Hero
+    { file: 'turbi-bg', pos: '40 62', kind: 'std', scrim: 'hero', delay: 1 },  // Recorrido de Turbi (se ve en su cierre)
+    { file: 's2', pos: '76 40', kind: 'std', scrim: 'veil', delay: 0 },        // Quiénes somos + certificaciones
+    { file: 's3', pos: '80 45', kind: 'std', scrim: 'veil', delay: 0 },        // Servicios
+    { file: 's4', pos: '76 55', kind: 'std', scrim: 'veil', delay: 0 },        // Casos de éxito
+    { file: 's5', pos: '88 55', kind: 'std', scrim: 'veil', delay: 0 },        // Tu Local Digital
+    { file: 's6', pos: '50 0', kind: 'center', scrim: 'veil', delay: 0 },      // Contacto
+];
+
 export default function Home() {
     return (
-        <main>
-            {/* Hero: Server Component — h1 en HTML inicial → LCP rápido en móvil */}
-            <Hero />
+        <main className="rs-cine">
+            <div className="film" aria-hidden="true">
+                {SHOTS.map((s, i) => (
+                    <div
+                        key={s.file}
+                        className={`shot${i === 0 ? ' shot--1' : ''}${s.kind === 'center' ? ' shot--center' : ''}`}
+                        data-src={`/cine/${s.file}.webp`}
+                        data-src-m={`/cine/${s.file}-m.webp`}
+                        data-depth={`/cine/${s.file}-depth.webp`}
+                        data-kind={s.kind}
+                        data-scrim={s.scrim}
+                        data-delay={s.delay}
+                        data-pos={s.pos}
+                        style={{ '--pos': s.pos.replace(' ', '% ') + '%' } as CSSProperties}
+                    />
+                ))}
+                <canvas className="film__gl" />
+                <div className="scrim scrim--hero" />
+                <div className="scrim scrim--veil" />
+                <div className="film__grain" />
+                <div className="film__vignette" />
+            </div>
 
-            <SectionWrapper id="nosotros">
-                <Nosotros />
-            </SectionWrapper>
+            <div className="rs-cine__content">
+                {/* Hero: Server Component — h1 en HTML inicial → LCP rápido en móvil */}
+                <div data-scene>
+                    <Hero />
+                </div>
 
-            <Certifications />
+                {/* Recorrido de Turbi: el personaje queda fijo y cambia de traje capítulo a capítulo. */}
+                <div data-scene>
+                    <TurbiStory />
+                </div>
 
-            <SectionWrapper id="servicios">
-                <Servicios />
-            </SectionWrapper>
+                <div data-scene>
+                    <SectionWrapper id="nosotros">
+                        <Nosotros />
+                    </SectionWrapper>
 
-            <Clientes />
+                    <Certifications />
+                </div>
 
-            <TuLocalDigital />
+                <div data-scene>
+                    <SectionWrapper id="servicios">
+                        <Servicios />
+                    </SectionWrapper>
+                </div>
 
-            <SectionWrapper id="contacto">
-                <ContactoForm />
-            </SectionWrapper>
+                <div data-scene>
+                    <Clientes />
+                </div>
+
+                <div data-scene>
+                    <TuLocalDigital />
+                </div>
+
+                <div data-scene>
+                    <SectionWrapper id="contacto">
+                        <ContactoForm />
+                    </SectionWrapper>
+                </div>
+            </div>
+
+            <CineRuntime />
         </main>
     );
 }

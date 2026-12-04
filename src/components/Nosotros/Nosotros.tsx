@@ -9,15 +9,6 @@ export default function Nosotros() {
 
     return (
         <section className={styles.nosotrosSection} id="nosotros">
-            {/* Elementos decorativos animados en el fondo */}
-            <div className={styles.backgroundShapes}>
-                <div className={styles.shape1}></div>
-                <div className={styles.shape2}></div>
-                <div className={styles.shape3}></div>
-                <div className={styles.shape4}></div>
-                <div className={styles.shape5}></div>
-            </div>
-
             <div className={styles.nosotrosContainer}>
                 <div className={styles.nosotrosHeader}>
                     <h2 className={styles.nosotrosTitle}>¿Quiénes Somos?</h2>

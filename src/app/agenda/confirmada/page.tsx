@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Check, X } from "lucide-react";
 
 function ConfirmedContent() {
   const params = useSearchParams();
@@ -25,13 +26,13 @@ function ConfirmedContent() {
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
-      background: "linear-gradient(160deg, #0a0a0a 0%, #150010 50%, #0a0a0a 100%)",
+      background: "#141414",
       padding: "2rem",
       fontFamily: "var(--font-outfit), sans-serif",
     }}>
       <div style={{
-        background: "rgba(255,255,255,0.04)",
-        border: `1px solid ${isError ? "rgba(255,80,80,0.25)" : "rgba(0,255,136,0.2)"}`,
+        background: "#1c1c1e",
+        border: "1px solid rgba(255,255,255,0.1)",
         borderRadius: "20px",
         padding: "3rem 2.5rem",
         maxWidth: "480px",
@@ -41,8 +42,19 @@ function ConfirmedContent() {
         transform: show ? "translateY(0)" : "translateY(20px)",
         transition: "opacity 0.4s ease, transform 0.4s ease",
       }}>
-        <div style={{ fontSize: "3.5rem", marginBottom: "1.25rem" }}>
-          {isError ? "❌" : "✅"}
+        <div aria-hidden="true" style={{
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: "56px",
+          height: "56px",
+          marginBottom: "1.25rem",
+          borderRadius: "50%",
+          color: isError ? "#ff8a8a" : "#57c98d",
+          background: isError ? "rgba(255,80,80,0.1)" : "rgba(87,201,141,0.12)",
+          border: `1px solid ${isError ? "rgba(255,80,80,0.4)" : "rgba(87,201,141,0.5)"}`,
+        }}>
+          {isError ? <X size={28} /> : <Check size={28} />}
         </div>
         <h1 style={{
           color: "#fff",
@@ -78,7 +90,7 @@ function ConfirmedContent() {
             style={{
               display: "inline-block",
               padding: "0.85rem 2rem",
-              background: "linear-gradient(135deg, #9E0060 0%, #FF0080 100%)",
+              background: "#9E0060",
               color: "#fff",
               textDecoration: "none",
               borderRadius: "10px",
@@ -86,7 +98,7 @@ function ConfirmedContent() {
               fontSize: "1rem",
             }}
           >
-            📲 Contactar por WhatsApp
+            Contactar por WhatsApp
           </a>
           <Link
             href="/"

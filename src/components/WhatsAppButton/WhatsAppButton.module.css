@@ -15,45 +15,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    /* Solo transform en hover — propiedad compuesta */
-    transition: transform 0.3s ease, background-color 0.3s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease;
     text-decoration: none;
 }
 
-/* Anillo de pulso: pseudo-elemento separado del botón.
-   Anima SOLO transform y opacity → compositor GPU, hilo principal libre. */
-.floatBtn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background-color: #25d366;
-    opacity: 0.7;
-    /* will-change le dice al navegador que prepare una capa de composición */
-    will-change: transform, opacity;
-    animation: pulse 2s ease-out infinite;
-    pointer-events: none;
-}
-
+/* Sin anillo que late: el botón se queda quieto. */
 .floatBtn:hover {
     background-color: #1ebe57;
-    transform: scale(1.1);
-}
-
-/* Solo transform + opacity → 100 % compositable en GPU */
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-        opacity: 0.7;
-    }
-    70% {
-        transform: scale(1.6);
-        opacity: 0;
-    }
-    100% {
-        transform: scale(1.6);
-        opacity: 0;
-    }
+    transform: scale(1.05);
 }
 
 @media (max-width: 768px) {

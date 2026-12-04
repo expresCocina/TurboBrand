@@ -1,0 +1,68 @@
+/* Fondo con profundidad y personaje en relieve.
+   Lo comparten la portada del sitio (.rs-cine) y la página de Turbi (.cine):
+   una foto fija por bloque, dibujada con profundidad (WebGL) cuando el equipo lo permite. */
+
+:is(.cine, .rs-cine) .film { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--bg); }
+:is(.cine, .rs-cine) .shot {
+  position: absolute; inset: -5%;
+  background-size: cover; background-position: var(--pos, 50% 50%);
+  background-repeat: no-repeat;
+  opacity: 0; visibility: hidden;
+  will-change: opacity, transform;
+  transform: scale(1.1);
+}
+:is(.cine, .rs-cine) .shot:first-child { opacity: 1; visibility: visible; }
+:is(.cine, .rs-cine) .shot--1 { background-image: url(/cine/s1.webp); }
+/* Foto del cierre: la caja es más alta que la pantalla para que el personaje asome abajo. */
+:is(.cine, .rs-cine) .shot--center { bottom: -66%; }
+
+/* Las mismas fotos dibujadas con profundidad (WebGL). Entran encima de las fotos planas
+   cuando están listas; si el equipo no lo soporta, quedan las fotos. */
+:is(.cine, .rs-cine) .film__gl { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 700ms ease; }
+:is(.cine, .rs-cine) .film.is-gl .film__gl { opacity: 1; }
+:is(.cine, .rs-cine) .film.is-gl-solid .shot { visibility: hidden !important; }
+
+/* Sombras de lectura: oscuro donde va el texto, limpio donde está el personaje.
+   Las de la portada del sitio (hero y velo) están en site-film.css. */
+:is(.cine, .rs-cine) .scrim { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+:is(.cine, .rs-cine) .scrim--deep {
+  opacity: 1;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.82) 36%, rgba(0, 0, 0, 0.45) 62%, rgba(0, 0, 0, 0.15) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 74%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+/* Grano fijo y muy leve: quita el aspecto plástico de las fotos y el bandeado de los degradados. */
+:is(.cine, .rs-cine) .film__grain {
+  position: absolute; inset: 0; opacity: 0.07; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:is(.cine, .rs-cine) .film__vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(130% 100% at 50% 50%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+/* ---------- Personaje en relieve (Turbi) ---------- */
+:is(.cine, .rs-cine) .relief { position: relative; width: 100%; max-width: 26rem; margin-inline: auto; aspect-ratio: 3 / 4; touch-action: pan-y; }
+:is(.cine, .rs-cine) .relief img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 400ms ease; }
+:is(.cine, .rs-cine) .relief canvas { position: absolute; inset: -12%; width: 124%; height: 124%; opacity: 0; transition: opacity 400ms ease; cursor: grab; }
+:is(.cine, .rs-cine) .relief.is-3d canvas { opacity: 1; }
+:is(.cine, .rs-cine) .relief.is-3d img { opacity: 0; }
+/* Sombra de apoyo bajo el personaje. */
+:is(.cine, .rs-cine) .relief::after {
+  content: ""; position: absolute; left: 20%; right: 20%; bottom: 1%; height: 5%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)); filter: blur(8px); pointer-events: none;
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  :is(.cine, .rs-cine) .shot--1 { background-image: url(/cine/s1-m.webp); }
+  /* En móvil el texto ocupa todo el ancho: el velo es parejo. */
+  :is(.cine, .rs-cine) .scrim--deep {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.82) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.cine, .rs-cine) .film__gl { display: none; }
+  :is(.cine, .rs-cine) .relief img, :is(.cine, .rs-cine) .relief canvas { transition: none; }
+}

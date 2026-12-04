@@ -75,29 +75,27 @@ export default function RealMedellinMap() {
     if (!isMounted || loading) {
         return (
             <div className={styles.mapPlaceholder}>
-                <div style={{ textAlign: 'center' }}>
-                    <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🗺️</div>
-                    <p>{loading ? 'Cargando zonas...' : 'Cargando mapa interactivo...'}</p>
-                </div>
+                <p>{loading ? 'Cargando zonas...' : 'Cargando mapa interactivo...'}</p>
             </div>
         );
     }
 
     const getZoneColor = (zone: ZoneData) => {
-        return zone.status === 'available' ? '#00ff88' : '#ef4444';
+        return zone.status === 'available' ? '#1f9d63' : '#d64545';
     };
 
     const getZoneFillColor = (zone: ZoneData) => {
         return zone.status === 'available'
-            ? 'rgba(0, 255, 136, 0.3)'
-            : 'rgba(239, 68, 68, 0.3)';
+            ? 'rgba(31, 157, 99, 0.3)'
+            : 'rgba(214, 69, 69, 0.3)';
     };
 
     const handleReserve = (zone: ZoneData) => {
         if (zone.status === 'available') {
-            // Aquí puedes agregar lógica para abrir modal de contacto
-            alert(`¡Reserva ${zone.name}! Redirigiendo a contacto...`);
-            // window.location.href = '#contacto';
+            // Antes era solo un aviso (alert) que no llevaba a ningún lado.
+            // Ahora abre WhatsApp con la zona ya escrita, para que la reserva llegue a alguien.
+            const text = `¡Hola Turbo Brand! Quiero reservar la zona ${zone.name} para Tu Local Digital.`;
+            window.open(`https://wa.me/573007543238?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
         }
     };
 
@@ -156,13 +154,13 @@ export default function RealMedellinMap() {
                             <div className={styles.popupContent}>
                                 <h3>{zone.name}</h3>
                                 <div className={styles.zoneType}>
-                                    {zone.type === 'comuna' ? '📍 Comuna' : '🏙️ Municipio'}
+                                    {zone.type === 'comuna' ? 'Comuna' : 'Municipio'}
                                 </div>
 
                                 {zone.status === 'available' ? (
                                     <div className={styles.available}>
                                         <div className={styles.statusBadge}>
-                                            ✅ <strong>DISPONIBLE</strong>
+                                            <strong>DISPONIBLE</strong>
                                         </div>
                                         <p className={styles.statusText}>
                                             Esta zona está disponible para tu negocio.
@@ -178,7 +176,7 @@ export default function RealMedellinMap() {
                                 ) : (
                                     <div className={styles.occupied}>
                                         <div className={styles.statusBadge}>
-                                            🔒 <strong>OCUPADA</strong>
+                                            <strong>OCUPADA</strong>
                                         </div>
                                         <p className={styles.statusText}>
                                             Esta zona ya tiene un negocio activo.

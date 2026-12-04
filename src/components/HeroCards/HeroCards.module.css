@@ -2,9 +2,8 @@
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 24px;
-  /* 🔑 BAJAR LAS TARJETAS: Ajusta este valor si las quieres aún más abajo */
   margin-top: 80px;
-  /* 🔑 ACHICAR EL ANCHO TOTAL: Evita que se estiren de lado a lado */
+  /* Ancho máximo: evita que se estiren de lado a lado */
   max-width: 850px;
   align-items: stretch;
 }
@@ -27,28 +26,24 @@
 /* Card base */
 .card {
   height: 100%;
-  /* 🔑 ACHICAR ALTURA: Antes era 190px */
   min-height: 145px;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  /* Fondo oscuro liso: sin vidrio esmerilado */
+  background: rgba(12, 12, 14, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 18px;
-  /* 🔑 ACHICAR ESPACIO INTERNO */
   padding: 22px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.3s ease;
+  transition: border-color 0.2s ease;
 }
 
 .card:hover {
-  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .card h3 {
   margin: 0;
-  /* 🔑 ACHICAR LETRA TITULO */
   font-size: 0.95rem;
   line-height: 1.3;
   color: #fff;
@@ -58,7 +53,6 @@
 /* Tag */
 .tag {
   display: block;
-  /* 🔑 ACHICAR LETRA TAG */
   font-size: 0.6rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -68,10 +62,13 @@
 
 /* Card destacada con color del Manual de Marca - MÁS OSCURO */
 .highlight {
-  /* Código de color más oscuro y profundo */
-  background: linear-gradient(135deg, #700044, #4a002e);
-  border: none;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  /* El magenta de la marca, en su tono más oscuro */
+  background: #650040;
+  border: 1px solid #650040;
+}
+
+.highlight:hover {
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 /* Responsive */

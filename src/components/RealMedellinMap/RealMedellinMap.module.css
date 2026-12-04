@@ -2,12 +2,9 @@
     position: relative;
     width: 100%;
     height: 600px;
-    border-radius: 20px;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.5),
-        0 0 40px rgba(0, 255, 136, 0.2);
-    border: 2px solid rgba(0, 255, 136, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 /* Reduce height on mobile for better performance */
@@ -29,10 +26,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--bg);
-    border-radius: 20px;
-    color: #00ff88;
-    font-size: 1.2rem;
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
 }
 
 .leafletMap {
@@ -42,26 +40,24 @@
 }
 
 /* Custom Popup Styles */
-:global(.leaflet-popup-content-wrapper) {
-    background: rgba(10, 10, 10, 0.95) !important;
-    border: 2px solid #00ff88 !important;
+.mapWrapper :global(.leaflet-popup-content-wrapper) {
+    background: #17171a !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
     border-radius: 12px !important;
-    box-shadow: 0 10px 40px rgba(0, 255, 136, 0.3) !important;
-    backdrop-filter: blur(10px) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
 }
 
-:global(.leaflet-popup-tip) {
-    background: rgba(10, 10, 10, 0.95) !important;
-    border: 2px solid #00ff88 !important;
+.mapWrapper :global(.leaflet-popup-tip) {
+    background: #17171a !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
 }
 
-:global(.leaflet-popup-close-button) {
-    color: #00ff88 !important;
-    font-size: 24px !important;
-    font-weight: bold !important;
+.mapWrapper :global(.leaflet-popup-close-button) {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 22px !important;
 }
 
-:global(.leaflet-popup-close-button):hover {
+.mapWrapper :global(.leaflet-popup-close-button):hover {
     color: #fff !important;
 }
 
@@ -73,7 +69,7 @@
 .popupContent h3 {
     margin: 0 0 0.75rem 0;
     font-size: 1.1rem;
-    color: #00ff88;
+    color: #ffffff;
     font-weight: 700;
 }
 
@@ -93,15 +89,15 @@
 }
 
 .available .statusBadge {
-    background: rgba(0, 255, 136, 0.2);
-    border: 1px solid #00ff88;
-    color: #00ff88;
+    background: rgba(87, 201, 141, 0.12);
+    border: 1px solid rgba(87, 201, 141, 0.5);
+    color: #57c98d;
 }
 
 .occupied .statusBadge {
-    background: rgba(158, 0, 96, 0.2);
-    border: 1px solid #9E0060;
-    color: #ff6b9d;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .statusText {
@@ -124,22 +120,19 @@
 .reserveBtn {
     width: 100%;
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
-    color: #000;
+    background: var(--brand);
+    color: #ffffff;
     border: none;
     border-radius: 8px;
     font-weight: 700;
     font-size: 0.9rem;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: filter 0.16s ease;
     margin-top: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
 }
 
 .reserveBtn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 255, 136, 0.4);
+    filter: brightness(1.12);
 }
 
 /* Info Panel */
@@ -149,12 +142,11 @@
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
-    background: rgba(10, 10, 10, 0.95);
-    border: 2px solid rgba(0, 255, 136, 0.5);
+    background: rgba(18, 18, 20, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 12px;
     padding: 1rem 2rem;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .stats {
@@ -173,7 +165,7 @@
 .statNumber {
     font-size: 2rem;
     font-weight: 800;
-    color: #00ff88;
+    color: #ffffff;
     line-height: 1;
 }
 

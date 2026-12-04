@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import styles from './TuLocalDigital.module.css';
 import kanbanStyles from './KanbanCards.module.css';
 import Link from 'next/link';
-import { MapPin, Zap, Gift } from 'lucide-react';
+import { MapPin, Gift } from 'lucide-react';
 
 // Lazy load the map component
 const RealMedellinMap = dynamic(
@@ -18,16 +18,13 @@ const RealMedellinMap = dynamic(
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)',
-                borderRadius: '20px',
-                color: '#00ff88',
-                fontSize: '1.2rem',
-                border: '2px solid rgba(0, 255, 136, 0.3)'
+                background: '#141414',
+                borderRadius: '16px',
+                color: 'rgba(255, 255, 255, 0.7)',
+                fontSize: '1rem',
+                border: '1px solid rgba(255, 255, 255, 0.12)'
             }}>
-                <div style={{ textAlign: 'center' }}>
-                    <div style={{ marginBottom: '1rem', fontSize: '2rem' }}>🗺️</div>
-                    <div>Cargando mapa interactivo...</div>
-                </div>
+                Cargando mapa interactivo...
             </div>
         )
     }
@@ -40,7 +37,6 @@ export default function TuLocalDigital() {
                 {/* Hero Statement */}
                 <div className={styles.heroStatement}>
                     <div className={styles.badge}>
-                        <Zap size={16} />
                         <span>SERVICIO EXCLUSIVO</span>
                     </div>
                     <h2 className={styles.mainTitle}>
@@ -172,21 +168,21 @@ export default function TuLocalDigital() {
 
                                 <div className={kanbanStyles.cardFeatures}>
                                     <div className={kanbanStyles.feature}>
-                                        <span className={kanbanStyles.featureIcon}>🎁</span>
+                                        <span className={kanbanStyles.featureIcon}>✓</span>
                                         <span>Video UGC profesional</span>
                                     </div>
                                     <div className={kanbanStyles.feature}>
-                                        <span className={kanbanStyles.featureIcon}>🎁</span>
+                                        <span className={kanbanStyles.featureIcon}>✓</span>
                                         <span>Optimizado para Meta Ads</span>
                                     </div>
                                     <div className={kanbanStyles.feature}>
-                                        <span className={kanbanStyles.featureIcon}>🎁</span>
+                                        <span className={kanbanStyles.featureIcon}>✓</span>
                                         <span>Aumenta conversión hasta 3x</span>
                                     </div>
                                 </div>
 
                                 <div className={kanbanStyles.bonusBadge}>
-                                    <Gift size={20} />
+                                    <Gift size={16} />
                                     <span>REGALO EXCLUSIVO</span>
                                 </div>
                             </div>
@@ -203,25 +199,25 @@ export default function TuLocalDigital() {
 
                 {/* Exclusivity Section */}
                 <div className={styles.exclusivity}>
-                    <h3>🔒 Exclusividad Territorial</h3>
+                    <h3>Exclusividad Territorial</h3>
                     <p><strong>Escogemos 1 negocio por rubro y zona para que tú seas el local más visible en Google y Meta.</strong></p>
                 </div>
 
                 {/* Interactive Map Section */}
                 <div className={styles.mapSection}>
                     <div className={styles.mapIntro}>
-                        <MapPin className={styles.mapIcon} size={32} />
+                        <MapPin className={styles.mapIcon} size={28} />
                         <h3>Mapa Interactivo: Medellín y Área Metropolitana</h3>
                         <p>
                             Explora las <strong>16 comunas de Medellín</strong> y los <strong>9 municipios del área metropolitana</strong>.
                             <br />
                             <span className={styles.legend}>
                                 <span className={styles.legendItem}>
-                                    <span className={styles.dot} style={{ background: '#00ff88' }}></span>
+                                    <span className={styles.dot} style={{ background: '#1f9d63' }}></span>
                                     Zona Disponible
                                 </span>
                                 <span className={styles.legendItem}>
-                                    <span className={styles.dot} style={{ background: '#ef4444' }}></span>
+                                    <span className={styles.dot} style={{ background: '#d64545' }}></span>
                                     Zona Ocupada
                                 </span>
                             </span>
@@ -231,7 +227,7 @@ export default function TuLocalDigital() {
                     <RealMedellinMap />
 
                     <p className={styles.mapNote}>
-                        💡 <strong>Haz click</strong> en cualquier zona del mapa para ver su disponibilidad y reservar tu espacio exclusivo.
+                        <strong>Haz click</strong> en cualquier zona del mapa para ver su disponibilidad y reservar tu espacio exclusivo.
                     </p>
                 </div>
 
