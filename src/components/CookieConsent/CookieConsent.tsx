@@ -14,6 +14,7 @@ import {
     type ConsentChoice,
 } from '@/lib/consent';
 import { applyConsent } from '@/lib/trackers';
+import { useI18n } from '@/contexts/LangContext';
 import styles from './CookieConsent.module.css';
 
 // En el servidor (y durante la hidratación) todavía no se sabe qué eligió el visitante.
@@ -28,6 +29,7 @@ const EVERYTHING: ConsentChoice = { analytics: true, marketing: true };
  */
 export default function CookieConsent() {
     const pathname = usePathname();
+    const { t, href } = useI18n();
     const raw = useSyncExternalStore<string | null>(subscribeConsent, consentSnapshot, serverSnapshot);
     const consent = useMemo(() => (raw ? (JSON.parse(raw) as Consent) : null), [raw]);
 
@@ -129,23 +131,25 @@ export default function CookieConsent() {
             <div className={styles.head}>
                 <h2 id="cookie-title" className={styles.title}>Cookies</h2>
                 {consent ? (
-                    <button type="button" className={styles.close} onClick={close} aria-label="Cerrar sin cambiar nada">
+                    <button type="button" className={styles.close} onClick={close} aria-label={t('Cerrar sin cambiar nada', 'Close without changing anything')}>
                         <X size={18} aria-hidden="true" />
                     </button>
                 ) : (
                     !panel && (
                         <button type="button" className={styles.configure} onClick={openPanel} aria-expanded={false}>
-                            Configurar
+                            {t('Configurar', 'Customize')}
                         </button>
                     )
                 )}
             </div>
 
             <p id="cookie-text" className={styles.text}>
-                Con tu permiso usamos cookies de Google Analytics y de Meta para medir las visitas y el resultado
-                de nuestras campañas. Si las rechazas, el sitio funciona igual.{' '}
-                <Link href="/politicas" className={styles.more}>
-                    Políticas y Términos
+                {t(
+                    'Con tu permiso usamos cookies de Google Analytics y de Meta para medir las visitas y el resultado de nuestras campañas. Si las rechazas, el sitio funciona igual.',
+                    'With your permission, we use Google Analytics and Meta cookies to measure visits and the results of our campaigns. If you decline, the site works the same.',
+                )}{' '}
+                <Link href={href('/politicas')} className={styles.more}>
+                    {t('Políticas y Términos', 'Policies and Terms')}
                 </Link>
             </p>
 
@@ -153,16 +157,16 @@ export default function CookieConsent() {
                 <ul className={styles.options}>
                     <li className={styles.option}>
                         <div>
-                            <p className={styles.optionName}>Necesarias</p>
-                            <p className={styles.optionText}>Recuerdan lo que elijas aquí. No se pueden desactivar.</p>
+                            <p className={styles.optionName}>{t('Necesarias', 'Necessary')}</p>
+                            <p className={styles.optionText}>{t('Recuerdan lo que elijas aquí. No se pueden desactivar.', "They remember what you choose here. They can't be turned off.")}</p>
                         </div>
-                        <span className={styles.always}>Siempre activas</span>
+                        <span className={styles.always}>{t('Siempre activas', 'Always on')}</span>
                     </li>
                     <li className={styles.option}>
                         <div>
-                            <p id="cookie-analytics" className={styles.optionName}>Analítica</p>
+                            <p id="cookie-analytics" className={styles.optionName}>{t('Analítica', 'Analytics')}</p>
                             <p id="cookie-analytics-text" className={styles.optionText}>
-                                Google Analytics: cuántas personas nos visitan y qué páginas ven.
+                                {t('Google Analytics: cuántas personas nos visitan y qué páginas ven.', 'Google Analytics: how many people visit us and which pages they view.')}
                             </p>
                         </div>
                         <button
@@ -179,9 +183,9 @@ export default function CookieConsent() {
                     </li>
                     <li className={styles.option}>
                         <div>
-                            <p id="cookie-marketing" className={styles.optionName}>Publicidad</p>
+                            <p id="cookie-marketing" className={styles.optionName}>{t('Publicidad', 'Advertising')}</p>
                             <p id="cookie-marketing-text" className={styles.optionText}>
-                                Píxel de Meta: qué anuncios de Facebook e Instagram traen visitas y contactos.
+                                {t('Píxel de Meta: qué anuncios de Facebook e Instagram traen visitas y contactos.', 'Meta Pixel: which Facebook and Instagram ads bring visits and leads.')}
                             </p>
                         </div>
                         <button
@@ -202,14 +206,14 @@ export default function CookieConsent() {
             <div className={styles.actions}>
                 {panel && (
                     <button type="button" className={`${styles.btn} ${styles.wide}`} onClick={() => choose(draft)}>
-                        Guardar selección
+                        {t('Guardar selección', 'Save selection')}
                     </button>
                 )}
                 <button type="button" className={styles.btn} onClick={() => choose(NOTHING)}>
-                    Rechazar
+                    {t('Rechazar', 'Decline')}
                 </button>
                 <button type="button" className={`${styles.btn} ${styles.accept}`} onClick={() => choose(EVERYTHING)}>
-                    {panel ? 'Aceptar todas' : 'Aceptar'}
+                    {panel ? t('Aceptar todas', 'Accept all') : t('Aceptar', 'Accept')}
                 </button>
             </div>
         </section>

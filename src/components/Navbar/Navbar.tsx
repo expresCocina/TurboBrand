@@ -5,25 +5,54 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./Navbar.module.css";
+import { useI18n } from "@/contexts/LangContext";
+import { switchLangPath, type Lang } from "@/lib/i18n";
 
 type NavItem = { label: string; href: string };
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { t, href, lang } = useI18n();
+  const home = href("/");                 // "/" en español, "/en" en inglés
+  const onHome = pathname === home;
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const items: NavItem[] = useMemo(
     () => [
-      { label: "Nosotros", href: "#nosotros" },
-      { label: "Servicios", href: "#servicios" },
-      { label: "Clientes", href: "#clientes" },
+      { label: t("Nosotros", "About"), href: "#nosotros" },
+      { label: t("Servicios", "Services"), href: "#servicios" },
+      { label: t("Clientes", "Clients"), href: "#clientes" },
       { label: "Tu Local Digital", href: "#tu-local-digital" },
-      { label: "Turbi", href: "/turbi" },
-      { label: "Apps", href: "/apps" },
-      { label: "Agendar Reunión", href: "/agenda" },
+      { label: "Turbi", href: href("/turbi") },
+      { label: "Apps", href: href("/apps") },
+      { label: t("Agendar Reunión", "Book a Meeting"), href: href("/agenda") },
     ],
-    []
+    [t, href]
+  );
+
+  /* Selector de idioma: la misma página en el otro idioma. Son enlaces normales (no <Link>):
+     cada idioma tiene su propio layout raíz y el cambio recarga la página entera. */
+  const langs: { id: Lang; short: string; name: string }[] = [
+    { id: "es", short: "ES", name: "Español" },
+    { id: "en", short: "EN", name: "English" },
+  ];
+  const langSwitch = (className: string) => (
+    <div className={className} role="group" aria-label={t("Idioma", "Language")}>
+      {langs.map((l) => (
+        <a
+          key={l.id}
+          href={switchLangPath(pathname, l.id)}
+          hrefLang={l.id}
+          lang={l.id}
+          aria-label={l.name}
+          aria-current={l.id === lang ? "true" : undefined}
+          className={styles.langOpt}
+        >
+          {l.short}
+        </a>
+      ))}
+    </div>
   );
 
   useEffect(() => {
@@ -74,7 +103,7 @@ export default function Navbar() {
     if (!href.startsWith("#")) return;
     
     // Si no estamos en el index de la web, deja que <Link href="/#id"> haga la navegación normal
-    if (pathname && pathname !== "/") {
+    if (pathname && !onHome) {
       setMobileOpen(false);
       return;
     }
@@ -97,10 +126,10 @@ export default function Navbar() {
     >
       <div className={styles.navContainer}>
         <Link
-          href={pathname === "/" ? "#home" : "/"}
+          href={onHome ? "#home" : home}
           onClick={handleAnchor("#home")}
           className={styles.logoWrapper}
-          aria-label="Ir al inicio"
+          aria-label={t("Ir al inicio", "Go to home")}
         >
           <Image
             src="/LogoTurboBrand-opt.webp"
@@ -112,10 +141,10 @@ export default function Navbar() {
           />
         </Link>
 
-        <div className={styles.links} aria-label="Navegación principal">
+        <div className={styles.links} aria-label={t("Navegación principal", "Main navigation")}>
           {items.map((it) => {
             const isAnchor = it.href.startsWith("#");
-            const finalHref = isAnchor && pathname !== "/" ? `/${it.href}` : it.href;
+            const finalHref = isAnchor && !onHome ? `${home}${it.href}` : it.href;
             return (
               <Link
                 key={it.href}
@@ -128,24 +157,28 @@ export default function Navbar() {
             );
           })}
           <Link
-            href={pathname === "/" ? "#contacto" : "/#contacto"}
+            href={onHome ? "#contacto" : `${home}#contacto`}
             onClick={handleAnchor("#contacto")}
             className={styles.cta}
           >
-            Contacto
+            {t("Contacto", "Contact")}
           </Link>
         </div>
 
-        <button
-          className={styles.menuBtn}
-          onClick={toggleMenu}
-          aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={mobileOpen}
-          type="button"
-          style={{ display: mobileOpen ? 'none' : undefined }}
-        >
-          <span className={styles.menuIcon} aria-hidden="true" />
-        </button>
+        <div className={styles.end}>
+          {langSwitch(styles.lang)}
+
+          <button
+            className={styles.menuBtn}
+            onClick={toggleMenu}
+            aria-label={mobileOpen ? t("Cerrar menú", "Close menu") : t("Abrir menú", "Open menu")}
+            aria-expanded={mobileOpen}
+            type="button"
+            style={{ display: mobileOpen ? 'none' : undefined }}
+          >
+            <span className={styles.menuIcon} aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
@@ -201,7 +234,7 @@ export default function Navbar() {
                   color: 'white',
                   fontSize: '24px'
                 }}
-                aria-label="Cerrar menú"
+                aria-label={t("Cerrar menú", "Close menu")}
               >
                 ×
               </button>
@@ -211,7 +244,7 @@ export default function Navbar() {
               {items.map((it) => (
                 <Link
                   key={it.href}
-                  href={it.href}
+                  href={it.href.startsWith("#") && !onHome ? `${home}${it.href}` : it.href}
                   onClick={handleAnchor(it.href)}
                   style={{
                     textDecoration: 'none',
@@ -226,7 +259,7 @@ export default function Navbar() {
                 </Link>
               ))}
               <Link
-                href="#contacto"
+                href={onHome ? "#contacto" : `${home}#contacto`}
                 onClick={handleAnchor("#contacto")}
                 style={{
                   textDecoration: 'none',
@@ -240,9 +273,11 @@ export default function Navbar() {
                   marginTop: '16px'
                 }}
               >
-                Contacto
+                {t("Contacto", "Contact")}
               </Link>
             </nav>
+
+            {langSwitch(`${styles.lang} ${styles.langPanel}`)}
           </div>
         </div>
       )}

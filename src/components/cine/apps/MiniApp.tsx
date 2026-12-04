@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Check, CreditCard, Minus, Plus, X } from 'lucide-react';
+import { useI18n } from '@/contexts/LangContext';
 import { useStudio } from './AppStudio';
-import { KINDS, cop, type Item } from './data';
+import { kinds, money, type Item } from './data';
 import { AppBar, BenefitsBody, HomeBody, Notice, Phone, Photo, StatusBar, TabBar, type Tab } from './screens';
 
 /**
@@ -12,7 +13,9 @@ import { AppBar, BenefitsBody, HomeBody, Notice, Phone, Photo, StatusBar, TabBar
  */
 function MiniApp() {
     const { shown, mark, kind } = useStudio();
-    const k = KINDS[kind];
+    const { lang, t } = useI18n();
+    const k = kinds(lang)[kind];
+    const price = money(lang);
 
     const [tab, setTab] = useState<Tab>('home');
     const [cart, setCart] = useState<Record<string, number>>({});
@@ -84,13 +87,13 @@ function MiniApp() {
 
                 {tab === 'history' && (
                     <>
-                        <p className="ap-app__label">Lo último</p>
+                        <p className="ap-app__label">{t('Lo último', 'Latest')}</p>
                         <div className="ap-last">
                             {k.last.img && <span className="ap-last__pic"><Photo src={k.last.img} /></span>}
                             <p><b>{k.last.title}</b><span>{k.last.detail}</span></p>
                             <button type="button" className="ap-btn" onClick={again}>{k.words.again}</button>
                         </div>
-                        <p className="ap-app__label">Anteriores</p>
+                        <p className="ap-app__label">{t('Anteriores', 'Earlier')}</p>
                         <ul className="ap-rows">
                             {k.older.map((o) => <li key={o.k}><b>{o.k}</b><span>{o.v}</span></li>)}
                         </ul>
@@ -103,7 +106,7 @@ function MiniApp() {
             {showBar && (
                 <button type="button" className="ap-cartbar" onClick={() => setSheet(true)}>
                     <span>{k.words.bar}{k.booking ? '' : ` · ${count}`}</span>
-                    <b>{charged ? cop(total) : lines[0]?.name}</b>
+                    <b>{charged ? price(total) : lines[0]?.name}</b>
                 </button>
             )}
 
@@ -114,18 +117,18 @@ function MiniApp() {
                     <div className="ap-sheet__in">
                         <div className="ap-sheet__head">
                             <b>{k.words.sheet}</b>
-                            <button type="button" onClick={() => setSheet(false)} aria-label="Cerrar"><X aria-hidden="true" /></button>
+                            <button type="button" onClick={() => setSheet(false)} aria-label={t('Cerrar', 'Close')}><X aria-hidden="true" /></button>
                         </div>
                         <ul className="ap-lines">
                             {lines.map((it) => (
                                 <li key={it.id}>
                                     {it.img && <span className="ap-lines__pic"><Photo src={it.img} /></span>}
-                                    <p><b>{it.name}</b><span>{it.priceLabel ?? cop(it.price)}</span></p>
+                                    <p><b>{it.name}</b><span>{it.priceLabel ?? price(it.price)}</span></p>
                                     {!k.booking && (
                                         <span className="ap-qty">
-                                            <button type="button" onClick={() => less(it)} aria-label={`Quitar una unidad de ${it.name}`}><Minus aria-hidden="true" /></button>
+                                            <button type="button" onClick={() => less(it)} aria-label={t(`Quitar una unidad de ${it.name}`, `Remove one ${it.name}`)}><Minus aria-hidden="true" /></button>
                                             {cart[it.id]}
-                                            <button type="button" onClick={() => add(it)} aria-label={`Agregar otra unidad de ${it.name}`}><Plus aria-hidden="true" /></button>
+                                            <button type="button" onClick={() => add(it)} aria-label={t(`Agregar otra unidad de ${it.name}`, `Add one more ${it.name}`)}><Plus aria-hidden="true" /></button>
                                         </span>
                                     )}
                                 </li>
@@ -142,20 +145,20 @@ function MiniApp() {
                                 </div>
                             </>
                         ) : (
-                            <div className="ap-seg" role="group" aria-label="Entrega">
-                                <button type="button" aria-pressed={!pickup} onClick={() => setPickup(false)}>Domicilio</button>
-                                <button type="button" aria-pressed={pickup} onClick={() => setPickup(true)}>Recoger en sede</button>
+                            <div className="ap-seg" role="group" aria-label={t('Entrega', 'Delivery method')}>
+                                <button type="button" aria-pressed={!pickup} onClick={() => setPickup(false)}>{t('Domicilio', 'Delivery')}</button>
+                                <button type="button" aria-pressed={pickup} onClick={() => setPickup(true)}>{t('Recoger en sede', 'Pickup')}</button>
                             </div>
                         )}
 
                         {charged && (
                             <>
-                                <p className="ap-paywith"><CreditCard aria-hidden="true" /><span>Tarjeta terminada en 4821</span></p>
-                                <p className="ap-sheet__total"><span>Total</span><b>{cop(total)}</b></p>
+                                <p className="ap-paywith"><CreditCard aria-hidden="true" /><span>{t('Tarjeta terminada en 4821', 'Card ending in 4821')}</span></p>
+                                <p className="ap-sheet__total"><span>Total</span><b>{price(total)}</b></p>
                             </>
                         )}
                         <button type="button" className="ap-btn ap-btn--full" onClick={pay} disabled={!canPay}>
-                            {k.booking && !slot ? 'Elige un horario' : charged ? `${k.words.pay} ${cop(total)}` : k.words.pay}
+                            {k.booking && !slot ? t('Elige un horario', 'Choose a time') : charged ? `${k.words.pay} ${price(total)}` : k.words.pay}
                         </button>
                     </div>
                 </div>
@@ -172,7 +175,7 @@ function MiniApp() {
                             <li key={s} className={i === 0 ? 'is-done' : i === 1 ? 'is-next' : ''}>{s}</li>
                         ))}
                     </ol>
-                    <button type="button" className="ap-btn" onClick={restart}>Volver al inicio</button>
+                    <button type="button" className="ap-btn" onClick={restart}>{t('Volver al inicio', 'Back to home')}</button>
                 </div>
             )}
 
@@ -193,8 +196,9 @@ function MiniApp() {
 /** El celular interactivo. Al cambiar de sector la app arranca de cero. */
 export default function DemoPhone() {
     const { hex, kind, shown } = useStudio();
+    const { t } = useI18n();
     return (
-        <Phone hex={hex} label={`App de ${shown}`} className="ap-phone--demo">
+        <Phone hex={hex} label={t(`App de ${shown}`, `${shown} app`)} className="ap-phone--demo">
             <MiniApp key={kind} />
         </Phone>
     );

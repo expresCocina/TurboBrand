@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import styles from './LegalPolicies.module.css';
 import Link from 'next/link';
 import { ChevronLeft, ChevronDown, ChevronUp } from 'lucide-react';
+import { useI18n } from '@/contexts/LangContext';
 
 const termsData = [
     {
@@ -132,7 +133,140 @@ Las notificaciones se harán por correo electrónico o por escrito a las direcci
     }
 ];
 
+/*
+ * Traducción de cortesía al inglés: mismo orden y mismos artículos que termsData.
+ * Si se cambia un texto en español, hay que cambiarlo también aquí. Prevalece la versión en español.
+ */
+const termsDataEn: typeof termsData = [
+    {
+        title: "1. Website terms and conditions of use",
+        content: [
+            {
+                subtitle: "1. Acceptance of the terms",
+                text: "By accessing or using the Turbo Brand website, you agree to comply with these terms and conditions. If you do not agree, you must not use the site."
+            },
+            {
+                subtitle: "2. Purpose of the site",
+                text: "The purpose of the site is to provide information about the digital marketing and paid media services offered by Turbo Brand, and to allow contact, quotes and the contracting of services under separate agreements."
+            },
+            {
+                subtitle: "3. Use of the site",
+                text: `The user agrees to:
+- Use the site lawfully and respectfully.
+- Not attempt to breach the security of the site or of third parties.
+- Not use the site's content (text, images, logos) without prior authorization.`
+            },
+            {
+                subtitle: "4. Intellectual property",
+                text: "All content on the site (text, designs, trademarks, logos, templates, code) is the property of Turbo Brand or its licensors. Its reproduction, distribution or commercial use without written authorization is prohibited."
+            },
+            {
+                subtitle: "5. Limitation of liability",
+                text: `Turbo Brand is not liable for:
+- Errors or omissions in the information published on the site.
+- Results of paid media campaigns, which depend on external platforms (Meta, Google, TikTok, etc.).
+- Damages arising from the user's misuse of the site.`
+            },
+            {
+                subtitle: "6. Changes",
+                text: "Turbo Brand may update these terms at any time. Continued use of the site implies acceptance of the new conditions."
+            }
+        ]
+    },
+    {
+        title: "2. Privacy policy (data processing)",
+        content: [
+            {
+                subtitle: "1. Data controller",
+                text: `Data controller: Turbo Brand, NIT 1152450212-5 (Colombian tax ID), domiciled in Medellín, Colombia.
+Contact email: turbobrandcol@gmail.com`
+            },
+            {
+                subtitle: "2. Information we collect",
+                text: "We collect personal data such as: name, email address, phone number, company, job title and any other data you provide when you contact us, request a quote or contract services."
+            },
+            {
+                subtitle: "3. Purpose of the processing",
+                text: `We use your data to:
+- Manage contacts, quotes and the contracting of digital marketing and paid media services.
+- Send commercial information related to our services (if you agree to receive communications).
+- Comply with legal and contractual obligations.`
+            },
+            {
+                subtitle: "4. Legal basis and consent",
+                text: "Processing is carried out with your prior consent or for the performance of a contract. You may withdraw your consent to receive commercial communications at any time."
+            },
+            {
+                subtitle: "5. Storage and security",
+                text: "Your data is stored on secure servers and may only be accessed by authorized persons. We do not sell or transfer your data to third parties without your authorization, except where required by law."
+            },
+            {
+                subtitle: "6. Rights of the data subject",
+                text: "You have the right to know, update, rectify and delete your data, to request proof of authorization and to withdraw your consent. To exercise these rights, write to us at [turbobrandcol@gmail.com]."
+            },
+            {
+                subtitle: "7. Cookies and analytics tools",
+                text: "The site uses third-party cookies (Google Analytics and Meta) to analyze traffic and measure the results of its advertising campaigns. These cookies are only activated if you authorize them in the cookie notice. You may change or withdraw your authorization at any time from the cookie preferences link at the bottom of the page, or manage them from your browser."
+            }
+        ]
+    },
+    {
+        title: "3. Terms of service / contracting conditions",
+        content: [
+            {
+                subtitle: "1. Purpose of the contract",
+                text: "These terms govern the provision of digital marketing services by Turbo Brand to the client, provided that an additional contract or service order is signed."
+            },
+            {
+                subtitle: "2. Services offered",
+                text: `Turbo Brand may provide, among others:
+- Planning and execution of paid media campaigns on Meta, Google, TikTok or other platforms.
+- Creation of content and creative assets for campaigns.
+- Reports and analysis of results.`
+            },
+            {
+                subtitle: "3. Investment and payments",
+                text: `The client defines the budget for advertising spend and/or agency fees.
+Payments will be made as agreed in the contract (dates, payment methods, late-payment penalties).`
+            },
+            {
+                subtitle: "4. Client responsibilities",
+                text: `The client agrees to:
+- Provide truthful, timely and complete information for the performance of the services.
+- Approve creative assets, audiences and campaigns within the established deadlines.
+- Comply with the policies of the advertising platforms (Meta Ads, Google Ads, etc.).`
+            },
+            {
+                subtitle: "5. Ownership of materials",
+                text: `Turbo Brand retains the intellectual property rights to templates, processes, methodologies and internal tools.
+The specific content created for the client (copy, designs, videos) is assigned to the client for its exclusive use in the contracted campaigns, unless otherwise agreed.`
+            },
+            {
+                subtitle: "6. Confidentiality",
+                text: "Both parties undertake to keep the sensitive information of the client and of Turbo Brand confidential, even after the contract has ended."
+            },
+            {
+                subtitle: "7. Term and termination",
+                text: `The contract will have the agreed term (monthly, quarterly, per project).
+It may be terminated early for serious breach, with prior notice and settlement of the amounts owed.`
+            },
+            {
+                subtitle: "8. Limitation of liability and warranties",
+                text: `Turbo Brand does not guarantee specific results in reach, sales or leads, as these depend on multiple external factors (algorithms, competition, the client's budget).
+The agency undertakes to perform the services with professional diligence, within industry standards.`
+            },
+            {
+                subtitle: "9. Jurisdiction and notices",
+                text: `These terms are governed by the laws of Colombia.
+Notices will be given by email or in writing to the registered addresses.`
+            }
+        ]
+    }
+];
+
 export default function LegalPolicies() {
+    const { t, href, lang } = useI18n();
+    const sections = t(termsData, termsDataEn);
     const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
 
     const toggleSection = (id: string) => {
@@ -150,18 +284,29 @@ export default function LegalPolicies() {
             </div>
 
             <div className={styles.contentWrapper}>
-                <Link href="/" className={styles.backButton}>
+                <Link href={href('/')} className={styles.backButton}>
                     <ChevronLeft size={20} />
-                    Volver al inicio
+                    {t('Volver al inicio', 'Back to home')}
                 </Link>
 
                 <header className={styles.header}>
-                    <h1 className={styles.title}>Políticas y Términos</h1>
-                    <p className={styles.subtitle}>Transparencia y claridad en nuestros servicios</p>
+                    <h1 className={styles.title}>{t('Políticas y Términos', 'Policies and Terms')}</h1>
+                    <p className={styles.subtitle}>{t('Transparencia y claridad en nuestros servicios', 'Transparency and clarity in our services')}</p>
+                    {/* Solo en inglés: aviso de que la versión que obliga es la española. Al cambiar de
+                        idioma Next recarga la página, porque cada idioma tiene su propio layout raíz. */}
+                    {lang === 'en' && (
+                        <p className={styles.subtitle} style={{ marginTop: '16px', fontSize: '0.95rem' }}>
+                            This English version is a courtesy translation. If there is any discrepancy, the{' '}
+                            <Link href="/politicas" hrefLang="es" prefetch={false} style={{ color: 'var(--white)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                                Spanish version
+                            </Link>{' '}
+                            prevails.
+                        </p>
+                    )}
                 </header>
 
                 <div className={styles.card}>
-                    {termsData.map((section, idx) => (
+                    {sections.map((section, idx) => (
                         <div key={idx} className={styles.section}>
                             <h2 className={styles.sectionTitle}>{section.title}</h2>
                             {section.content.map((article, aIdx) => {

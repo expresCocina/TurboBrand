@@ -5,16 +5,22 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Check, X } from "lucide-react";
+import { useI18n } from "@/contexts/LangContext";
+
+/* Resultado de confirmar una reunión desde el correo. La usan (es)/agenda/confirmada/page.tsx
+   y (en)/en/agenda/confirmada/page.tsx. */
 
 function ConfirmedContent() {
+  const { t, href } = useI18n();
   const params = useSearchParams();
-  const ok = params.get("ok");
   const already = params.get("already");
   const error = params.get("error");
   const [show, setShow] = useState(false);
 
+  // La tarjeta entra con una transición suave en el primer cuadro tras montarse.
   useEffect(() => {
-    setShow(true);
+    const id = requestAnimationFrame(() => setShow(true));
+    return () => cancelAnimationFrame(id);
   }, []);
 
   const isError = !!error;
@@ -64,11 +70,11 @@ function ConfirmedContent() {
         }}>
           {isError
             ? error === "2"
-              ? "Reunión cancelada"
-              : "Algo salió mal"
+              ? t("Reunión cancelada", "Meeting canceled")
+              : t("Algo salió mal", "Something went wrong")
             : isAlready
-            ? "¡Ya estaba confirmada!"
-            : "¡Reunión confirmada!"}
+            ? t("¡Ya estaba confirmada!", "Already confirmed")
+            : t("¡Reunión confirmada!", "Meeting confirmed")}
         </h1>
         <p style={{
           color: "rgba(255,255,255,0.6)",
@@ -78,11 +84,11 @@ function ConfirmedContent() {
         }}>
           {isError
             ? error === "2"
-              ? "Esta reunión ya fue cancelada. Contáctanos por WhatsApp si necesitas reagendar."
-              : "No pudimos confirmar tu reunión. El enlace puede haber expirado. Contáctanos por WhatsApp."
+              ? t("Esta reunión ya fue cancelada. Contáctanos por WhatsApp si necesitas reagendar.", "This meeting has already been canceled. Contact us on WhatsApp if you need to reschedule.")
+              : t("No pudimos confirmar tu reunión. El enlace puede haber expirado. Contáctanos por WhatsApp.", "We couldn't confirm your meeting. The link may have expired. Contact us on WhatsApp.")
             : isAlready
-            ? "Tu reunión ya estaba registrada como confirmada. ¡Nos vemos pronto!"
-            : "Tu asistencia ha sido registrada exitosamente. ¡Nos vemos en la reunión!"}
+            ? t("Tu reunión ya estaba registrada como confirmada. ¡Nos vemos pronto!", "Your meeting was already recorded as confirmed. See you soon!")
+            : t("Tu asistencia ha sido registrada exitosamente. ¡Nos vemos en la reunión!", "Your attendance has been recorded. See you at the meeting!")}
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", alignItems: "center" }}>
           <a
@@ -98,17 +104,17 @@ function ConfirmedContent() {
               fontSize: "1rem",
             }}
           >
-            Contactar por WhatsApp
+            {t("Contactar por WhatsApp", "Contact us on WhatsApp")}
           </a>
           <Link
-            href="/"
+            href={href("/")}
             style={{
               color: "rgba(255,255,255,0.45)",
               fontSize: "0.9rem",
               textDecoration: "none",
             }}
           >
-            ← Volver al inicio
+            {t("← Volver al inicio", "← Back to home")}
           </Link>
         </div>
       </div>

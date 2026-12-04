@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useLang } from '@/contexts/LangContext';
 import { useStudio } from './AppStudio';
-import { KINDS, PASOS } from './data';
+import { kinds, pasos } from './data';
 import { BenefitsScreen, CatalogScreen, LockScreen, OwnerScreen, Phone, Springboard } from './screens';
 
 /**
@@ -11,6 +12,7 @@ import { BenefitsScreen, CatalogScreen, LockScreen, OwnerScreen, Phone, Springbo
  */
 export default function AppStory() {
     const { shown, mark, hex, kind } = useStudio();
+    const lang = useLang();
     const root = useRef<HTMLDivElement>(null);
     const [active, setActive] = useState(0);
 
@@ -49,7 +51,7 @@ export default function AppStory() {
     const screens = [
         <Springboard key="inicio" name={shown} mark={mark} />,
         <CatalogScreen key="compra" name={shown} mark={mark} kind={kind} />,
-        <LockScreen key="aviso" name={shown} mark={mark} message={KINDS[kind].push.promo} />,
+        <LockScreen key="aviso" name={shown} mark={mark} message={kinds(lang)[kind].push.promo} />,
         <BenefitsScreen key="beneficios" name={shown} mark={mark} kind={kind} />,
         <OwnerScreen key="panel" name={shown} mark={mark} kind={kind} />,
     ];
@@ -64,7 +66,7 @@ export default function AppStory() {
                 </Phone>
             </div>
             <ol className="ap-steps">
-                {PASOS.map((p, i) => (
+                {pasos(lang).map((p, i) => (
                     <li key={p.n} data-step={i} className={i === active ? 'is-on' : ''}>
                         <span>{p.n}</span>
                         <h3>{p.title}</h3>

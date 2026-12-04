@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { TrendingUp, Users, Award, Target, ChevronDown, ChevronUp } from 'lucide-react';
 import styles from './Clientes.module.css';
+import { useI18n } from '@/contexts/LangContext';
 
 const caseStudies = [
     {
@@ -116,7 +117,121 @@ const caseStudies = [
     }
 ];
 
+/* Los mismos casos en inglés (mismo orden y mismas cifras). */
+const caseStudiesEn: typeof caseStudies = [
+    {
+        company: "Sell House",
+        logo: "/clients/sellhouse.svg",
+        industry: "Real Estate",
+        color: "#06b6d4",
+        challenge: "Low conversion on landing pages for premium properties",
+        solution: "User experience redesign + targeted paid media on Meta Ads + Google Ads",
+        results: [
+            { label: "ROI", value: "+320%" },
+            { label: "Conversions", value: "4.2x" },
+            { label: "CAC", value: "-45%" }
+        ],
+        testimonial: {
+            text: "Turbo Brand transformed our digital presence. In 3 months we tripled our property sales.",
+            author: "María González",
+            position: "CEO, Sell House"
+        }
+    },
+    {
+        company: "Contenedor de Lujo",
+        logo: "/clients/contenedordelujo.svg",
+        industry: "Imports from the US & Europe",
+        color: "#f59e0b",
+        challenge: "They needed to scale customer acquisition for imported products",
+        solution: "Content strategy + Meta Ads + LinkedIn Ads + lead automation",
+        results: [
+            { label: "Leads", value: "+580%" },
+            { label: "Cost/Lead", value: "-62%" },
+            { label: "Close rate", value: "35%" }
+        ],
+        testimonial: {
+            text: "The Turbo Brand team understands the import market. Measurable results from the first month.",
+            author: "Carlos Ruiz",
+            position: "Director, Contenedor de Lujo"
+        }
+    },
+    {
+        company: "Tickets Premium",
+        logo: "/clients/ticketspremium.svg",
+        industry: "Large-Scale Events",
+        color: "#8b5cf6",
+        challenge: "High acquisition cost selling tickets for large concerts",
+        solution: "Viral content funnel + TikTok Ads + Meta Ads + strategic remarketing",
+        results: [
+            { label: "Sales", value: "+425%" },
+            { label: "ROI", value: "6.8x" },
+            { label: "Retention", value: "+78%" }
+        ],
+        testimonial: {
+            text: "We went from selling 500 to 2,000 tickets per event. Their content strategy was key.",
+            author: "Ana Martínez",
+            position: "Founder, Tickets Premium"
+        }
+    },
+    {
+        company: "VitaHealth",
+        logo: "/clients/vitahealth.svg",
+        industry: "Health & Wellness",
+        color: "#10b981",
+        challenge: "Low conversion on landing pages for natural products",
+        solution: "User experience redesign + targeted paid media on Meta Ads",
+        results: [
+            { label: "ROI", value: "+280%" },
+            { label: "Conversions", value: "3.8x" },
+            { label: "CAC", value: "-38%" }
+        ],
+        testimonial: {
+            text: "Turbo Brand transformed our digital presence. In 3 months we doubled our online sales.",
+            author: "Laura Pérez",
+            position: "CEO, VitaHealth"
+        }
+    },
+    {
+        company: "TechFlow",
+        logo: "/clients/techflow.svg",
+        industry: "Software & Tech",
+        color: "#3b82f6",
+        challenge: "They needed to scale B2B customer acquisition",
+        solution: "Content strategy + LinkedIn Ads + lead automation",
+        results: [
+            { label: "Leads", value: "+450%" },
+            { label: "Cost/Lead", value: "-55%" },
+            { label: "Close rate", value: "32%" }
+        ],
+        testimonial: {
+            text: "The Turbo Brand team understands the B2B market. Measurable results from the first month.",
+            author: "Roberto Silva",
+            position: "CMO, TechFlow"
+        }
+    },
+    {
+        company: "EduPro",
+        logo: "/clients/edupro.svg",
+        industry: "Online Education",
+        color: "#f59e0b",
+        challenge: "High acquisition cost for digital courses",
+        solution: "Educational content funnel + TikTok Ads + strategic remarketing",
+        results: [
+            { label: "Enrollments", value: "+380%" },
+            { label: "ROI", value: "5.2x" },
+            { label: "Retention", value: "+65%" }
+        ],
+        testimonial: {
+            text: "We went from 50 to 250 students per month. Their content strategy was key.",
+            author: "Diego Morales",
+            position: "Founder, EduPro"
+        }
+    }
+];
+
 export default function Clientes() {
+    const { t } = useI18n();
+    const studies = t(caseStudies, caseStudiesEn);
     const [expandedCards, setExpandedCards] = useState<number[]>([]);
     const [hasAnimated, setHasAnimated] = useState(false);
     const [counters, setCounters] = useState({
@@ -199,11 +314,13 @@ export default function Clientes() {
             <div className="container">
                 <div className={styles.header}>
                     <h2 className={styles.title}>
-                        Casos de éxito reales
+                        {t('Casos de éxito reales', 'Real success stories')}
                     </h2>
                     <p className={styles.intro}>
-                        Conoce cómo ayudamos a diferentes marcas a escalar con estrategias de marketing digital,
-                        generando resultados medibles y alcanzando sus objetivos de negocio.
+                        {t(
+                            'Conoce cómo ayudamos a diferentes marcas a escalar con estrategias de marketing digital, generando resultados medibles y alcanzando sus objetivos de negocio.',
+                            'See how we help different brands scale with digital marketing strategies, delivering measurable results and reaching their business goals.',
+                        )}
                     </p>
                 </div>
 
@@ -212,33 +329,34 @@ export default function Clientes() {
                     <div className={styles.statCard}>
                         <Users className={styles.statIcon} />
                         <div className={styles.statValue}>{counters.clients}+</div>
-                        <div className={styles.statLabel}>Clientes Activos</div>
+                        <div className={styles.statLabel}>{t('Clientes Activos', 'Active Clients')}</div>
                     </div>
                     <div className={styles.statCard}>
                         <TrendingUp className={styles.statIcon} />
                         <div className={styles.statValue}>{counters.roi}x</div>
-                        <div className={styles.statLabel}>ROI Promedio</div>
+                        <div className={styles.statLabel}>{t('ROI Promedio', 'Average ROI')}</div>
                     </div>
                     <div className={styles.statCard}>
                         <Award className={styles.statIcon} />
                         <div className={styles.statValue}>{counters.years}+</div>
-                        <div className={styles.statLabel}>Años de Experiencia</div>
+                        <div className={styles.statLabel}>{t('Años de Experiencia', 'Years of Experience')}</div>
                     </div>
                     <div className={styles.statCard}>
                         <Target className={styles.statIcon} />
                         <div className={styles.statValue}>{counters.projects}+</div>
-                        <div className={styles.statLabel}>Proyectos Completados</div>
+                        <div className={styles.statLabel}>{t('Proyectos Completados', 'Completed Projects')}</div>
                     </div>
                     <div className={styles.statCard}>
                         <TrendingUp className={styles.statIcon} />
                         <div className={styles.statValue}>+${counters.investment}M</div>
-                        <div className={styles.statLabel}>Invertidos en Pauta</div>
+                        {/* La cifra está en pesos colombianos: en inglés se aclara para que no se lea como dólares. */}
+                        <div className={styles.statLabel}>{t('Invertidos en Pauta', 'COP Invested in Paid Media')}</div>
                     </div>
                 </div>
 
                 {/* Kanban-style Case Studies */}
                 <div className={styles.kanbanGrid}>
-                    {caseStudies.map((study, index) => (
+                    {studies.map((study, index) => (
                         <div key={index} className={styles.caseCard}>
                             {/* Header with company and industry */}
                             <div className={styles.cardHeader}>
@@ -277,12 +395,12 @@ export default function Clientes() {
                             >
                                 {expandedCards.includes(index) ? (
                                     <>
-                                        Ocultar detalles
+                                        {t('Ocultar detalles', 'Hide details')}
                                         <ChevronUp size={18} />
                                     </>
                                 ) : (
                                     <>
-                                        Ver caso completo
+                                        {t('Ver caso completo', 'View full case')}
                                         <ChevronDown size={18} />
                                     </>
                                 )}
@@ -294,11 +412,11 @@ export default function Clientes() {
                                     {/* Challenge & Solution */}
                                     <div className={styles.cardContent}>
                                         <div className={styles.section}>
-                                            <div className={styles.sectionLabel}>Desafío</div>
+                                            <div className={styles.sectionLabel}>{t('Desafío', 'Challenge')}</div>
                                             <p className={styles.sectionText}>{study.challenge}</p>
                                         </div>
                                         <div className={styles.section}>
-                                            <div className={styles.sectionLabel}>Solución</div>
+                                            <div className={styles.sectionLabel}>{t('Solución', 'Solution')}</div>
                                             <p className={styles.sectionText}>{study.solution}</p>
                                         </div>
                                     </div>
@@ -319,9 +437,12 @@ export default function Clientes() {
 
                 {/* Categories */}
                 <div className={styles.categories}>
-                    <h3 className={styles.catTitle}>Servicios Implementados:</h3>
+                    <h3 className={styles.catTitle}>{t('Servicios Implementados:', 'Services Delivered:')}</h3>
                     <p className={styles.catList}>
-                        Pauta Digital • Estrategia • Contenido UGC • SEO • Automatización • Email Marketing • Branding • Analytics
+                        {t(
+                            'Pauta Digital • Estrategia • Contenido UGC • SEO • Automatización • Email Marketing • Branding • Analytics',
+                            'Paid Media • Strategy • UGC Content • SEO • Automation • Email Marketing • Branding • Analytics',
+                        )}
                     </p>
                 </div>
             </div>

@@ -5,6 +5,7 @@ import { MapContainer, TileLayer, Polygon, Popup, useMap } from 'react-leaflet';
 import { LatLngExpression } from 'leaflet';
 import { MEDELLIN_CENTER } from '@/data/medellinZones';
 import styles from './RealMedellinMap.module.css';
+import { useI18n } from '@/contexts/LangContext';
 import 'leaflet/dist/leaflet.css';
 
 export interface ZoneData {
@@ -31,6 +32,7 @@ function FitBounds() {
 }
 
 export default function RealMedellinMap() {
+    const { t } = useI18n();
     const [zones, setZones] = useState<ZoneData[]>([]);
     const [selectedZone, setSelectedZone] = useState<ZoneData | null>(null);
     const [isMounted, setIsMounted] = useState(false);
@@ -75,7 +77,7 @@ export default function RealMedellinMap() {
     if (!isMounted || loading) {
         return (
             <div className={styles.mapPlaceholder}>
-                <p>{loading ? 'Cargando zonas...' : 'Cargando mapa interactivo...'}</p>
+                <p>{loading ? t('Cargando zonas...', 'Loading areas...') : t('Cargando mapa interactivo...', 'Loading interactive map...')}</p>
             </div>
         );
     }
@@ -94,7 +96,10 @@ export default function RealMedellinMap() {
         if (zone.status === 'available') {
             // Antes era solo un aviso (alert) que no llevaba a ningún lado.
             // Ahora abre WhatsApp con la zona ya escrita, para que la reserva llegue a alguien.
-            const text = `¡Hola Turbo Brand! Quiero reservar la zona ${zone.name} para Tu Local Digital.`;
+            const text = t(
+                `¡Hola Turbo Brand! Quiero reservar la zona ${zone.name} para Tu Local Digital.`,
+                `Hi Turbo Brand! I would like to reserve the ${zone.name} area for Tu Local Digital.`,
+            );
             window.open(`https://wa.me/573007543238?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
         }
     };
@@ -154,33 +159,37 @@ export default function RealMedellinMap() {
                             <div className={styles.popupContent}>
                                 <h3>{zone.name}</h3>
                                 <div className={styles.zoneType}>
-                                    {zone.type === 'comuna' ? 'Comuna' : 'Municipio'}
+                                    {zone.type === 'comuna' ? t('Comuna', 'District (comuna)') : t('Municipio', 'Municipality')}
                                 </div>
 
                                 {zone.status === 'available' ? (
                                     <div className={styles.available}>
                                         <div className={styles.statusBadge}>
-                                            <strong>DISPONIBLE</strong>
+                                            <strong>{t('DISPONIBLE', 'AVAILABLE')}</strong>
                                         </div>
                                         <p className={styles.statusText}>
-                                            Esta zona está disponible para tu negocio.
-                                            ¡Sé el primero en tu rubro aquí!
+                                            {t(
+                                                'Esta zona está disponible para tu negocio. ¡Sé el primero en tu rubro aquí!',
+                                                'This area is available for your business. Be the first in your category here.',
+                                            )}
                                         </p>
                                         <button
                                             className={styles.reserveBtn}
                                             onClick={() => handleReserve(zone)}
                                         >
-                                            Reservar Esta Zona
+                                            {t('Reservar Esta Zona', 'Reserve This Area')}
                                         </button>
                                     </div>
                                 ) : (
                                     <div className={styles.occupied}>
                                         <div className={styles.statusBadge}>
-                                            <strong>OCUPADA</strong>
+                                            <strong>{t('OCUPADA', 'TAKEN')}</strong>
                                         </div>
                                         <p className={styles.statusText}>
-                                            Esta zona ya tiene un negocio activo.
-                                            Explora otras zonas disponibles.
+                                            {t(
+                                                'Esta zona ya tiene un negocio activo. Explora otras zonas disponibles.',
+                                                'This area already has an active business. Explore other available areas.',
+                                            )}
                                         </p>
                                     </div>
                                 )}
@@ -197,17 +206,17 @@ export default function RealMedellinMap() {
                         <span className={styles.statNumber}>
                             {zones.filter(z => z.status === 'available').length}
                         </span>
-                        <span className={styles.statLabel}>Zonas Disponibles</span>
+                        <span className={styles.statLabel}>{t('Zonas Disponibles', 'Available Areas')}</span>
                     </div>
                     <div className={styles.statItem}>
                         <span className={styles.statNumber}>
                             {zones.filter(z => z.status === 'occupied').length}
                         </span>
-                        <span className={styles.statLabel}>Zonas Ocupadas</span>
+                        <span className={styles.statLabel}>{t('Zonas Ocupadas', 'Taken Areas')}</span>
                     </div>
                     <div className={styles.statItem}>
                         <span className={styles.statNumber}>{zones.length}</span>
-                        <span className={styles.statLabel}>Total Zonas</span>
+                        <span className={styles.statLabel}>{t('Total Zonas', 'Total Areas')}</span>
                     </div>
                 </div>
             </div>

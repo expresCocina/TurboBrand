@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import styles from './Certifications.module.css';
+import { useI18n } from '@/contexts/LangContext';
 
 const certifications = [
     { name: 'Google Ads', logo: '/certifications/google-ads.webp' },
@@ -12,10 +13,11 @@ const certifications = [
 ];
 
 export default function Certifications() {
+    const { t } = useI18n();
     return (
         <section className={styles.certificationsSection}>
             <div className={styles.container}>
-                <h2 className={styles.title}>Certificados y Partners Oficiales</h2>
+                <h2 className={styles.title}>{t('Certificados y Partners Oficiales', 'Certifications and Official Partners')}</h2>
             </div>
 
             <div className={styles.marqueeWrapper}>

@@ -6,20 +6,23 @@ import {
     Baby, BatteryFull, Bell, CalendarCheck, Check, Eye, Gift, HeartPulse, House, MapPin, Plus, Receipt, Search,
     Signal, Stethoscope, Wifi,
 } from 'lucide-react';
+import { useI18n, useLang } from '@/contexts/LangContext';
 import { appColor } from './AppStudio';
-import { KINDS, cop, type IconId, type Item, type KindId } from './data';
+import { kinds, money, type IconId, type Item, type KindId } from './data';
 
 /* Pantallas del celular. Todas se dibujan con medidas relativas al ancho de la pantalla
    (variable --u en apps.css), así que la misma pantalla sirve en la foto de la portada,
    en el celular grande y en el del recorrido. */
 
 /* ---------- Reloj ---------- */
-function clockNow(): string {
+function clockNow(locale: string): string {
     const d = new Date();
     const time = `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`;
-    const date = d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+    const date = d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
     return `${time}|${date}`;
 }
+const clockEs = () => clockNow('es-CO');
+const clockEn = () => clockNow('en-US');
 function everyHalfMinute(onChange: () => void) {
     const id = window.setInterval(onChange, 30000);
     return () => window.clearInterval(id);
@@ -28,7 +31,8 @@ const clockOnServer = () => '9:41|';
 
 /** Hora y fecha del visitante; en el servidor, una hora fija para no descuadrar la página. */
 export function useClock(): { time: string; date: string } {
-    const [time, date] = useSyncExternalStore(everyHalfMinute, clockNow, clockOnServer).split('|');
+    const lang = useLang();
+    const [time, date] = useSyncExternalStore(everyHalfMinute, lang === 'en' ? clockEn : clockEs, clockOnServer).split('|');
     return { time, date };
 }
 
@@ -57,11 +61,12 @@ export function Photo({ src }: { src: string }) {
 
 /** Notificación de la empresa (pantalla bloqueada y aviso dentro de la app). */
 export function Notice({ name, mark, message, className = '' }: { name: string; mark: string; message: string; className?: string }) {
+    const { t } = useI18n();
     return (
         <div className={`ap-note ${className}`}>
             <span className="ap-icon">{mark}</span>
             <div>
-                <p className="ap-note__top"><b>{name}</b><span>ahora</span></p>
+                <p className="ap-note__top"><b>{name}</b><span>{t('ahora', 'now')}</span></p>
                 <p className="ap-note__msg">{message}</p>
             </div>
         </div>
@@ -124,7 +129,9 @@ export function AppBar({ name, mark, place }: { name: string; mark: string; plac
 
 /* ---------- Inicio: campaña, categorías y catálogo ---------- */
 export function HomeBody({ kind, qty, onAdd }: { kind: KindId; qty?: Record<string, number>; onAdd?: (it: Item) => void }) {
-    const k = KINDS[kind];
+    const { lang, t } = useI18n();
+    const k = kinds(lang)[kind];
+    const price = money(lang);
     return (
         <>
             <div className="ap-banner">
@@ -152,14 +159,14 @@ export function HomeBody({ kind, qty, onAdd }: { kind: KindId; qty?: Record<stri
                             <p>
                                 <b>{it.name}</b>
                                 <span>{it.note}</span>
-                                <em>{it.priceLabel ?? cop(it.price)}</em>
+                                <em>{it.priceLabel ?? price(it.price)}</em>
                             </p>
                             {onAdd ? (
                                 <button
                                     type="button"
                                     className="ap-add"
                                     onClick={() => onAdd(it)}
-                                    aria-label={`${k.words.add} ${it.name}${n && !k.booking ? `, llevas ${n}` : ''}`}
+                                    aria-label={`${k.words.add} ${it.name}${n && !k.booking ? t(`, llevas ${n}`, `, ${n} added`) : ''}`}
                                     aria-pressed={k.booking ? n > 0 : undefined}
                                 >
                                     <i className={n ? 'is-on' : ''}>{sign}</i>
@@ -179,24 +186,25 @@ export function HomeBody({ kind, qty, onAdd }: { kind: KindId; qty?: Record<stri
 export type Tab = 'home' | 'history' | 'benefits';
 
 export function TabBar({ kind, tab, onTab }: { kind: KindId; tab: Tab; onTab?: (t: Tab) => void }) {
-    const k = KINDS[kind];
+    const { lang, t } = useI18n();
+    const k = kinds(lang)[kind];
     const tabs: { id: Tab; label: string; icon: ReactNode }[] = [
-        { id: 'home', label: 'Inicio', icon: <House aria-hidden="true" /> },
+        { id: 'home', label: t('Inicio', 'Home'), icon: <House aria-hidden="true" /> },
         { id: 'history', label: k.words.history, icon: k.booking ? <CalendarCheck aria-hidden="true" /> : <Receipt aria-hidden="true" /> },
         { id: 'benefits', label: k.words.benefits, icon: <Gift aria-hidden="true" /> },
     ];
     if (!onTab) {
         return (
             <div className="ap-tabs">
-                {tabs.map((t) => <span key={t.id} className={t.id === tab ? 'is-on' : ''}>{t.icon}{t.label}</span>)}
+                {tabs.map((it) => <span key={it.id} className={it.id === tab ? 'is-on' : ''}>{it.icon}{it.label}</span>)}
             </div>
         );
     }
     return (
-        <nav className="ap-tabs" aria-label="Secciones de la app">
-            {tabs.map((t) => (
-                <button key={t.id} type="button" className={t.id === tab ? 'is-on' : ''} aria-pressed={t.id === tab} onClick={() => onTab(t.id)}>
-                    {t.icon}{t.label}
+        <nav className="ap-tabs" aria-label={t('Secciones de la app', 'App sections')}>
+            {tabs.map((it) => (
+                <button key={it.id} type="button" className={it.id === tab ? 'is-on' : ''} aria-pressed={it.id === tab} onClick={() => onTab(it.id)}>
+                    {it.icon}{it.label}
                 </button>
             ))}
         </nav>
@@ -205,7 +213,7 @@ export function TabBar({ kind, tab, onTab }: { kind: KindId; tab: Tab; onTab?: (
 
 /* ---------- Beneficios / cuenta del cliente ---------- */
 export function BenefitsBody({ kind }: { kind: KindId }) {
-    const k = KINDS[kind];
+    const k = kinds(useLang())[kind];
     return (
         <>
             <div className="ap-card">
@@ -227,7 +235,9 @@ export function BenefitsBody({ kind }: { kind: KindId }) {
 
 /* ---------- Vistas fijas para el recorrido ---------- */
 export function CatalogScreen({ name, mark, kind }: { name: string; mark: string; kind: KindId }) {
-    const k = KINDS[kind];
+    const lang = useLang();
+    const k = kinds(lang)[kind];
+    const price = money(lang);
     const first = k.items[0];
     return (
         <div className="ap-ui ap-app">
@@ -238,7 +248,7 @@ export function CatalogScreen({ name, mark, kind }: { name: string; mark: string
             </div>
             <p className="ap-cartbar">
                 <span>{k.words.bar}{k.booking ? '' : ' · 1'}</span>
-                <b>{first.price ? cop(first.price) : first.name}</b>
+                <b>{first.price ? price(first.price) : first.name}</b>
             </p>
             <TabBar kind={kind} tab="home" />
             <span className="ap-homebar ap-homebar--dark" />
@@ -247,7 +257,7 @@ export function CatalogScreen({ name, mark, kind }: { name: string; mark: string
 }
 
 export function BenefitsScreen({ name, mark, kind }: { name: string; mark: string; kind: KindId }) {
-    const k = KINDS[kind];
+    const k = kinds(useLang())[kind];
     return (
         <div className="ap-ui ap-app">
             <StatusBar />
@@ -264,15 +274,18 @@ export function BenefitsScreen({ name, mark, kind }: { name: string; mark: strin
 /* ---------- Panel de la empresa ---------- */
 const WEEK = [52, 61, 57, 72, 68, 90, 100];
 const DAYS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+const DAYS_EN = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 export function OwnerScreen({ name, mark, kind }: { name: string; mark: string; kind: KindId }) {
-    const o = KINDS[kind].owner;
+    const { lang, t } = useI18n();
+    const o = kinds(lang)[kind].owner;
+    const days = t(DAYS, DAYS_EN);
     return (
         <div className="ap-ui ap-app">
             <StatusBar />
             <header className="ap-bar">
                 <span className="ap-icon">{mark}</span>
-                <p className="ap-bar__id"><b>{name}</b><span>Panel de gerencia</span></p>
+                <p className="ap-bar__id"><b>{name}</b><span>{t('Panel de gerencia', 'Management dashboard')}</span></p>
             </header>
             <div className="ap-app__body">
                 <div className="ap-kpi">
@@ -280,12 +293,12 @@ export function OwnerScreen({ name, mark, kind }: { name: string; mark: string; 
                     <b>{o.big}</b>
                     <span>{o.sub}</span>
                 </div>
-                <p className="ap-app__label">Últimos 7 días</p>
+                <p className="ap-app__label">{t('Últimos 7 días', 'Last 7 days')}</p>
                 <ul className="ap-bars" aria-hidden="true">
                     {WEEK.map((h, i) => (
                         <li key={i} className={i === WEEK.length - 1 ? 'is-on' : ''}>
                             <i style={{ height: `${h}%` }} />
-                            <span>{DAYS[i]}</span>
+                            <span>{days[i]}</span>
                         </li>
                     ))}
                 </ul>

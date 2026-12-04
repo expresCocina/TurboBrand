@@ -8,8 +8,10 @@
  */
 import styles from "./Hero.module.css";
 import HeroCards from "../HeroCards/HeroCards";
+import { tr, type Lang } from "@/lib/i18n";
 
-export default function Hero() {
+export default function Hero({ lang }: { lang: Lang }) {
+    const t = tr(lang);
     return (
         <section id="home" className={styles.hero}>
             {/*
@@ -22,7 +24,7 @@ export default function Hero() {
             <div className={styles.container}>
                 <div className={styles.left}>
                     <div className={styles.textWrapper}>
-                        <p className={styles.eyebrow}>AGENCIA DE MARKETING 5.0</p>
+                        <p className={styles.eyebrow}>{t('AGENCIA DE MARKETING 5.0', 'MARKETING 5.0 AGENCY')}</p>
 
                         {/*
                           h1 = LCP en móvil.
@@ -30,18 +32,19 @@ export default function Hero() {
                           El browser lo pinta inmediatamente sin esperar JS.
                         */}
                         <h1 className={styles.headline}>
-                            ¡Somos Turbo <br /> <span className={styles.typewriter}>Brand!</span>
+                            {t('¡Somos Turbo', 'We are Turbo')} <br /> <span className={styles.typewriter}>Brand!</span>
                         </h1>
 
                         <p className={styles.lead}>
-                            Somos una agencia de Marketing 5.0 impulsada por inteligencia artificial,
-                            escalamos marcas de comercio online, marcas personales y proyectos de
-                            alto impacto desde 0.
+                            {t(
+                                'Somos una agencia de Marketing 5.0 impulsada por inteligencia artificial, escalamos marcas de comercio online, marcas personales y proyectos de alto impacto desde 0.',
+                                'We are a Marketing 5.0 agency powered by artificial intelligence. We scale e‑commerce brands, personal brands and high-impact projects from the ground up.',
+                            )}
                         </p>
                     </div>
 
                     <div className={styles.cardsWrapper}>
-                        <HeroCards />
+                        <HeroCards lang={lang} />
                     </div>
                 </div>
 

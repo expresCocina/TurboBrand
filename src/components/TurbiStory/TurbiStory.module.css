@@ -73,6 +73,11 @@
     text-wrap: pretty;
 }
 
+/* Dos saludos seguidos (uno por idioma): van juntos, como un solo bloque. */
+.greeting + .greeting {
+    margin-top: 0.6rem;
+}
+
 .note {
     margin-top: 1.25rem;
     padding-top: 1.25rem;

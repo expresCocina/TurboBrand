@@ -2,15 +2,22 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { Target, TrendingUp, BadgeCheck, MessageCircle, Check } from "lucide-react";
-import styles from "./page.module.css";
+import { useI18n } from "@/contexts/LangContext";
+import styles from "./AgendaPage.module.css";
 
+/*
+ * Página de agenda, en los dos idiomas: la usan (es)/agenda/page.tsx y (en)/en/agenda/page.tsx.
+ *
+ * "value" es lo que se envía a /api/meetings y se guarda: siempre en español, porque el panel
+ * de administración y los correos lo usan tal cual. En inglés solo cambia el nombre que se muestra.
+ */
 const MEETING_TYPES = [
-  "Consultoría Estratégica",
-  "Pauta Digital",
-  "Ingeniería Web",
-  "Automatización",
-  "Clases Personalizadas",
-  "Otro",
+  { value: "Consultoría Estratégica", en: "Strategy Consulting" },
+  { value: "Pauta Digital", en: "Paid Media" },
+  { value: "Ingeniería Web", en: "Web Engineering" },
+  { value: "Automatización", en: "Automation" },
+  { value: "Clases Personalizadas", en: "Private Training" },
+  { value: "Otro", en: "Other" },
 ];
 
 const TIME_SLOTS = [
@@ -55,6 +62,7 @@ const INITIAL: FormData = {
 };
 
 export default function AgendaPage() {
+  const { t } = useI18n();
   const [form, setForm] = useState<FormData>(INITIAL);
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [loading, setLoading] = useState(false);
@@ -89,15 +97,15 @@ export default function AgendaPage() {
 
   const validate = () => {
     const e: Partial<FormData> = {};
-    if (!form.name.trim())        e.name = "El nombre es requerido.";
-    if (!form.email.trim())       e.email = "El correo es requerido.";
-    else if (!/\S+@\S+\.\S+/.test(form.email)) e.email = "Correo inválido.";
-    if (!form.phone.trim())       e.phone = "El teléfono es requerido.";
-    if (!form.meeting_type)       e.meeting_type = "Selecciona el tipo de reunión.";
-    if (!form.date)               e.date = "Selecciona una fecha.";
-    else if (form.date < getTodayStr()) e.date = "La fecha no puede ser en el pasado.";
-    else if (isWeekend(form.date))      e.date = "Solo se permiten días hábiles (lunes a viernes).";
-    if (!form.time)               e.time = "Selecciona una hora.";
+    if (!form.name.trim())        e.name = t("El nombre es requerido.", "Name is required.");
+    if (!form.email.trim())       e.email = t("El correo es requerido.", "Email is required.");
+    else if (!/\S+@\S+\.\S+/.test(form.email)) e.email = t("Correo inválido.", "Invalid email.");
+    if (!form.phone.trim())       e.phone = t("El teléfono es requerido.", "Phone is required.");
+    if (!form.meeting_type)       e.meeting_type = t("Selecciona el tipo de reunión.", "Select the meeting type.");
+    if (!form.date)               e.date = t("Selecciona una fecha.", "Select a date.");
+    else if (form.date < getTodayStr()) e.date = t("La fecha no puede ser en el pasado.", "The date can't be in the past.");
+    else if (isWeekend(form.date))      e.date = t("Solo se permiten días hábiles (lunes a viernes).", "Only business days are available (Monday to Friday).");
+    if (!form.time)               e.time = t("Selecciona una hora.", "Select a time.");
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -117,18 +125,19 @@ export default function AgendaPage() {
       const data = await res.json();
       if (!res.ok) {
         if (data.code === 'SLOT_TAKEN') {
-          setErrors((prev) => ({ ...prev, time: 'Este horario ya está reservado. Elige otra hora o fecha.' }));
+          setErrors((prev) => ({ ...prev, time: t('Este horario ya está reservado. Elige otra hora o fecha.', 'This time slot is already booked. Choose another time or date.') }));
           // Refresh slots to reflect any new bookings
           await fetchSlots(form.date);
         } else {
-          setApiError(data.error || "Ocurrió un error. Intenta nuevamente.");
+          // El detalle que devuelve la API viene en español: en inglés se muestra el mensaje general.
+          setApiError(t(data.error || "Ocurrió un error. Intenta nuevamente.", "Something went wrong. Please try again."));
         }
         return;
       }
       setSuccess(true);
       setForm(INITIAL);
     } catch {
-      setApiError("Error de conexión. Por favor intenta nuevamente.");
+      setApiError(t("Error de conexión. Por favor intenta nuevamente.", "Connection error. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -140,45 +149,48 @@ export default function AgendaPage() {
         {/* Left Column: Hero + Info */}
         <section className={styles.leftCol}>
           <div className={styles.heroContent}>
-            <span className={styles.badge}>Agenda tu reunión</span>
+            <span className={styles.badge}>{t("Agenda tu reunión", "Book your meeting")}</span>
             <h1 className={styles.heroTitle}>
-              Hablemos de hacer<br />
-              <span className={styles.gradient}>crecer tu marca</span>
+              {t("Hablemos de hacer", "Let's talk about")}<br />
+              <span className={styles.gradient}>{t("crecer tu marca", "growing your brand")}</span>
             </h1>
             <p className={styles.heroSub}>
-              Reserva una sesión gratuita con nuestro equipo. Analizamos tu negocio y te presentamos una estrategia personalizada.
+              {t(
+                "Reserva una sesión gratuita con nuestro equipo. Analizamos tu negocio y te presentamos una estrategia personalizada.",
+                "Book a free session with our team. We review your business and present a strategy tailored to you.",
+              )}
             </p>
           </div>
 
           <aside className={styles.sideInfo}>
-            <h3>¿Por qué reunirte con nosotros?</h3>
+            <h3>{t("¿Por qué reunirte con nosotros?", "Why meet with us?")}</h3>
             <ul className={styles.benefitList}>
               <li>
                 <span className={styles.benefitIcon} aria-hidden="true"><Target size={22} /></span>
                 <div>
-                  <strong>Estrategia personalizada</strong>
-                  <p>Analizamos tu negocio y te damos un plan de acción claro.</p>
+                  <strong>{t("Estrategia personalizada", "A tailored strategy")}</strong>
+                  <p>{t("Analizamos tu negocio y te damos un plan de acción claro.", "We review your business and give you a clear action plan.")}</p>
                 </div>
               </li>
               <li>
                 <span className={styles.benefitIcon} aria-hidden="true"><TrendingUp size={22} /></span>
                 <div>
-                  <strong>Expertos en Marketing 5.0</strong>
-                  <p>IA + creatividad para escalar marcas en Colombia.</p>
+                  <strong>{t("Expertos en Marketing 5.0", "Marketing 5.0 experts")}</strong>
+                  <p>{t("IA + creatividad para escalar marcas en Colombia.", "AI + creativity to scale brands.")}</p>
                 </div>
               </li>
               <li>
                 <span className={styles.benefitIcon} aria-hidden="true"><BadgeCheck size={22} /></span>
                 <div>
-                  <strong>Resultados comprobados</strong>
-                  <p>Clientes con crecimiento real en ventas y reconocimiento.</p>
+                  <strong>{t("Resultados comprobados", "Proven results")}</strong>
+                  <p>{t("Clientes con crecimiento real en ventas y reconocimiento.", "Clients with real growth in sales and brand awareness.")}</p>
                 </div>
               </li>
               <li>
                 <span className={styles.benefitIcon} aria-hidden="true"><MessageCircle size={22} /></span>
                 <div>
-                  <strong>Sin compromisos</strong>
-                  <p>La primera sesión es completamente gratuita.</p>
+                  <strong>{t("Sin compromisos", "No strings attached")}</strong>
+                  <p>{t("La primera sesión es completamente gratuita.", "The first session is completely free.")}</p>
                 </div>
               </li>
             </ul>
@@ -191,10 +203,12 @@ export default function AgendaPage() {
             {success ? (
               <div className={styles.successState}>
                 <div className={styles.successIcon} aria-hidden="true"><Check size={28} /></div>
-                <h2>¡Reunión agendada exitosamente!</h2>
+                <h2>{t("¡Reunión agendada exitosamente!", "Your meeting is booked")}</h2>
                 <p>
-                  Recibirás un correo de confirmación con los detalles de tu cita.
-                  Si necesitas cambiar algo, contáctanos por WhatsApp.
+                  {t(
+                    "Recibirás un correo de confirmación con los detalles de tu cita. Si necesitas cambiar algo, contáctanos por WhatsApp.",
+                    "You'll receive a confirmation email with the details of your appointment. If you need to change anything, contact us on WhatsApp.",
+                  )}
                 </p>
                 <div className={styles.successActions}>
                   <a
@@ -203,21 +217,21 @@ export default function AgendaPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Contactar por WhatsApp
+                    {t("Contactar por WhatsApp", "Contact us on WhatsApp")}
                   </a>
                   <button
                     className={styles.newBtn}
                     onClick={() => setSuccess(false)}
                   >
-                    Agendar otra reunión
+                    {t("Agendar otra reunión", "Book another meeting")}
                   </button>
                 </div>
               </div>
             ) : (
               <>
                 <div className={styles.formHeader}>
-                  <h2 className={styles.formTitle}>Completa tus datos</h2>
-                  <p className={styles.formSub}>Todos los campos marcados con * son requeridos.</p>
+                  <h2 className={styles.formTitle}>{t("Completa tus datos", "Fill in your details")}</h2>
+                  <p className={styles.formSub}>{t("Todos los campos marcados con * son requeridos.", "All fields marked with * are required.")}</p>
                 </div>
 
                 {apiError && (
@@ -230,11 +244,11 @@ export default function AgendaPage() {
                   <div className={styles.row}>
                     {/* Nombre */}
                     <div className={styles.field}>
-                      <label htmlFor="ag-name">Nombre completo *</label>
+                      <label htmlFor="ag-name">{t("Nombre completo *", "Full name *")}</label>
                       <input
                         id="ag-name"
                         type="text"
-                        placeholder="Juan Pérez"
+                        placeholder={t("Juan Pérez", "John Smith")}
                         value={form.name}
                         onChange={(e) => set("name", e.target.value)}
                         className={errors.name ? styles.inputError : ""}
@@ -244,11 +258,11 @@ export default function AgendaPage() {
 
                     {/* Email */}
                     <div className={styles.field}>
-                      <label htmlFor="ag-email">Correo electrónico *</label>
+                      <label htmlFor="ag-email">{t("Correo electrónico *", "Email *")}</label>
                       <input
                         id="ag-email"
                         type="email"
-                        placeholder="juan@empresa.com"
+                        placeholder={t("juan@empresa.com", "john@company.com")}
                         value={form.email}
                         onChange={(e) => set("email", e.target.value)}
                         className={errors.email ? styles.inputError : ""}
@@ -260,11 +274,11 @@ export default function AgendaPage() {
                   <div className={styles.row}>
                     {/* Teléfono */}
                     <div className={styles.field}>
-                      <label htmlFor="ag-phone">Teléfono *</label>
+                      <label htmlFor="ag-phone">{t("Teléfono *", "Phone *")}</label>
                       <input
                         id="ag-phone"
                         type="tel"
-                        placeholder="+57 300 000 0000"
+                        placeholder={t("+57 300 000 0000", "+1 305 000 0000")}
                         value={form.phone}
                         onChange={(e) => set("phone", e.target.value)}
                         className={errors.phone ? styles.inputError : ""}
@@ -274,16 +288,16 @@ export default function AgendaPage() {
 
                     {/* Tipo de reunión */}
                     <div className={styles.field}>
-                      <label htmlFor="ag-type">Tipo de reunión *</label>
+                      <label htmlFor="ag-type">{t("Tipo de reunión *", "Meeting type *")}</label>
                       <select
                         id="ag-type"
                         value={form.meeting_type}
                         onChange={(e) => set("meeting_type", e.target.value)}
                         className={errors.meeting_type ? styles.inputError : ""}
                       >
-                        <option value="">Selecciona una opción...</option>
-                        {MEETING_TYPES.map((t) => (
-                          <option key={t} value={t}>{t}</option>
+                        <option value="">{t("Selecciona una opción...", "Choose one...")}</option>
+                        {MEETING_TYPES.map((m) => (
+                          <option key={m.value} value={m.value}>{t(m.value, m.en)}</option>
                         ))}
                       </select>
                       {errors.meeting_type && <span className={styles.errorMsg}>{errors.meeting_type}</span>}
@@ -293,7 +307,7 @@ export default function AgendaPage() {
                   <div className={styles.row}>
                     {/* Fecha */}
                     <div className={styles.field}>
-                      <label htmlFor="ag-date">Fecha *</label>
+                      <label htmlFor="ag-date">{t("Fecha *", "Date *")}</label>
                       <input
                         id="ag-date"
                         type="date"
@@ -302,7 +316,7 @@ export default function AgendaPage() {
                         onChange={(e) => {
                           const val = e.target.value;
                           if (val && isWeekend(val)) {
-                            setErrors((prev) => ({ ...prev, date: "Solo se permiten días hábiles (lunes a viernes)." }));
+                            setErrors((prev) => ({ ...prev, date: t("Solo se permiten días hábiles (lunes a viernes).", "Only business days are available (Monday to Friday).") }));
                             set("date", val);
                           } else {
                             set("date", val);
@@ -315,13 +329,13 @@ export default function AgendaPage() {
                         className={errors.date ? styles.inputError : ""}
                       />
                       {errors.date && <span className={styles.errorMsg}>{errors.date}</span>}
-                      {!errors.date && <span className={styles.hint}>Solo días hábiles (lun–vie)</span>}
+                      {!errors.date && <span className={styles.hint}>{t("Solo días hábiles (lun–vie)", "Business days only (Mon–Fri)")}</span>}
                     </div>
 
                     {/* Hora */}
                     <div className={styles.field}>
                       <label htmlFor="ag-time">
-                        Hora *{loadingSlots && <span className={styles.hint}> Cargando disponibilidad...</span>}
+                        {t("Hora *", "Time *")}{loadingSlots && <span className={styles.hint}>{t(" Cargando disponibilidad...", " Checking availability...")}</span>}
                       </label>
                       <select
                         id="ag-time"
@@ -331,29 +345,29 @@ export default function AgendaPage() {
                         disabled={!form.date || loadingSlots}
                       >
                         <option value="">
-                          {!form.date ? "Selecciona primero una fecha" : "Selecciona una hora..."}
+                          {!form.date ? t("Selecciona primero una fecha", "Pick a date first") : t("Selecciona una hora...", "Select a time...")}
                         </option>
-                        {TIME_SLOTS.map((t) => {
-                          const isBooked = bookedSlots.includes(t);
+                        {TIME_SLOTS.map((slot) => {
+                          const isBooked = bookedSlots.includes(slot);
                           return (
-                            <option key={t} value={t} disabled={isBooked}>
-                              {formatTimeLabel(t)}{isBooked ? " (ocupado)" : ""}
+                            <option key={slot} value={slot} disabled={isBooked}>
+                              {formatTimeLabel(slot)}{isBooked ? t(" (ocupado)", " (booked)") : ""}
                             </option>
                           );
                         })}
                       </select>
                       {errors.time && <span className={styles.errorMsg}>{errors.time}</span>}
-                      {!errors.time && <span className={styles.hint}>Zona horaria: Colombia (GMT-5)</span>}
+                      {!errors.time && <span className={styles.hint}>{t("Zona horaria: Colombia (GMT-5)", "Times are in Colombia time (GMT-5)")}</span>}
                     </div>
                   </div>
 
                   {/* Mensaje */}
                   <div className={styles.field}>
-                    <label htmlFor="ag-message">Mensaje <span className={styles.optional}>(opcional)</span></label>
+                    <label htmlFor="ag-message">{t("Mensaje", "Message")} <span className={styles.optional}>{t("(opcional)", "(optional)")}</span></label>
                     <textarea
                       id="ag-message"
                       rows={3}
-                      placeholder="Cuéntanos brevemente sobre tu negocio y qué esperas de esta reunión..."
+                      placeholder={t("Cuéntanos brevemente sobre tu negocio y qué esperas de esta reunión...", "Tell us briefly about your business and what you expect from this meeting...")}
                       value={form.message}
                       onChange={(e) => set("message", e.target.value)}
                     />
@@ -365,9 +379,9 @@ export default function AgendaPage() {
                     disabled={loading}
                   >
                     {loading ? (
-                      <span className={styles.spinner}>Agendando...</span>
+                      <span className={styles.spinner}>{t("Agendando...", "Booking...")}</span>
                     ) : (
-                      "Agendar Reunión"
+                      t("Agendar Reunión", "Book Meeting")
                     )}
                   </button>
                 </form>

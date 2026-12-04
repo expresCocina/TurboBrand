@@ -6,9 +6,11 @@ import Image from 'next/image';
 import { Instagram, Facebook } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { openCookiePreferences } from '@/lib/consent';
+import { useI18n } from '@/contexts/LangContext';
 
 export default function Footer() {
     const pathname = usePathname();
+    const { t, href } = useI18n();
     const isAdminRoute = pathname?.startsWith('/admin');
 
     return (
@@ -26,14 +28,14 @@ export default function Footer() {
                             />
                         </div>
                         <p style={{ color: 'var(--text-secondary)' }}>
-                            Agencia de Marketing Digital & Growth.
+                            {t('Agencia de Marketing Digital & Growth.', 'Digital Marketing & Growth Agency.')}
                             <br />
-                            Impulsada por Inteligencia Artificial.
+                            {t('Impulsada por Inteligencia Artificial.', 'Powered by Artificial Intelligence.')}
                         </p>
                     </div>
 
                     <div className={styles.infoCol}>
-                        <p className={styles.footerColLabel}>Contacto</p>
+                        <p className={styles.footerColLabel}>{t('Contacto', 'Contact')}</p>
                         <p>Carrera 43 A # 16 sur 245, piso 3, Poblado</p>
                         <p>Medellín, Colombia</p>
 
@@ -49,7 +51,7 @@ export default function Footer() {
                 </div>
 
                 <div className={styles.madeBy}>
-                    Hecho por{' '}
+                    {t('Hecho por', 'Made by')}{' '}
                     <Link
                         href="https://wa.me/573007543238"
                         target="_blank"
@@ -61,17 +63,17 @@ export default function Footer() {
                 </div>
 
                 <div className={styles.copyright}>
-                    &copy; {new Date().getFullYear()} Turbo Brand. Todos los derechos reservados.
+                    &copy; {new Date().getFullYear()} Turbo Brand. {t('Todos los derechos reservados.', 'All rights reserved.')}
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 15px', justifyContent: 'center', marginTop: '10px' }}>
-                        <Link href="/politicas" className={styles.adminLink}>
-                            Políticas y Términos
+                        <Link href={href('/politicas')} className={styles.adminLink}>
+                            {t('Políticas y Términos', 'Policies and Terms')}
                         </Link>
                         <button
                             type="button"
                             className={`${styles.adminLink} ${styles.linkButton}`}
                             onClick={openCookiePreferences}
                         >
-                            Preferencias de cookies
+                            {t('Preferencias de cookies', 'Cookie preferences')}
                         </button>
                     </div>
                 </div>

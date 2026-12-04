@@ -3,11 +3,15 @@ import dynamic from 'next/dynamic';
 import Hero from '@/components/Hero/Hero';
 import SectionWrapper from '@/components/SectionWrapper/SectionWrapper';
 import TurbiStory from '@/components/TurbiStory/TurbiStory';
+import Presencia from '@/components/Presencia/Presencia';
 import CineRuntime from '@/components/cine/CineRuntime';
+import type { Lang } from '@/lib/i18n';
 import '@/components/cine/film.css';
 import '@/components/cine/site-film.css';
 
 /*
+ * La portada, en el idioma que pida la página: (es)/page.tsx o (en)/en/page.tsx.
+ *
  * Hero: Server Component — el h1 (LCP móvil) está en el HTML inicial.
  *
  * Below-the-fold: dynamic import con placeholders de altura fija
@@ -50,7 +54,7 @@ const SHOTS = [
     { file: 's6', pos: '50 0', kind: 'center', scrim: 'veil', delay: 0 },      // Contacto
 ];
 
-export default function Home() {
+export default function HomePage({ lang }: { lang: Lang }) {
     return (
         <main className="rs-cine">
             <div className="film" aria-hidden="true">
@@ -78,15 +82,18 @@ export default function Home() {
             <div className="rs-cine__content">
                 {/* Hero: Server Component — h1 en HTML inicial → LCP rápido en móvil */}
                 <div data-scene>
-                    <Hero />
+                    <Hero lang={lang} />
                 </div>
 
                 {/* Recorrido de Turbi: el personaje queda fijo y cambia de traje capítulo a capítulo. */}
                 <div data-scene>
-                    <TurbiStory />
+                    <TurbiStory lang={lang} />
                 </div>
 
                 <div data-scene>
+                    {/* Presencia internacional: el globo con los países donde hay clientes. */}
+                    <Presencia lang={lang} />
+
                     <SectionWrapper id="nosotros">
                         <Nosotros />
                     </SectionWrapper>

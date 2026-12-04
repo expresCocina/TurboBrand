@@ -1,0 +1,171 @@
+/* Presencia internacional: el gris del sitio, texto a la izquierda y el globo a la derecha.
+   Misma tipografía de etiqueta y título que el recorrido de Turbi, que va justo antes. */
+
+.section {
+    position: relative;
+    background: #252525;
+    color: #ffffff;
+    padding: 4.5rem 0;
+}
+
+.inner {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    align-items: center;
+    gap: 3rem;
+}
+
+.label {
+    margin-bottom: 1.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.title {
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.06;
+    color: #ffffff;
+    text-wrap: balance;
+}
+
+.lede {
+    margin-top: 1.25rem;
+    max-width: 44ch;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.82);
+    text-wrap: pretty;
+}
+
+.list {
+    display: grid;
+    /* De norte a sur, leyendo hacia abajo: cuatro en la primera columna y tres en la segunda. */
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    gap: 0.7rem 2.5rem;
+    margin-top: 2rem;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    list-style: none;
+}
+
+.list li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.list li::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e0218a;
+}
+
+/* ---------- Globo ---------- */
+.globe {
+    position: relative;
+    justify-self: end;
+    width: 100%;
+    max-width: 27rem;
+    aspect-ratio: 1;
+}
+
+.globe img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.pins {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Cada punto se ancla en su coordenada (--x, --y: porcentaje del cuadro del globo). */
+.pin {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 0;
+    height: 0;
+}
+
+.pin i {
+    position: absolute;
+    left: -5px;
+    top: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #252525;
+    box-sizing: border-box;
+}
+
+.pin span {
+    position: absolute;
+    top: 0;
+    left: 10px;
+    translate: 0 -50%;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #252525;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: #ffffff;
+}
+
+.pin[data-side="left"] span {
+    left: auto;
+    right: 10px;
+}
+
+/* ---------- Tablet y móvil: texto arriba, globo debajo ---------- */
+@media (max-width: 900px) {
+    .section {
+        padding: 3.5rem 0 3rem;
+    }
+
+    .inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.25rem;
+    }
+
+    .title {
+        font-size: clamp(1.9rem, 8vw, 2.5rem);
+    }
+
+    .lede {
+        font-size: 1rem;
+    }
+
+    .globe {
+        justify-self: center;
+        max-width: 24rem;
+    }
+
+    .pin span {
+        font-size: 0.68rem;
+        padding: 0.15rem 0.45rem;
+    }
+}
