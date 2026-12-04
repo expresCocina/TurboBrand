@@ -119,6 +119,7 @@ export default function CookieConsent() {
         <section
             ref={cardRef}
             className={styles.card}
+            data-state={panel ? 'panel' : 'bar'}
             role="dialog"
             aria-modal="false"
             aria-labelledby="cookie-title"

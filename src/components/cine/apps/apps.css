@@ -22,6 +22,10 @@
   .cine .ap-hero .actions { margin-top: 1.15rem; }
   .cine .ap-hero .tb-chips { margin-top: 1rem; }
 }
+@media (min-width: 901px) and (max-height: 640px) {
+  .cine .ap-hero .ap-field { margin-top: 0.85rem; }
+  .cine .ap-hero .actions { margin-top: 0.85rem; }
+}
 
 /* La foto cubre la portada entera, pegada a la derecha para que el celular nunca se corte. */
 .cine .ap-shot { position: absolute; inset: 0; z-index: -1; overflow: hidden; container-type: size; background: #08070a; }
