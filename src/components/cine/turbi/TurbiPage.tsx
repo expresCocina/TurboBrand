@@ -66,14 +66,14 @@ export default function TurbiPage({ lang }: { lang: Lang }) {
                                         Menos conversaciones perdidas. Más oportunidades para tu negocio.
                                     </>,
                                     <>
-                                        Meet <strong>Turbi</strong>. Your 24/7 sales agent with the INC approach and a full CRM.
+                                        Meet <strong>Turbi</strong>. Your 24/7 sales agent with the INC method and a full CRM.
                                         Fewer lost conversations. More opportunities for your business.
                                     </>,
                                 )}
                             </p>
                             <div className="actions rise" style={d(5)}>
-                                <a className="btn btn--solid" href={TURBI_DEMO} {...ext}>{t('Ver demo interactiva', 'See the interactive demo')} <Arrow /></a>
-                                <a className="btn btn--ghost" href={c.waDemo} {...ext}>{t('Quiero mi agente a la medida', 'I want my tailored agent')}</a>
+                                <a className="btn btn--solid" href={TURBI_DEMO} {...ext}>{t('Ver demo interactiva', 'Try the interactive demo')} <Arrow /></a>
+                                <a className="btn btn--ghost" href={c.waDemo} {...ext}>{t('Quiero mi agente a la medida', 'I want a custom agent')}</a>
                             </div>
                             <ul className="tb-chips rise" style={d(6)}>
                                 <li>{t('Tecnología propia', 'Proprietary technology')}</li>
@@ -88,7 +88,7 @@ export default function TurbiPage({ lang }: { lang: Lang }) {
                                 depth="/turbi/turbi-original-depth.webp?v=2"
                                 alt={t(
                                     'Turbi principal de Turbo Brand con hoodie magenta, ojos verdes, audífonos y tablet holográfica',
-                                    'Turbo Brand’s main Turbi with a magenta hoodie, green eyes, headphones and a holographic tablet',
+                                    'Turbo Brand’s main Turbi in a magenta hoodie, with green eyes, a headset and a holographic tablet',
                                 )}
                                 width={1000}
                                 height={1333}
@@ -143,7 +143,7 @@ export default function TurbiPage({ lang }: { lang: Lang }) {
                                     <h3>{t('Chatcenter + Agente IA', 'Chatcenter + AI Agent')}</h3>
                                     <p>{t(
                                         'Atiende, califica y acompaña a tus prospectos. Turbi conversa; tu equipo mantiene el control.',
-                                        'Serve, qualify and support your prospects. Turbi does the talking; your team stays in control.',
+                                        'Engage, qualify and guide your prospects. Turbi does the talking; your team stays in control.',
                                     )}</p>
                                     <span className="tb-card__go">{t('Quiero vender con Turbi', 'I want to sell with Turbi')} <Arrow className="" /></span>
                                 </a>
@@ -210,21 +210,21 @@ export default function TurbiPage({ lang }: { lang: Lang }) {
                                         ))}
                                         <p className="tb-chat__found">
                                             <span>{t('Turbi detecta una necesidad', 'Turbi detects a need')}</span>
-                                            {t('Atención en equipo + seguimiento de leads', 'Team service + lead follow-up')} <b>SQL</b>
+                                            {t('Atención en equipo + seguimiento de leads', 'Team inbox + lead follow-up')} <b>SQL</b>
                                         </p>
                                         <a className="btn btn--solid btn--sm" href={TURBI_DEMO} {...ext}>{t('Ahora prueba tu propia conversación', 'Now try your own conversation')} <Arrow /></a>
                                     </div>
                                 </div>
                             </div>
                             <dl className="tb-facts rise" style={d(5)}>
-                                <div><dt>{t('atención configurada para tu negocio', 'service configured for your business')}</dt><dd>24/7</dd></div>
+                                <div><dt>{t('atención configurada para tu negocio', 'support configured for your business')}</dt><dd>24/7</dd></div>
                                 <div><dt>{t('Respuesta objetivo', 'Target response')}</dt><dd>&lt;15 s*</dd></div>
                                 <div><dt>{t('Buenas prácticas de WhatsApp', 'WhatsApp best practices')}</dt><dd>{t('API oficial', 'Official API')}</dd></div>
                             </dl>
                             <p className="tb-fine rise" style={d(6)}>
                                 {t(
                                     '*Objetivo de respuesta sujeto a integración, disponibilidad y carga. La configuración de contactos reduce riesgos; no garantiza ausencia de bloqueos.',
-                                    '*Response target subject to integration, availability and load. Contact configuration reduces risk; it does not guarantee the absence of blocks.',
+                                    '*Response target subject to integration, availability and load. Contact configuration reduces risk; it does not guarantee your number will never be banned.',
                                 )}
                             </p>
                         </div>
@@ -235,7 +235,7 @@ export default function TurbiPage({ lang }: { lang: Lang }) {
                         <div className="wrap">
                             <p className="eyebrow rise" style={d(0)}>{t('02 — TU OPERACIÓN, SIN PUNTOS CIEGOS', '02 — YOUR OPERATION, NO BLIND SPOTS')}</p>
                             <h2 className="title">
-                                <span className="ln"><span>{t('No más leads sueltos.', 'No more loose leads.')}</span></span>
+                                <span className="ln"><span>{t('No más leads sueltos.', 'No more scattered leads.')}</span></span>
                                 <span className="ln"><span>{t(<>Un CRM <em>de verdad.</em></>, <>A <em>real CRM.</em></>)}</span></span>
                             </h2>
                             <p className="lede rise" style={d(3)}>
@@ -331,7 +331,7 @@ export default function TurbiPage({ lang }: { lang: Lang }) {
                                                 patrones de lenguaje y una ruta de conversación orientada al siguiente paso.
                                             </>,
                                             <>
-                                                This is what we call our approach to sales configuration: knowledge of your business,
+                                                INC, from its initials in Spanish, is the name of our approach to sales configuration: knowledge of your business,
                                                 language patterns and a conversation path oriented toward the next step.
                                             </>,
                                         )}
@@ -362,7 +362,7 @@ export default function TurbiPage({ lang }: { lang: Lang }) {
                                 ))}
                             </ol>
                             <p className="fact rise" style={d(5)}>
-                                <b>{t('INSPIRACIÓN PARA EL DISEÑO COMERCIAL · SPIN · Sandler · PNL comercial', 'INSPIRATION FOR THE SALES DESIGN · SPIN · Sandler · Sales NLP')}</b>
+                                <b>{t('INSPIRACIÓN PARA EL DISEÑO COMERCIAL · SPIN · Sandler · PNL comercial', 'INSPIRATION FOR THE SALES DESIGN · SPIN · Sandler · Neuro-linguistic programming')}</b>
                                 {t(
                                     'Preguntas de diagnóstico, acuerdos claros y lenguaje de valor. La urgencia solo se comunica cuando es real y verificable.',
                                     'Diagnostic questions, clear agreements and the language of value. Urgency is only communicated when it is real and verifiable.',
@@ -426,7 +426,7 @@ export default function TurbiPage({ lang }: { lang: Lang }) {
                                         entender objeciones y proponer el siguiente paso. No para presionar.
                                     </>,
                                     <>
-                                        Sales NLP (neuro-linguistic programming) and selling methodologies as inspiration to listen,
+                                        Neuro-linguistic programming (NLP) and selling methodologies as inspiration to listen,
                                         understand objections and propose the next step. Not to pressure.
                                     </>,
                                 )}

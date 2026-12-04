@@ -10,14 +10,14 @@ export default function Nosotros() {
     const { t } = useI18n();
 
     return (
-        <section className={styles.nosotrosSection} id="nosotros">
+        <section className={styles.nosotrosSection}>
             <div className={styles.nosotrosContainer}>
                 <div className={styles.nosotrosHeader}>
                     <h2 className={styles.nosotrosTitle}>{t('¿Quiénes Somos?', 'Who We Are')}</h2>
                     <p className={styles.nosotrosIntro}>
                         {t(
                             'Turbo Brand es una agencia de marketing digital 5.0 especializada en pauta, diseños web y procesos de alto impacto.',
-                            'Turbo Brand is a digital marketing 5.0 agency specialized in paid media, web design and high-impact processes.',
+                            'Turbo Brand is a Marketing 5.0 agency specializing in paid media, web design and high-impact processes.',
                         )}
                     </p>
                 </div>
@@ -52,7 +52,7 @@ export default function Nosotros() {
                                         )
                                         : t(
                                             'Ser la agencia reconocida por nuestro enfoque de crecimiento, nuestra transparencia y la claridad con la que demostramos el impacto de cada inversión.',
-                                            'To be the agency known for our growth mindset, our transparency and the clarity with which we show the impact of every investment.',
+                                            'To be the agency known for our focus on growth, our transparency and the clarity with which we show the impact of every investment.',
                                         )}
                                 </p>
                             </div>
@@ -89,7 +89,7 @@ export default function Nosotros() {
                         <div className={styles.kanbanCard}>
                             <div className={styles.cardCategory}>TECH</div>
                             <h4>{t('Automatización', 'Automation')}</h4>
-                            <p>{t('Escalamos tu marketing para que tú no pierdas tiempo.', 'We scale your marketing so you do not lose time.')}</p>
+                            <p>{t('Escalamos tu marketing para que tú no pierdas tiempo.', 'We scale your marketing so you do not waste time.')}</p>
                         </div>
                     </div>
                 </div>

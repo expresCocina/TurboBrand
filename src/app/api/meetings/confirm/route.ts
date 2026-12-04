@@ -1,30 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 import { Resend } from 'resend';
+import { confirmedEmail, esc, formatDate, formatTime } from '@/lib/meetingEmails';
+import { localePath, type Lang } from '@/lib/i18n';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-function formatDate(dateStr: string) {
-  const [year, month, day] = dateStr.split('-');
-  const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-  return `${parseInt(day)} de ${months[parseInt(month) - 1]} de ${year}`;
-}
-
-function formatTime(t: string) {
-  const [hh, mm] = t.split(':');
-  const h = parseInt(hh);
-  const ampm = h >= 12 ? 'PM' : 'AM';
-  return `${h % 12 || 12}:${mm} ${ampm}`;
-}
-
-// GET /api/meetings/confirm?id=UUID
-// Called when the client clicks "Confirmar Cita" in their email
+// GET /api/meetings/confirm?id=UUID[&lang=en]
+// Called when the client clicks "Confirmar Cita" / "Confirm meeting" in their email.
+// "lang" viene del enlace del correo: quien agendó en inglés vuelve a la página en inglés
+// y recibe la confirmación en inglés.
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const id = searchParams.get('id');
+  const lang: Lang = searchParams.get('lang') === 'en' ? 'en' : 'es';
+  const done = (query: string) => NextResponse.redirect(new URL(`${localePath('/agenda/confirmada', lang)}?${query}`, req.url));
 
   if (!id) {
-    return NextResponse.redirect(new URL('/agenda/confirmada?error=1', req.url));
+    return done('error=1');
   }
 
   // Fetch ALL fields needed for emails
@@ -35,15 +28,15 @@ export async function GET(req: NextRequest) {
     .single();
 
   if (fetchError || !meeting) {
-    return NextResponse.redirect(new URL('/agenda/confirmada?error=1', req.url));
+    return done('error=1');
   }
 
   if (meeting.status === 'confirmed') {
-    return NextResponse.redirect(new URL('/agenda/confirmada?already=1', req.url));
+    return done('already=1');
   }
 
   if (meeting.status === 'cancelled') {
-    return NextResponse.redirect(new URL('/agenda/confirmada?error=2', req.url));
+    return done('error=2');
   }
 
   // Update to confirmed
@@ -54,7 +47,7 @@ export async function GET(req: NextRequest) {
 
   if (updateError) {
     console.error('[meetings/confirm] Update error:', updateError);
-    return NextResponse.redirect(new URL('/agenda/confirmada?error=1', req.url));
+    return done('error=1');
   }
 
   // ── Send emails (non-blocking — don't let email failure block the redirect) ──
@@ -63,48 +56,29 @@ export async function GET(req: NextRequest) {
     const notifyEmail = process.env.MEETINGS_NOTIFY_EMAIL || fromEmail;
     const gerencia = 'gerencia@turbobrandcol.com';
 
-    // Try to retrieve the meet_link if stored (may not be in schema yet — graceful fallback)
-    const meetLink: string | undefined = (meeting as Record<string, unknown>).meet_link as string | undefined;
+    // Enlace de Google Meet guardado al agendar. Se lee en una consulta aparte: si la columna
+    // no existiera, esta consulta falla sola y el correo sale sin el botón, sin afectar la confirmación.
+    let meetLink: string | undefined;
+    try {
+      const { data: linkRow } = await supabaseAdmin
+        .from('meetings')
+        .select('meet_link')
+        .eq('id', id)
+        .maybeSingle();
+      const link = (linkRow as { meet_link?: string | null } | null)?.meet_link;
+      if (typeof link === 'string' && link.startsWith('https://')) meetLink = link;
+    } catch {
+      /* sin enlace */
+    }
 
-    const clientHtml = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>¡Reunión Confirmada!</title></head>
-<body style="margin:0;padding:0;font-family:'Outfit',Arial,sans-serif;background:#f4f4f4;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:40px 20px;"><tr><td align="center">
-    <table width="600" cellpadding="0" cellspacing="0" style="background:#0a0a0a;border-radius:16px;overflow:hidden;max-width:600px;width:100%;">
-      <tr><td style="background:linear-gradient(135deg,#00897B 0%,#00BCD4 100%);padding:36px 40px;text-align:center;">
-        <p style="margin:0;color:#fff;font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:0.8;">Turbo Brand</p>
-        <h1 style="margin:10px 0 0;color:#fff;font-size:26px;font-weight:700;">¡Tu reunión está confirmada! 🎉</h1>
-      </td></tr>
-      <tr><td style="padding:36px 40px;">
-        <p style="color:rgba(255,255,255,0.85);font-size:16px;line-height:1.6;margin:0 0 24px;">
-          Hola <strong style="color:#fff;">${meeting.name}</strong>, hemos registrado tu confirmación. ¡Todo listo para vernos!
-        </p>
-        <table width="100%" cellpadding="0" cellspacing="0" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;margin-bottom:24px;">
-          <tr><td style="padding:20px;">
-            <table width="100%" cellpadding="8" cellspacing="0">
-              <tr><td style="color:rgba(255,255,255,0.5);font-size:13px;width:38%;">📅 Fecha</td><td style="color:#fff;font-weight:600;">${formatDate(meeting.date)}</td></tr>
-              <tr><td style="color:rgba(255,255,255,0.5);font-size:13px;">⏰ Hora</td><td style="color:#fff;font-weight:600;">${formatTime(meeting.time.substring(0,5))} (Colombia)</td></tr>
-              <tr><td style="color:rgba(255,255,255,0.5);font-size:13px;">🎯 Tipo</td><td style="color:#fff;font-weight:600;">${meeting.meeting_type}</td></tr>
-            </table>
-          </td></tr>
-        </table>
-        ${meetLink ? `
-        <div style="text-align:center;margin-bottom:20px;">
-          <a href="${meetLink}" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#00897B 0%,#00BCD4 100%);color:#fff;text-decoration:none;border-radius:10px;font-weight:700;font-size:16px;">
-            🎥 Unirse a la reunión por Google Meet
-          </a>
-        </div>` : ''}
-        <div style="text-align:center;">
-          <a href="https://wa.me/573007543238" style="display:inline-block;padding:12px 28px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.75);text-decoration:none;border-radius:8px;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,0.12);">
-            📲 Contactar por WhatsApp
-          </a>
-        </div>
-      </td></tr>
-      <tr><td style="border-top:1px solid rgba(255,255,255,0.08);padding:18px 40px;text-align:center;">
-        <p style="color:rgba(255,255,255,0.3);font-size:12px;margin:0;">© 2025 Turbo Brand · turbobrandcol.com</p>
-      </td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+    const clientEmail = confirmedEmail({
+      lang,
+      name: meeting.name,
+      meeting_type: meeting.meeting_type,
+      date: meeting.date,
+      time: meeting.time,
+      meetLink,
+    });
 
     const ownerHtml = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Reunión Confirmada por Cliente</title></head>
 <body style="margin:0;padding:0;font-family:Arial,sans-serif;background:#f4f4f4;">
@@ -117,14 +91,14 @@ export async function GET(req: NextRequest) {
         <table width="100%" cellpadding="0" cellspacing="0" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;">
           <tr><td style="padding:20px;">
             <table width="100%" cellpadding="9" cellspacing="0">
-              <tr><td style="color:rgba(255,255,255,0.5);font-size:13px;width:35%;">👤 Nombre</td><td style="color:#fff;font-weight:600;">${meeting.name}</td></tr>
-              <tr><td style="color:rgba(255,255,255,0.5);font-size:13px;">📧 Correo</td><td style="color:#fff;">${meeting.email}</td></tr>
-              <tr><td style="color:rgba(255,255,255,0.5);font-size:13px;">📱 Teléfono</td><td style="color:#fff;">${meeting.phone}</td></tr>
+              <tr><td style="color:rgba(255,255,255,0.5);font-size:13px;width:35%;">👤 Nombre</td><td style="color:#fff;font-weight:600;">${esc(meeting.name)}</td></tr>
+              <tr><td style="color:rgba(255,255,255,0.5);font-size:13px;">📧 Correo</td><td style="color:#fff;">${esc(meeting.email)}</td></tr>
+              <tr><td style="color:rgba(255,255,255,0.5);font-size:13px;">📱 Teléfono</td><td style="color:#fff;">${esc(meeting.phone)}</td></tr>
               <tr><td style="color:rgba(255,255,255,0.5);font-size:13px;">📅 Fecha</td><td style="color:#fff;">${formatDate(meeting.date)}</td></tr>
               <tr><td style="color:rgba(255,255,255,0.5);font-size:13px;">⏰ Hora</td><td style="color:#fff;">${formatTime(meeting.time.substring(0,5))} (Colombia)</td></tr>
-              <tr><td style="color:rgba(255,255,255,0.5);font-size:13px;">🎯 Tipo</td><td style="color:#FF0080;font-weight:600;">${meeting.meeting_type}</td></tr>
-              ${meetLink ? `<tr><td style="color:rgba(255,255,255,0.5);font-size:13px;">🎥 Google Meet</td><td><a href="${meetLink}" style="color:#00BCD4;font-weight:600;">${meetLink}</a></td></tr>` : ''}
-              ${meeting.message ? `<tr><td style="color:rgba(255,255,255,0.5);font-size:13px;vertical-align:top;padding-top:12px;">💬 Mensaje</td><td style="color:rgba(255,255,255,0.85);padding-top:12px;">${meeting.message}</td></tr>` : ''}
+              <tr><td style="color:rgba(255,255,255,0.5);font-size:13px;">🎯 Tipo</td><td style="color:#FF0080;font-weight:600;">${esc(meeting.meeting_type)}</td></tr>
+              ${meetLink ? `<tr><td style="color:rgba(255,255,255,0.5);font-size:13px;">🎥 Google Meet</td><td><a href="${esc(meetLink)}" style="color:#00BCD4;font-weight:600;">${esc(meetLink)}</a></td></tr>` : ''}
+              ${meeting.message ? `<tr><td style="color:rgba(255,255,255,0.5);font-size:13px;vertical-align:top;padding-top:12px;">💬 Mensaje</td><td style="color:rgba(255,255,255,0.85);padding-top:12px;">${esc(meeting.message)}</td></tr>` : ''}
             </table>
           </td></tr>
         </table>
@@ -143,8 +117,8 @@ export async function GET(req: NextRequest) {
       resend.emails.send({
         from: `Turbo Brand <${fromEmail}>`,
         to: meeting.email,
-        subject: `✅ ¡Reunión confirmada! — ${meeting.meeting_type} | Turbo Brand`,
-        html: clientHtml,
+        subject: clientEmail.subject,
+        html: clientEmail.html,
       }),
       // Notificación al dueño
       resend.emails.send({
@@ -165,6 +139,6 @@ export async function GET(req: NextRequest) {
     console.error('[meetings/confirm] Email error (non-blocking):', emailErr);
   }
 
-  return NextResponse.redirect(new URL('/agenda/confirmada?ok=1', req.url));
+  return done('ok=1');
 }
 

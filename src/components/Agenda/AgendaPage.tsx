@@ -3,23 +3,13 @@
 import { useState, useCallback, useEffect } from "react";
 import { Target, TrendingUp, BadgeCheck, MessageCircle, Check } from "lucide-react";
 import { useI18n } from "@/contexts/LangContext";
+import { MEETING_TYPES } from "@/lib/meetingTypes";
 import styles from "./AgendaPage.module.css";
 
 /*
  * Página de agenda, en los dos idiomas: la usan (es)/agenda/page.tsx y (en)/en/agenda/page.tsx.
- *
- * "value" es lo que se envía a /api/meetings y se guarda: siempre en español, porque el panel
- * de administración y los correos lo usan tal cual. En inglés solo cambia el nombre que se muestra.
+ * Los tipos de reunión están en src/lib/meetingTypes (los comparte con los correos de la reserva).
  */
-const MEETING_TYPES = [
-  { value: "Consultoría Estratégica", en: "Strategy Consulting" },
-  { value: "Pauta Digital", en: "Paid Media" },
-  { value: "Ingeniería Web", en: "Web Engineering" },
-  { value: "Automatización", en: "Automation" },
-  { value: "Clases Personalizadas", en: "Private Training" },
-  { value: "Otro", en: "Other" },
-];
-
 const TIME_SLOTS = [
   "08:00", "09:00", "10:00", "11:00",
   "12:00", "13:00", "14:00", "15:00",
@@ -62,11 +52,12 @@ const INITIAL: FormData = {
 };
 
 export default function AgendaPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [form, setForm] = useState<FormData>(INITIAL);
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [emailFailed, setEmailFailed] = useState(false);
   const [apiError, setApiError] = useState("");
   const [bookedSlots, setBookedSlots] = useState<string[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
@@ -120,7 +111,7 @@ export default function AgendaPage() {
       const res = await fetch("/api/meetings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, scheduled_by: "client" }),
+        body: JSON.stringify({ ...form, scheduled_by: "client", lang }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -134,6 +125,8 @@ export default function AgendaPage() {
         }
         return;
       }
+      // La reunión quedó guardada; si el correo de confirmación no salió, se avisa en el resultado.
+      setEmailFailed(Array.isArray(data.warnings) && data.warnings.includes('email'));
       setSuccess(true);
       setForm(INITIAL);
     } catch {
@@ -205,10 +198,15 @@ export default function AgendaPage() {
                 <div className={styles.successIcon} aria-hidden="true"><Check size={28} /></div>
                 <h2>{t("¡Reunión agendada exitosamente!", "Your meeting is booked")}</h2>
                 <p>
-                  {t(
-                    "Recibirás un correo de confirmación con los detalles de tu cita. Si necesitas cambiar algo, contáctanos por WhatsApp.",
-                    "You'll receive a confirmation email with the details of your appointment. If you need to change anything, contact us on WhatsApp.",
-                  )}
+                  {emailFailed
+                    ? t(
+                        "Tu reunión quedó registrada, pero no pudimos enviarte el correo de confirmación. Escríbenos por WhatsApp para confirmarla.",
+                        "Your meeting is saved, but we couldn’t send you the confirmation email. Message us on WhatsApp to confirm it.",
+                      )
+                    : t(
+                        "Recibirás un correo de confirmación con los detalles de tu cita. Si necesitas cambiar algo, contáctanos por WhatsApp.",
+                        "You'll receive a confirmation email with the details of your appointment. If you need to change anything, contact us on WhatsApp.",
+                      )}
                 </p>
                 <div className={styles.successActions}>
                   <a
@@ -278,7 +276,7 @@ export default function AgendaPage() {
                       <input
                         id="ag-phone"
                         type="tel"
-                        placeholder={t("+57 300 000 0000", "+1 305 000 0000")}
+                        placeholder={t("+57 300 000 0000", "+1 305 555 0100")}
                         value={form.phone}
                         onChange={(e) => set("phone", e.target.value)}
                         className={errors.phone ? styles.inputError : ""}
@@ -381,7 +379,7 @@ export default function AgendaPage() {
                     {loading ? (
                       <span className={styles.spinner}>{t("Agendando...", "Booking...")}</span>
                     ) : (
-                      t("Agendar Reunión", "Book Meeting")
+                      t("Agendar Reunión", "Book a Meeting")
                     )}
                   </button>
                 </form>

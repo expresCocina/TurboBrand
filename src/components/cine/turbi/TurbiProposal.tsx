@@ -38,7 +38,7 @@ export default function TurbiProposal() {
                     <p className="tag">{t('HECHO PARA TU OPERACIÓN', 'BUILT FOR YOUR OPERATION')}</p>
                     <h3>{p.title}</h3>
                     <p>{p.text}</p>
-                    <p className="tb-prop__quote">{t(<>Cotización <em>a medida.</em></>, <>A quote <em>made to fit.</em></>)}</p>
+                    <p className="tb-prop__quote">{t(<>Cotización <em>a medida.</em></>, <>A <em>custom quote.</em></>)}</p>
                     <p className="tb-fine">{t('Sin precios inventados. Sin módulos que no necesitas.', 'No made-up prices. No modules you do not need.')}</p>
                 </div>
                 <div>
@@ -55,12 +55,12 @@ export default function TurbiProposal() {
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            {t('Quiero mi solución a la medida', 'I want my tailored solution')} <Arrow />
+                            {t('Quiero mi solución a la medida', 'I want a custom solution')} <Arrow />
                         </a>
                     </div>
                     <p className="tb-fine">{t(
                         'Implementación, usuarios, volumen e integraciones según el alcance contratado.',
-                        'Implementation, users, volume and integrations according to the contracted scope.',
+                        'Implementation, users, volume and integrations based on the scope of your contract.',
                     )}</p>
                 </div>
             </div>

@@ -6,7 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import styles from "./Navbar.module.css";
 import { useI18n } from "@/contexts/LangContext";
-import { switchLangPath, type Lang } from "@/lib/i18n";
+import { isTranslatedPath, switchLangPath, type Lang } from "@/lib/i18n";
 
 type NavItem = { label: string; href: string };
 
@@ -37,12 +37,20 @@ export default function Navbar() {
     { id: "es", short: "ES", name: "Español" },
     { id: "en", short: "EN", name: "English" },
   ];
+  /* Al hacer clic se conserva lo que venga después de la ruta (?ok=1, #contacto): sin eso, la
+     página de confirmación de una reunión perdería su resultado al cambiar de idioma. Se añade
+     en el clic y no en el href para que el HTML del servidor y el del navegador sean iguales. */
+  const keepQuery = (e: React.MouseEvent<HTMLAnchorElement>, to: Lang) => {
+    if (!isTranslatedPath(pathname)) return;
+    e.currentTarget.href = switchLangPath(pathname, to) + window.location.search + window.location.hash;
+  };
   const langSwitch = (className: string) => (
     <div className={className} role="group" aria-label={t("Idioma", "Language")}>
       {langs.map((l) => (
         <a
           key={l.id}
           href={switchLangPath(pathname, l.id)}
+          onClick={(e) => keepQuery(e, l.id)}
           hrefLang={l.id}
           lang={l.id}
           aria-label={l.name}

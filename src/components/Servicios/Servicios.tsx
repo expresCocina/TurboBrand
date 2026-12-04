@@ -19,7 +19,7 @@ const getServicios = (t: T) => [
     title: t("Clases Personalizadas", "One-on-One Training"),
     desc: t(
       "Aprende paso a paso cómo funciona la pauta digital para monitorear tus campañas con claridad y sin misterios",
-      "Learn step by step how paid media works so you can monitor your campaigns with clarity and no mystery",
+      "Learn step by step how paid media works so you can monitor your campaigns clearly, with no guesswork",
     ),
     icon: <GraduationCap className={styles.iconMain} />,
     tag: t("APRENDIZAJE", "LEARNING")
@@ -37,7 +37,7 @@ const getServicios = (t: T) => [
     title: t("Contenidos Digitales", "Digital Content"),
     desc: t(
       "Diseñamos estrategias de contenido, modelos UGC y piezas que generan confianza antes de que llegue la pauta",
-      "We design content strategies, UGC models and assets that build trust before the ads arrive",
+      "We design content strategies, UGC models and assets that build trust before your ads run",
     ),
     icon: <Megaphone className={styles.iconMain} />,
     tag: t("REPUTACIÓN", "REPUTATION")
@@ -66,7 +66,7 @@ export default function Servicios() {
   const { t } = useI18n();
   const servicios = getServicios(t);
   return (
-    <section className={styles.serviciosSection} id="servicios">
+    <section className={styles.serviciosSection}>
       <div className={styles.container}>
         <div className={styles.header}>
           <h2 className={styles.title}>

@@ -1,10 +1,14 @@
-import type { Metadata } from 'next';
 import ConfirmedPage from '@/components/Agenda/ConfirmedPage';
-import { alternatesFor } from '@/lib/i18n';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-    alternates: alternatesFor('/agenda/confirmada', 'es'),
-};
+/* Página a la que llega quien confirma su reunión desde el correo: no debe salir en buscadores. */
+export const metadata = pageMetadata({
+    path: '/agenda/confirmada',
+    lang: 'es',
+    title: 'Confirmación de reunión',
+    description: 'Confirmación de tu reunión con el equipo de Turbo Brand.',
+    noindex: true,
+});
 
 export default function Page() {
     return <ConfirmedPage />;

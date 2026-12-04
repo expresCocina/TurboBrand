@@ -268,7 +268,7 @@ export const KINDS_EN: Record<KindId, Kind> = {
         last: { title: 'Leather sneakers + Classic watch', detail: 'Delivered on November 12', img: ui('retail-1') },
         older: [{ k: 'October 28', v: '$119.00' }, { k: 'October 3', v: '$218.00' }],
         card: { label: 'GOLD TIER', big: '2,450 points', text: 'You’re 550 points away from Platinum.', progress: 82, code: 'Show this code at checkout' },
-        perksTitle: 'Your benefits',
+        perksTitle: 'Your rewards',
         perks: [{ k: 'Free shipping', v: 'Active' }, { k: 'Collection presales', v: 'Active' }, { k: 'Free exchanges', v: '30 days' }],
         owner: {
             label: 'Today’s sales · 12 stores and app',
@@ -316,7 +316,7 @@ export const KINDS_EN: Record<KindId, Kind> = {
         perks: [{ k: 'Lab results', v: '2 new' }, { k: 'Prescriptions', v: '1 active' }, { k: 'Next appointment', v: 'Thu · 9:00 AM' }],
         owner: {
             label: 'Today’s appointments · 6 locations',
-            big: '1,342 visits',
+            big: '1,342 appointments',
             sub: '92% attendance · 61% booked in the app',
             rowsTitle: 'By location',
             rows: [{ k: 'Brickell', v: '412' }, { k: 'Coral Gables', v: '356' }, { k: 'Doral', v: '298' }],
@@ -399,7 +399,7 @@ export const KINDS_EN: Record<KindId, Kind> = {
         last: { title: 'Classic burger + Coconut limeade', detail: 'Delivered last Friday', img: ui('food-1') },
         older: [{ k: 'November 21', v: '$30.50' }, { k: 'November 14', v: '$20.00' }],
         card: { label: 'GOLD TIER', big: '1,180 points', text: 'You’re 320 points away from a free combo.', progress: 78, code: 'Show this code at checkout' },
-        perksTitle: 'Your benefits',
+        perksTitle: 'Your rewards',
         perks: [{ k: 'Free delivery', v: 'Active' }, { k: 'Birthday dessert', v: 'Active' }, { k: 'Order ahead', v: 'Active' }],
         owner: {
             label: 'Today’s sales · 18 restaurants',
@@ -569,7 +569,7 @@ export const FUNCIONES_EN = [
 ];
 
 export const PROCESO_EN = [
-    'We learn your operation and your goals',
+    'We learn your business and your goals',
     'We design the experience and you validate it in a prototype',
     'We build for iPhone and Android',
     'We test and publish on the App Store and Google Play',

@@ -131,7 +131,7 @@ export default function TurbiStory({ lang }: { lang: Lang }) {
                                     Menos conversaciones perdidas. Más oportunidades para tu negocio.
                                 </>,
                                 <>
-                                    Meet <strong>Turbi</strong>. Your 24/7 sales agent with the INC approach and a full CRM.
+                                    Meet <strong>Turbi</strong>. Your 24/7 sales agent with the INC method and a full CRM.
                                     Fewer lost conversations. More opportunities for your business.
                                 </>,
                             )}

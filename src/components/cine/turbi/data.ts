@@ -171,12 +171,12 @@ export const FAQ = [
 export const WA_DEMO_EN = turbiWa('Hello, Turbo Brand. I would like to book a demo of Turbi + CRM for my business.');
 export const WA_PREGUNTA_EN = turbiWa('Hello, Turbo Brand. I have a question about Turbi + CRM.');
 
-export const FRANJA_EN = ['Official WhatsApp API', '24/7 AI agent', 'Built-in CRM', 'Sales NLP', 'Control and traceability'];
+export const FRANJA_EN = ['Official WhatsApp API', '24/7 AI agent', 'Built-in CRM', 'Neuro-linguistic selling', 'Control and traceability'];
 
 export const PUNTOS_EN = [
-    { n: '01', title: 'All your chats, under control.', text: 'Centralize your WhatsApp conversations. Find any contact by name, company or phone number and organize your service with tags.' },
+    { n: '01', title: 'All your chats, under control.', text: 'Centralize your WhatsApp conversations. Find any contact by name, company or phone number and organize your inbox with tags.' },
     { n: '02', title: 'More context. Better conversations.', text: 'Turbi guides, summarizes and helps qualify prospects as MQL or SQL. Answers configured with the knowledge of your business.' },
-    { n: '03', title: 'AI handles it. You decide.', text: 'Switch to manual service whenever you need, reply from the Chatcenter and hand the conversation back to the bot in one click.' },
+    { n: '03', title: 'AI handles it. You decide.', text: 'Take over manually whenever you need to, reply from the Chatcenter and hand the conversation back to the bot in one click.' },
     { n: '04', title: 'From message to next step.', text: 'Create opportunities right from the conversation and connect each prospect to your sales process. Without starting over.' },
 ];
 
@@ -185,13 +185,13 @@ export const CHAT_EN: ReadonlyArray<{ from: 'cliente' | 'turbi'; text: string }>
     { from: 'turbi', text: 'I understand. Do you handle those messages on your own today, or do you have a sales team?' },
     { from: 'cliente', text: 'There are three of us, but everything is disorganized.' },
     { from: 'turbi', text: 'Then it is not only about replying faster. You need everyone to have the context and know who to follow up with.' },
-    { from: 'turbi', text: 'With Chatcenter + Turbi and the CRM, you connect service and opportunities in one place. Shall we look at it in a demo?' },
+    { from: 'turbi', text: 'With Chatcenter + Turbi and the CRM, you connect conversations and opportunities in one place. Want to see it in a demo?' },
 ];
 
 export const MODULOS_EN = [
     ['Dashboard', 'Overview'], ['Leads', 'Acquisition'], ['Customers', 'Relationships'], ['Pipeline', 'Opportunities'],
-    ['Chat Center', 'Conversations'], ['Calendar', 'Appointments'], ['Catalog', 'Products'], ['Reports', 'Performance'],
-    ['Email Marketing', 'Campaigns'], ['WhatsApp', 'Templates'], ['Email templates', 'Messages'],
+    ['Chatcenter', 'Conversations'], ['Calendar', 'Appointments'], ['Catalog', 'Products'], ['Reports', 'Performance'],
+    ['Email Marketing', 'Campaigns'], ['WhatsApp', 'Templates'], ['Email Templates', 'Messages'],
 ];
 
 export const CRM_PUNTOS_EN = [
@@ -238,7 +238,7 @@ export const CULTURAS_EN: Cultura[] = CULTURAS.map((c) => ({ ...c, ...CULTURAS_E
 
 export const INC_PUNTOS_EN = [
     { n: '01', title: 'From reactive to proactive.', text: 'It does not just wait for questions. It asks useful ones to understand the need and qualify the prospect.' },
-    { n: '02', title: 'Objections with context.', text: 'When it hears “it’s too expensive”, it explores the real concern and communicates value. Without confronting or pressuring.' },
+    { n: '02', title: 'Objections with context.', text: 'When it hears “it’s too expensive,” it explores the real concern and communicates value. Without confronting or pressuring.' },
     { n: '03', title: 'A path of value, not a rigid script.', text: 'It connects need, solution and next step naturally. The customer stays in control of the decision.' },
 ];
 
@@ -258,15 +258,15 @@ export const OBJECIONES_EN = [
     {
         label: '“Next week”',
         old: 'OK, we will message you later.',
-        reply: 'Perfect, let’s respect your time. How about we schedule a next contact with the team? That way we pick it up with a clear goal and no unnecessary messages.',
+        reply: 'Perfect, I respect your time. How about we set a time for the team to follow up? That way we pick it back up with a clear goal and no unnecessary messages.',
         principle: 'Propose follow-up with permission, not insistence.',
     },
 ];
 
 export const CAPAS_EN = [
     { title: ['ALGORITHMIC CONVERSION', 'NEUROMARKETING'], text: 'Understand motivations and communicate the benefits that matter for each inquiry.' },
-    { title: ['LINGUISTIC PERSUASION', 'MODELING · MLP'], text: 'Configure tone, questions and arguments that help clear up doubts.' },
-    { title: ['COGNITIVE CLOSING', 'ARCHITECTURE · ACC'], text: 'Define a path to the demo, the proposal or the purchase, depending on the integrations you contract.' },
+    { title: ['LINGUISTIC PERSUASION', 'MODELING'], text: 'Configure tone, questions and arguments that help clear up doubts.' },
+    { title: ['COGNITIVE CLOSING', 'ARCHITECTURE'], text: 'Define a path to the demo, the proposal or the purchase, depending on the integrations in your plan.' },
 ];
 
 export const REFERENTES_EN = [
@@ -279,7 +279,7 @@ export const REFERENTES_EN = [
 
 export const A_MEDIDA_EN = [
     { title: 'Tailored architecture', text: 'Configuration, integrations and scope defined with you.' },
-    { title: 'Control of your operation', text: 'Service rules, contact limits and handoff to a person.' },
+    { title: 'Control of your operation', text: 'Response rules, contact limits and human handoff.' },
     { title: 'An agent that evolves', text: 'Knowledge, flows and modules based on your business.' },
 ];
 
@@ -289,8 +289,8 @@ export const PROPUESTA_EN: Record<keyof typeof PROPUESTA, Propuesta> = {
     chat: {
         tab: 'Chatcenter + AI',
         title: 'An agent that works with you.',
-        text: 'Centralize your service and turn every conversation into a next step.',
-        items: ['WhatsApp Chatcenter', 'AI agent with knowledge of your business', 'MQL / SQL prospect qualification', 'Manual control and handback to the bot', 'Your brand’s personality and tone'],
+        text: 'Centralize your customer service and turn every conversation into a next step.',
+        items: ['WhatsApp Chatcenter', 'AI agent with knowledge of your business', 'MQL / SQL prospect qualification', 'Manual takeover and handoff back to the bot', 'Your brand’s personality and tone'],
     },
     crm: {
         tab: 'Full CRM',
@@ -300,14 +300,14 @@ export const PROPUESTA_EN: Record<keyof typeof PROPUESTA, Propuesta> = {
     },
 };
 
-export const PASOS_IMPL_EN = ['We understand your business', 'We configure your solution', 'We support the launch'];
+export const PASOS_IMPL_EN = ['We learn your business', 'We configure your solution', 'We support the launch'];
 
 export const FAQ_EN = [
     { q: 'Is Turbi a chatbot or an AI agent?', a: 'Turbi is designed as a configurable sales agent: it interprets context, guides the conversation, qualifies prospects and supports the next step. You define its knowledge, tone and rules; your team can take over whenever it needs to.' },
-    { q: 'Can I get only Chatcenter + AI, or only the CRM?', a: 'Yes. We assess your operation to set up Chatcenter + the Turbi AI agent, the full CRM, or the integrated ecosystem. The proposal and scope are quoted to fit.' },
+    { q: 'Can I get only Chatcenter + AI, or only the CRM?', a: 'Yes. We assess your operation to set up Chatcenter + the Turbi AI agent, the full CRM, or the integrated ecosystem. The proposal and scope are quoted based on your needs.' },
     { q: 'Does it connect to my WhatsApp?', a: 'The commercial implementation includes integration with the official WhatsApp API, subject to Meta’s requirements and your account setup. The interactive demo is not connected to WhatsApp or to real CRM data.' },
-    { q: 'Does the anti-ban protection guarantee there will be no blocks?', a: 'No. Contact limits and good practices are defined to reduce risk and respect WhatsApp’s policies. No tool can guarantee the absence of blocks or replace your contacts’ consent.' },
-    { q: 'Can I customize Turbi’s voice and knowledge?', a: 'Yes. It is configured with information about your business, products, services, brand style and service criteria. It works in English, Spanish or Portuguese, and we can also define a personality of its own for your company.' },
+    { q: 'Does the anti-ban protection guarantee my number will never be banned?', a: 'No. Contact limits and best practices are defined to reduce risk and respect WhatsApp’s policies. No tool can guarantee you will never be banned or replace your contacts’ consent.' },
+    { q: 'Can I customize Turbi’s voice and knowledge?', a: 'Yes. It is configured with information about your business, products, services, brand style and service guidelines. It works in English, Spanish or Portuguese, and we can also define a personality of its own for your company.' },
     { q: 'How much does it cost, and what does implementation include?', a: 'We do not work with a one-size-fits-all rate: the quote depends on your modules, users, volume, integrations and customization. In the demo we review your needs and define implementation, support, third-party service costs and usage rights by contract.' },
 ];
 

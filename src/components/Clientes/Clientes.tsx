@@ -298,15 +298,10 @@ export default function Clientes() {
             { threshold: 0.1 }
         );
 
-        if (statsRef.current) {
-            observer.observe(statsRef.current);
-        }
+        const node = statsRef.current;
+        if (node) observer.observe(node);
 
-        return () => {
-            if (statsRef.current) {
-                observer.unobserve(statsRef.current);
-            }
-        };
+        return () => observer.disconnect();
     }, [hasAnimated]);
 
     return (
@@ -348,8 +343,9 @@ export default function Clientes() {
                     </div>
                     <div className={styles.statCard}>
                         <TrendingUp className={styles.statIcon} />
-                        <div className={styles.statValue}>+${counters.investment}M</div>
-                        {/* La cifra está en pesos colombianos: en inglés se aclara para que no se lea como dólares. */}
+                        <div className={styles.statValue}>{t(<>+${counters.investment}M</>, <>+{counters.investment.toLocaleString('en-US')}M</>)}</div>
+                        {/* La cifra está en pesos colombianos: en inglés va sin el signo $ y con "COP" en el rótulo,
+                                para que no se lea como mil millones de dólares. */}
                         <div className={styles.statLabel}>{t('Invertidos en Pauta', 'COP Invested in Paid Media')}</div>
                     </div>
                 </div>
@@ -400,7 +396,7 @@ export default function Clientes() {
                                     </>
                                 ) : (
                                     <>
-                                        {t('Ver caso completo', 'View full case')}
+                                        {t('Ver caso completo', 'View full case study')}
                                         <ChevronDown size={18} />
                                     </>
                                 )}
@@ -423,7 +419,7 @@ export default function Clientes() {
 
                                     {/* Testimonial */}
                                     <div className={styles.testimonial}>
-                                        <p className={styles.testimonialText}>"{study.testimonial.text}"</p>
+                                        <p className={styles.testimonialText}>“{study.testimonial.text}”</p>
                                         <div className={styles.testimonialAuthor}>
                                             <strong>{study.testimonial.author}</strong>
                                             <span>{study.testimonial.position}</span>

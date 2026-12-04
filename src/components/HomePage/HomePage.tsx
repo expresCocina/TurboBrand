@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { preload } from 'react-dom';
 import dynamic from 'next/dynamic';
 import Hero from '@/components/Hero/Hero';
 import SectionWrapper from '@/components/SectionWrapper/SectionWrapper';
@@ -55,6 +56,12 @@ const SHOTS = [
 ];
 
 export default function HomePage({ lang }: { lang: Lang }) {
+    /* Preload del fondo del hero (primera toma de la película): versión grande en escritorio,
+       versión liviana en móvil, con las mismas condiciones que usa film.css. React pone la etiqueta
+       en el <head>. Va aquí y no en el layout porque solo la portada usa esta foto. */
+    preload('/cine/s1.webp', { as: 'image', type: 'image/webp', media: '(min-width: 901px) and (min-aspect-ratio: 1/1)' });
+    preload('/cine/s1-m.webp', { as: 'image', type: 'image/webp', media: '(max-width: 900px), (max-aspect-ratio: 1/1)' });
+
     return (
         <main className="rs-cine">
             <div className="film" aria-hidden="true">

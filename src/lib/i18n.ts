@@ -13,7 +13,9 @@ export type Lang = 'es' | 'en';
 
 export const LANGS: Lang[] = ['es', 'en'];
 export const DEFAULT_LANG: Lang = 'es';
-export const SITE_URL = 'https://turbobrandcol.com';
+/* Con www: turbobrandcol.com redirige a www.turbobrandcol.com, y las direcciones canónicas y de
+   idioma (hreflang) deben apuntar a la dirección final, no a una que redirige. */
+export const SITE_URL = 'https://www.turbobrandcol.com';
 
 /** t(es, en): devuelve el texto (o el dato, o el JSX) del idioma pedido. */
 export const tr = (lang: Lang) => <T,>(es: T, en: T): T => (lang === 'en' ? en : es);
@@ -36,21 +38,26 @@ export function stripLang(pathname: string | null | undefined): string {
 /**
  * Enlace interno en el idioma pedido: localePath('/turbi', 'en') → '/en/turbi';
  * localePath('/#contacto', 'en') → '/en#contacto'. Enlaces externos, anclas sueltas ('#x'),
- * correos y rutas internas sin traducción (admin, login) se devuelven igual.
+ * correos y rutas internas sin traducción (admin, login) se devuelven igual, lo mismo que una
+ * ruta que ya trae el prefijo ('/en/turbi'). Es solo para páginas: no pasar por aquí archivos
+ * de public/ (imágenes, etc.).
  */
 export function localePath(path: string, lang: Lang): string {
     if (lang === 'es' || !path.startsWith('/') || path.startsWith('//')) return path;
-    if (/^\/(admin|login|api|privacidad)(\/|$)/.test(path)) return path;
+    if (/^\/(admin|login|api|privacidad|en)(?=[/?#]|$)/.test(path)) return path;
     if (path === '/') return '/en';
     if (path.startsWith('/#') || path.startsWith('/?')) return `/en${path.slice(1)}`;
     return `/en${path}`;
 }
 
+/** ¿Esta dirección (con o sin '/en') es una página que existe en los dos idiomas? */
+export function isTranslatedPath(pathname: string | null | undefined): boolean {
+    return TRANSLATED.includes(stripLang(pathname).replace(/\/$/, '') || '/');
+}
+
 /** La misma página en el otro idioma; si esa página no está traducida, su portada. */
 export function switchLangPath(pathname: string | null | undefined, to: Lang): string {
-    const bare = stripLang(pathname);
-    const known = TRANSLATED.includes(bare.replace(/\/$/, '') || '/');
-    return localePath(known ? bare : '/', to);
+    return localePath(isTranslatedPath(pathname) ? stripLang(pathname) : '/', to);
 }
 
 /** `alternates` para los metadatos de una página: dirección canónica y su par en el otro idioma. */

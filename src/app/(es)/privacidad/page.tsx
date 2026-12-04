@@ -1,8 +1,17 @@
 import Link from 'next/link';
 import { ArrowLeft, Shield, Lock, Eye, FileText } from 'lucide-react';
+import { pageMetadata } from '@/lib/seo';
 
-/* Solo existe en español: su dirección propia, sin par en inglés. */
-export const metadata = { alternates: { canonical: '/privacidad' } };
+export const metadata = {
+    ...pageMetadata({
+        path: '/privacidad',
+        lang: 'es',
+        title: 'Política de Privacidad',
+        description: 'Política de privacidad del CRM de Turbo Brand: cómo protegemos y usamos la información.',
+    }),
+    /* Solo existe en español: su dirección propia, sin par en inglés. */
+    alternates: { canonical: '/privacidad' },
+};
 
 export default function PrivacyPage() {
     return (
@@ -10,7 +19,7 @@ export default function PrivacyPage() {
             <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
                 {/* Header */}
                 <div className="bg-gradient-to-r from-purple-900 to-black p-8 text-white">
-                    <Link href="/crm" className="inline-flex items-center text-purple-200 hover:text-white mb-6 transition-colors">
+                    <Link href="/admin" className="inline-flex items-center text-purple-200 hover:text-white mb-6 transition-colors">
                         <ArrowLeft className="h-4 w-4 mr-2" />
                         Volver al CRM
                     </Link>

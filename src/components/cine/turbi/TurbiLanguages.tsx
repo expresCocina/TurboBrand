@@ -27,7 +27,7 @@ const VOICES: Record<Voice['id'], Voice> = {
         where: ['América Latina', 'Latin America'],
         desc: [
             'Atiende, califica y acompaña a tus prospectos en español, con un tono claro y profesional que se configura para tu marca.',
-            'It serves, qualifies and follows up with your prospects in Spanish, in a clear, professional tone configured for your brand.',
+            'It engages, qualifies and guides your prospects in Spanish, in a clear, professional tone configured for your brand.',
         ],
         greeting: '¡Hola! Soy Turbi, tu nuevo aliado comercial. Cuéntame qué quieres lograr con tu negocio y le ponemos el turbo.',
     },
@@ -37,9 +37,9 @@ const VOICES: Record<Voice['id'], Voice> = {
         where: ['Estados Unidos y Canadá', 'United States and Canada'],
         desc: [
             'Responde en inglés a tus clientes de Estados Unidos y Canadá, con el mismo conocimiento de tu negocio y las mismas reglas de atención.',
-            'It answers your customers in the United States and Canada in English, with the same knowledge of your business and the same service rules.',
+            'It answers your customers in the United States and Canada in English, with the same knowledge of your business and the same response rules.',
         ],
-        greeting: 'Hi! I’m Turbi, your new sales ally. Tell me what you want to achieve with your business and we’ll put it in turbo.',
+        greeting: 'Hi! I’m Turbi, your new sales ally. Tell me what you want to achieve with your business and we’ll turbocharge it.',
     },
     pt: {
         id: 'pt', native: 'Português',
@@ -47,7 +47,7 @@ const VOICES: Record<Voice['id'], Voice> = {
         where: ['Brasil', 'Brazil'],
         desc: [
             'Conversa en portugués con tus clientes de Brasil, con el mismo conocimiento de tu negocio y las mismas reglas de atención.',
-            'It talks with your customers in Brazil in Portuguese, with the same knowledge of your business and the same service rules.',
+            'It talks with your customers in Brazil in Portuguese, with the same knowledge of your business and the same response rules.',
         ],
         greeting: 'Olá! Sou o Turbi, seu novo aliado comercial. Me conte o que você quer alcançar com o seu negócio e vamos acelerar juntos.',
     },
@@ -109,7 +109,7 @@ export default function TurbiLanguages() {
                     <p className="tag">{v.where[i]}</p>
                     <h3>{t('Turbi en', 'Turbi in')} {v.name[i]}</h3>
                     <p className="tb-cult__desc">{v.desc[i]}</p>
-                    <p className="tb-label">{t('ASÍ SALUDA', 'HOW IT GREETS')}</p>
+                    <p className="tb-label">{t('ASÍ SALUDA', 'HOW TURBI SAYS HELLO')}</p>
                     <blockquote lang={v.id}>“{v.greeting}”</blockquote>
                     <p className="tb-cult__note">
                         {t(

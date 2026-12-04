@@ -1,13 +1,12 @@
-import type { Metadata } from 'next';
 import AgendaPage from '@/components/Agenda/AgendaPage';
-import { alternatesFor } from '@/lib/i18n';
+import { pageMetadata } from '@/lib/seo';
 
-/* La descripción es la general del sitio. Aquí van el título propio (antes salía el de la
-   portada), la dirección de la página y su par en inglés. */
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+    path: '/agenda',
+    lang: 'es',
     title: 'Agendar Reunión',
-    alternates: alternatesFor('/agenda', 'es'),
-};
+    description: 'Agenda una sesión gratuita con el equipo de Turbo Brand. Revisamos tu negocio y te presentamos una estrategia a tu medida.',
+});
 
 export default function Page() {
     return <AgendaPage />;

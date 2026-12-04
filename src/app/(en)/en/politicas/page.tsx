@@ -1,12 +1,12 @@
-import type { Metadata } from 'next';
 import LegalPolicies from '@/components/LegalPolicies/LegalPolicies';
-import { alternatesFor } from '@/lib/i18n';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+    path: '/politicas',
+    lang: 'en',
     title: 'Policies and Terms',
     description: 'Terms and conditions, privacy policy and terms of service of Turbo Brand.',
-    alternates: alternatesFor('/politicas', 'en'),
-};
+});
 
 export default function PoliciesPage() {
     return <LegalPolicies />;

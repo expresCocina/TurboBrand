@@ -5,7 +5,8 @@ import './globals.css';
 import { LayoutWrapper } from './LayoutWrapper';
 import CookieConsent from '@/components/CookieConsent/CookieConsent';
 import { LangProvider } from '@/contexts/LangContext';
-import { alternatesFor, localePath, tr, type Lang } from '@/lib/i18n';
+import { SITE_URL, alternatesFor, tr, type Lang } from '@/lib/i18n';
+import { absUrl, defaultOgImage } from '@/lib/seo';
 
 /*
  * Lo que comparten los dos layouts raíz: (es)/layout.tsx y (en)/layout.tsx.
@@ -23,23 +24,23 @@ const outfit = Outfit({
 export function rootMetadata(lang: Lang): Metadata {
   const t = tr(lang);
   return {
-    metadataBase: new URL('https://turbobrandcol.com'),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: t(
-        'Turbo Brand | Agencia de Marketing Digital en Medellín, Colombia',
-        'Turbo Brand | Digital Marketing Agency in Medellín, Colombia',
+        'Turbo Brand | Agencia de Marketing Digital para América',
+        'Turbo Brand | Digital Marketing Agency for the Americas',
       ),
       template: '%s | Turbo Brand'
     },
     description: t(
-      'Agencia de Marketing 5.0 en Medellín. Especialistas en Pauta Digital, SEO, Diseño Web y Growth Hacking. Escalamos marcas con Inteligencia Artificial.',
-      'Marketing 5.0 agency based in Medellín. Paid media, SEO, web design and growth hacking. We scale brands with artificial intelligence.',
+      'Agencia de Marketing 5.0 impulsada por inteligencia artificial. Pauta digital, SEO, diseño web y growth para marcas de toda América. Atendemos en español, inglés y portugués.',
+      'AI-powered Marketing 5.0 agency. Paid media, SEO, web design and growth for brands across the Americas. We work in English, Spanish and Portuguese.',
     ),
     keywords: t(
-      ['marketing digital', 'agencia marketing medellin', 'pauta digital', 'SEO', 'diseño web', 'growth marketing', 'agencia digital colombia', 'publicidad online'],
+      ['marketing digital', 'agencia de marketing digital', 'pauta digital', 'SEO', 'diseño web', 'growth marketing', 'agencia digital latinoamérica', 'agencia marketing medellin', 'agente de IA para ventas'],
       ['digital marketing agency', 'marketing agency colombia', 'paid media', 'SEO', 'web design', 'growth marketing', 'nearshore marketing agency', 'AI sales agent'],
     ),
-    authors: [{ name: 'Turbo Brand', url: 'https://turbobrandcol.com' }],
+    authors: [{ name: 'Turbo Brand', url: SITE_URL }],
     creator: 'Turbo Brand',
     publisher: 'Turbo Brand',
     formatDetection: {
@@ -49,34 +50,29 @@ export function rootMetadata(lang: Lang): Metadata {
     },
     openGraph: {
       title: t(
-        'Turbo Brand | Agencia de Marketing Digital en Medellín',
-        'Turbo Brand | Digital Marketing Agency in Medellín',
+        'Turbo Brand | Agencia de Marketing Digital para América',
+        'Turbo Brand | Digital Marketing Agency for the Americas',
       ),
       description: t(
-        'Agencia de marketing 5.0 en Medellín. Escalamos marcas con Meta Ads, Google Ads, SEO local y automatización. Resultados reales desde el primer mes.',
-        'Marketing 5.0 agency based in Medellín. We scale brands with Meta Ads, Google Ads, SEO and automation.',
+        'Agencia de marketing 5.0. Escalamos marcas de toda América con Meta Ads, Google Ads, SEO y automatización. Atendemos en español, inglés y portugués.',
+        'Marketing 5.0 agency. We scale brands across the Americas with Meta Ads, Google Ads, SEO and automation. We work in English, Spanish and Portuguese.',
       ),
-      url: `https://turbobrandcol.com${localePath('/', lang) === '/' ? '' : localePath('/', lang)}`,
+      url: absUrl('/', lang),
       siteName: 'Turbo Brand',
       locale: t('es_CO', 'en_US'),
       type: 'website',
-      images: [
-        {
-          url: '/LogoTurboBrand.webp',
-          width: 1200,
-          height: 630,
-          alt: t('Turbo Brand Agencia Digital', 'Turbo Brand digital agency')
-        }
-      ],
+      /* La escena de la portada en JPG de 1200x630 (antes: el logo cuadrado en WebP, que
+         WhatsApp recorta y a veces no muestra). */
+      images: [defaultOgImage(lang)],
     },
     twitter: {
       card: 'summary_large_image',
-      title: t('Turbo Brand | Marketing Digital Medellín', 'Turbo Brand | Digital Marketing, Medellín'),
+      title: t('Turbo Brand | Marketing Digital para América', 'Turbo Brand | Digital Marketing for the Americas'),
       description: t(
-        'Agencia líder en crecimiento digital en Medellín. Descubre el poder del Marketing 5.0.',
-        'Digital growth agency based in Medellín. Discover the power of Marketing 5.0.',
+        'Agencia de crecimiento digital para marcas de toda América. Descubre el poder del Marketing 5.0.',
+        'Digital growth agency for brands across the Americas. Discover the power of Marketing 5.0.',
       ),
-      images: ['/LogoTurboBrand.webp'],
+      images: ['/og.jpg'],
       creator: '@turbobrandcol',
     },
     robots: {
@@ -109,12 +105,15 @@ const jsonLd = (lang: Lang) => ({
   '@context': 'https://schema.org',
   '@type': 'MarketingAgency',
   name: 'Turbo Brand',
-  image: 'https://turbobrandcol.com/LogoTurboBrand.webp',
+  image: `${SITE_URL}/LogoTurboBrand.webp`,
   description: tr(lang)(
-    'Agencia de Marketing 5.0 impulsada por inteligencia artificial en Medellín.',
-    'AI-powered Marketing 5.0 agency based in Medellín, Colombia.',
+    'Agencia de Marketing 5.0 impulsada por inteligencia artificial, con clientes en siete países de América.',
+    'AI-powered Marketing 5.0 agency with clients in seven countries across the Americas.',
   ),
-  url: 'https://turbobrandcol.com',
+  url: absUrl('/', lang),
+  /* Países donde hay clientes (los mismos del bloque de presencia) e idiomas de atención. */
+  areaServed: ['CA', 'US', 'MX', 'DO', 'PA', 'CO', 'BR'],
+  knowsLanguage: ['es', 'en', 'pt'],
   telephone: '+573138537261',
   address: {
     '@type': 'PostalAddress',
@@ -164,22 +163,8 @@ export function RootShell({
           Tampoco a Google ni a Meta: no se les pide nada hasta que el visitante acepta las cookies.
         */}
 
-        {/* Preload del fondo del hero (primera toma de la película): versión grande en escritorio,
-            versión liviana en móvil. Mismas condiciones que usa film.css. Antes: /fondohero.webp. */}
-        <link
-          rel="preload"
-          as="image"
-          href="/cine/s1.webp"
-          type="image/webp"
-          media="(min-width: 901px) and (min-aspect-ratio: 1/1)"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/cine/s1-m.webp"
-          type="image/webp"
-          media="(max-width: 900px), (max-aspect-ratio: 1/1)"
-        />
+        {/* El preload del fondo del hero va en la portada (HomePage), que es la única página que
+            lo usa: aquí lo descargaban también Turbi, Apps, Agenda y Políticas sin necesitarlo. */}
 
         {/* JSON-LD Schema */}
         <script

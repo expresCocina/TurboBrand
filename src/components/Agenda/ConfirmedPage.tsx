@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Check, X } from "lucide-react";
+import { Check, Mail, X } from "lucide-react";
 import { useI18n } from "@/contexts/LangContext";
 
 /* Resultado de confirmar una reunión desde el correo. La usan (es)/agenda/confirmada/page.tsx
@@ -13,6 +13,7 @@ import { useI18n } from "@/contexts/LangContext";
 function ConfirmedContent() {
   const { t, href } = useI18n();
   const params = useSearchParams();
+  const ok = params.get("ok");
   const already = params.get("already");
   const error = params.get("error");
   const [show, setShow] = useState(false);
@@ -25,6 +26,13 @@ function ConfirmedContent() {
 
   const isError = !!error;
   const isAlready = !!already;
+  // Sin resultado en la dirección (alguien abrió la página directamente): no se afirma nada.
+  const isEmpty = !error && !already && !ok;
+  const tone = isError
+    ? { color: "#ff8a8a", background: "rgba(255,80,80,0.1)", border: "rgba(255,80,80,0.4)" }
+    : isEmpty
+    ? { color: "rgba(255,255,255,0.75)", background: "rgba(255,255,255,0.06)", border: "rgba(255,255,255,0.22)" }
+    : { color: "#57c98d", background: "rgba(87,201,141,0.12)", border: "rgba(87,201,141,0.5)" };
 
   return (
     <div style={{
@@ -56,11 +64,11 @@ function ConfirmedContent() {
           height: "56px",
           marginBottom: "1.25rem",
           borderRadius: "50%",
-          color: isError ? "#ff8a8a" : "#57c98d",
-          background: isError ? "rgba(255,80,80,0.1)" : "rgba(87,201,141,0.12)",
-          border: `1px solid ${isError ? "rgba(255,80,80,0.4)" : "rgba(87,201,141,0.5)"}`,
+          color: tone.color,
+          background: tone.background,
+          border: `1px solid ${tone.border}`,
         }}>
-          {isError ? <X size={28} /> : <Check size={28} />}
+          {isError ? <X size={28} /> : isEmpty ? <Mail size={26} /> : <Check size={28} />}
         </div>
         <h1 style={{
           color: "#fff",
@@ -74,6 +82,8 @@ function ConfirmedContent() {
               : t("Algo salió mal", "Something went wrong")
             : isAlready
             ? t("¡Ya estaba confirmada!", "Already confirmed")
+            : isEmpty
+            ? t("Confirma desde tu correo", "Confirm from your email")
             : t("¡Reunión confirmada!", "Meeting confirmed")}
         </h1>
         <p style={{
@@ -88,6 +98,8 @@ function ConfirmedContent() {
               : t("No pudimos confirmar tu reunión. El enlace puede haber expirado. Contáctanos por WhatsApp.", "We couldn't confirm your meeting. The link may have expired. Contact us on WhatsApp.")
             : isAlready
             ? t("Tu reunión ya estaba registrada como confirmada. ¡Nos vemos pronto!", "Your meeting was already recorded as confirmed. See you soon!")
+            : isEmpty
+            ? t("Para confirmar tu reunión, usa el botón del correo que te enviamos al agendar. Si no lo encuentras, escríbenos por WhatsApp.", "To confirm your meeting, use the button in the email we sent you when you booked. If you can’t find it, message us on WhatsApp.")
             : t("Tu asistencia ha sido registrada exitosamente. ¡Nos vemos en la reunión!", "Your attendance has been recorded. See you at the meeting!")}
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", alignItems: "center" }}>

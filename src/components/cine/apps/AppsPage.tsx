@@ -8,7 +8,8 @@ import AppStory from '@/components/cine/apps/AppStory';
 import { AppStudioProvider, StudioColor, StudioKind, StudioName, StudioShown, StudioWa } from '@/components/cine/apps/AppStudio';
 import DemoPhone from '@/components/cine/apps/MiniApp';
 import { conApp, faqApps, funciones, proceso, sectores, sinApp } from '@/components/cine/apps/data';
-import { alternatesFor, localePath, tr, type Lang } from '@/lib/i18n';
+import { localePath, tr, type Lang } from '@/lib/i18n';
+import { pageMetadata } from '@/lib/seo';
 import '@/components/cine/cine.css';
 import '@/components/cine/turbi/turbi.css';
 import '@/components/cine/apps/apps.css';
@@ -25,34 +26,28 @@ import '@/components/cine/apps/apps.css';
 /** Metadatos de la página en el idioma pedido (los exporta cada ruta). */
 export function appsMetadata(lang: Lang): Metadata {
     const t = tr(lang);
-    return {
+    return pageMetadata({
+        path: '/apps',
+        lang,
         title: t('Apps para empresas: iPhone y Android', 'Business apps: iPhone and Android'),
         description: t(
             'Diseñamos y desarrollamos apps a la medida para empresas: pedidos, pagos, agendamiento y notificaciones que traen al cliente de vuelta. Escribe el nombre de tu empresa y mírala funcionar.',
             'We design and build custom apps for companies: orders, payments, booking and notifications that bring customers back. Type your company name and watch it work.',
         ),
-        alternates: alternatesFor('/apps', lang),
-        openGraph: {
-            title: t('Apps para empresas: iPhone y Android | Turbo Brand', 'Business apps: iPhone and Android | Turbo Brand'),
-            description: t(
-                'No es tener una app. Es tener un canal de ventas que es tuyo. Mira cómo se vería la de tu empresa.',
-                'It’s not about having an app. It’s about having a sales channel that’s yours. See what your company’s app would look like.',
+        shareDescription: t(
+            'No es tener una app. Es tener un canal de ventas que es tuyo. Mira cómo se vería la de tu empresa.',
+            'It’s not about having an app. It’s about having a sales channel that’s yours. See what your company’s app would look like.',
+        ),
+        image: {
+            url: '/apps/og.jpg',
+            width: 1200,
+            height: 630,
+            alt: t(
+                'El personaje de Turbo Brand muestra un celular frente a la ciudad de noche',
+                'The Turbo Brand character holds up a phone in front of the city at night',
             ),
-            url: `https://turbobrandcol.com${localePath('/apps', lang)}`,
-            siteName: 'Turbo Brand',
-            locale: t('es_CO', 'en_US'),
-            type: 'website',
-            images: [{
-                url: '/apps/og.jpg',
-                width: 1200,
-                height: 630,
-                alt: t(
-                    'El personaje de Turbo Brand muestra un celular frente a Medellín de noche',
-                    'The Turbo Brand character holds up a phone in front of Medellín at night',
-                ),
-            }],
         },
-    };
+    });
 }
 
 export default function AppsPage({ lang }: { lang: Lang }) {
