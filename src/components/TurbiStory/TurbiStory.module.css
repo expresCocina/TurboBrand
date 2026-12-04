@@ -135,6 +135,15 @@
     color: var(--panel-soft);
 }
 
+/* Primer capítulo: el contador queda más abajo que el personaje, así que al asomar el bloque bajo
+   el hero se veía él solo. Este recorte lo deja aparecer cuando ya se ven los pies de Turbi. */
+.countLate {
+    position: absolute;
+    inset: 7rem 0 0;
+    clip-path: inset(0);
+    pointer-events: none;
+}
+
 /* ---------- Cierre: sobre la foto ---------- */
 .finale {
     --panel-bg: transparent;
@@ -300,6 +309,7 @@
     }
 
     .count,
+    .countLate,
     .stage {
         display: none;
     }

@@ -3,6 +3,7 @@ import Script from 'next/script';
 import { Outfit } from 'next/font/google';
 import './globals.css';
 import { LayoutWrapper } from './LayoutWrapper';
+import CookieConsent from '@/components/CookieConsent/CookieConsent';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -128,11 +129,8 @@ export default function RootLayout({
         {/*
           next/font/google descarga y auto-hostea la fuente en producción.
           NO necesitamos preconnect a fonts.gstatic.com — sería redundante.
-          Solo dns-prefetch para terceros que cargan después del load.
+          Tampoco a Google ni a Meta: no se les pide nada hasta que el visitante acepta las cookies.
         */}
-        {/* preconnect: abre TCP+TLS antes de que se necesite — ahorra ~200ms por dominio */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://connect.facebook.net" crossOrigin="anonymous" />
 
         {/* Preload del fondo del hero (primera toma de la película): versión grande en escritorio,
             versión liviana en móvil. Mismas condiciones que usa film.css. Antes: /fondohero.webp. */}
@@ -158,51 +156,17 @@ export default function RootLayout({
         />
       </head>
       <body className={outfit.className}>
+        {/* Aviso de cookies. Google Analytics y el píxel de Meta ya no se cargan desde aquí:
+            los enciende este componente (src/lib/trackers.ts) solo si el visitante acepta,
+            y con el navegador libre, igual que antes. Va primero para que con teclado o lector
+            de pantalla sea lo primero que se encuentra; en pantalla es una tarjeta fija abajo. */}
+        <CookieConsent />
+
         <LayoutWrapper>
           {children}
         </LayoutWrapper>
 
-        {/* Google Analytics — lazyOnload: se carga solo cuando el browser está idle.
-            Reduce TBT y JS no usado en carga inicial (~161 KiB menos bloqueantes). */}
-        <Script
-          id="ga-load"
-          strategy="lazyOnload"
-          src="https://www.googletagmanager.com/gtag/js?id=G-X8N3PJJCF8"
-        />
-        <Script
-          id="ga-init"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-X8N3PJJCF8', { send_page_view: true });
-            `,
-          }}
-        />
-
-        {/* FB Pixel — lazyOnload: SOLO carga si el usuario hace scroll o espera */}
-        <Script
-          id="fb-pixel"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              !function(f,b,e,v,n,t,s)
-              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-              n.queue=[];t=b.createElement(e);t.async=!0;
-              t.src=v;s=b.getElementsByTagName(e)[0];
-              s.parentNode.insertBefore(t,s)}(window, document,'script',
-              'https://connect.facebook.net/en_US/fbevents.js');
-              fbq('init', '${process.env.NEXT_PUBLIC_FB_PIXEL_ID || ""}');
-              fbq('track', 'PageView');
-            `,
-          }}
-        />
-
-        {/* Button tracking — lazyOnload */}
+        {/* Button tracking — lazyOnload. Solo envía algo con permiso vigente (window.__tbConsent). */}
         <Script
           id="button-tracking"
           strategy="lazyOnload"
@@ -213,7 +177,8 @@ export default function RootLayout({
                   var buttonText = button.innerText || button.textContent || button.value || 'Unknown Button';
                   var buttonId = button.id || 'no-id';
                   var buttonHref = button.href || button.getAttribute('href') || '';
-                  if (typeof gtag !== 'undefined') {
+                  var allowed = window.__tbConsent || {};
+                  if (allowed.analytics && typeof gtag !== 'undefined') {
                     gtag('event', 'button_click', {
                       'event_category': 'Button',
                       'event_label': buttonText,
@@ -221,7 +186,7 @@ export default function RootLayout({
                       'button_href': buttonHref
                     });
                   }
-                  if (typeof fbq !== 'undefined') {
+                  if (allowed.marketing && typeof fbq !== 'undefined') {
                     fbq('trackCustom', 'ButtonClick', {
                       button_text: buttonText,
                       button_id: buttonId,

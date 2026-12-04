@@ -20,6 +20,7 @@ export default function Navbar() {
       { label: "Clientes", href: "#clientes" },
       { label: "Tu Local Digital", href: "#tu-local-digital" },
       { label: "Turbi", href: "/turbi" },
+      { label: "Apps", href: "/apps" },
       { label: "Agendar Reunión", href: "/agenda" },
     ],
     []

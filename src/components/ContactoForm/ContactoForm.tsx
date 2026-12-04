@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import styles from './ContactoForm.module.css';
+import { hasConsent } from '@/lib/consent';
 
 const WHATSAPP = '573007543238';
 
@@ -51,12 +52,17 @@ export default function ContactoForm() {
             window.open(url, '_blank', 'noopener,noreferrer');
             setWaUrl(url);
 
-            // Client-side Facebook Pixel tracking
-            if (typeof window !== 'undefined' && (window as any).fbq) {
+            // Client-side Facebook Pixel tracking.
+            // Solo si el visitante aceptó las cookies de publicidad: sin ese permiso no se envía
+            // nada a Meta, ni desde el navegador ni desde el servidor (/api/capi).
+            const fbq = typeof window !== 'undefined'
+                ? (window as Window & { fbq?: (...args: unknown[]) => void }).fbq
+                : undefined;
+            if (fbq && hasConsent('marketing')) {
                 // Generate unique event ID for deduplication
                 const eventId = `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
-                (window as any).fbq('track', 'Lead', {
+                fbq('track', 'Lead', {
                     content_name: 'Contact Form',
                     content_category: 'Web Form',
                     value: 0,

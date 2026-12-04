@@ -1,0 +1,506 @@
+/* Página de apps (/apps): lo propio de esta página. La base (tipografía, botones, entradas) está
+   en cine.css y las secciones comunes (listas, preguntas, cierre) se toman de turbi.css.
+   Misma regla de estilo: superficies planas con borde fino, un solo acento, nada que brille. */
+
+.cine .ap-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* =====================================================================
+   Portada: la foto y, dentro del celular de la foto, la app del visitante
+   ===================================================================== */
+.cine .ap-hero { overflow: hidden; isolation: isolate; }
+.cine .ap-hero .scene__in { pointer-events: none; }
+.cine .ap-hero .col { display: flex; flex-direction: column; align-items: flex-start; }
+.cine .ap-hero .col > * { pointer-events: auto; }
+/* El título va en tres líneas fijas y se achica en ventanas bajas: el campo del nombre tiene que verse sin bajar. */
+.cine .ap-hero .title--xl { font-size: clamp(2rem, min(3.5vw, 7.4svh), 3.3rem); white-space: nowrap; }
+.cine .ap-hero .lede { max-width: 33rem; }
+.cine .ap-hero .ap-field { width: 100%; margin-top: 1.5rem; }
+.cine .ap-hero .tb-chips { margin-top: 1.25rem; }
+@media (min-width: 901px) and (max-height: 760px) {
+  .cine .ap-hero .scene__in { padding-block: calc(var(--top-h) + 1rem) 2rem; }
+  .cine .ap-hero .ap-field { margin-top: 1.15rem; }
+  .cine .ap-hero .actions { margin-top: 1.15rem; }
+  .cine .ap-hero .tb-chips { margin-top: 1rem; }
+}
+
+/* La foto cubre la portada entera, pegada a la derecha para que el celular nunca se corte. */
+.cine .ap-shot { position: absolute; inset: 0; z-index: -1; overflow: hidden; container-type: size; background: #08070a; }
+.cine .ap-shot__img {
+  position: absolute; top: 50%; right: 0;
+  width: max(100cqw, 100cqh * 2688 / 1520); aspect-ratio: 2688 / 1520;
+  translate: 0 -50%;
+}
+.cine .ap-shot__photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+/* La pantalla del celular de la foto. Medida sobre la imagen (2688 x 1520): la zona negra va de
+   x 1921 a 2325 y de y 299 a 1171; la pantalla queda 12 px adentro por cada lado. */
+.cine .ap-shot__screen {
+  position: absolute; left: 71.912%; top: 20.461%; width: 14.137%; height: 55.789%;
+  display: block; overflow: hidden; border-radius: 12.6% / 5.65%;
+  container-type: inline-size; background: #000; color: inherit; text-decoration: none;
+}
+.cine .ap-shot__screen:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 12.6% / 5.65%; }
+
+/* Sombra de lectura a la izquierda y fundido hacia el resto de la página abajo. */
+.cine .ap-shot__shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8, 7, 10, 0.9) 0%, rgba(8, 7, 10, 0.76) 28%, rgba(8, 7, 10, 0.25) 48%, rgba(8, 7, 10, 0) 58%),
+    linear-gradient(180deg, rgba(8, 7, 10, 0.6) 0%, rgba(8, 7, 10, 0) 20%, rgba(8, 7, 10, 0) 78%, #0e0c10 100%);
+}
+
+/* En la foto el celular se ve pequeño: la notificación va con letra más grande para que se lea. */
+.cine .ap-shot .ap-note__top { font-size: calc(19 * var(--u)); }
+.cine .ap-shot .ap-note__top span { font-size: calc(15 * var(--u)); }
+.cine .ap-shot .ap-note__msg { font-size: calc(17.5 * var(--u)); }
+
+/* =====================================================================
+   Controles: nombre, tipo de negocio, color
+   ===================================================================== */
+.cine .ap-field { max-width: 26rem; }
+.cine .ap-field label, .cine .ap-choice legend {
+  display: block; margin-bottom: 0.5rem; padding: 0;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2);
+}
+.cine .ap-field input {
+  width: 100%; min-height: 56px; padding: 0 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.36); border-radius: 14px; background: rgba(14, 12, 16, 0.78);
+  font: inherit; font-size: 1.15rem; font-weight: 600; color: #fff;
+  transition: border-color 160ms ease;
+}
+.cine .ap-field input::placeholder { font-weight: 400; color: rgba(255, 255, 255, 0.46); }
+.cine .ap-field input:focus-visible { outline: 1px solid #fff; outline-offset: 0; border-color: #fff; border-radius: 14px; }
+.cine .ap-field__note { margin-top: 0.5rem; font-size: 0.875rem; color: var(--fg-2); }
+
+.cine .ap-choice { min-width: 0; margin: 0; padding: 0; border: 0; }
+.cine .ap-choice__row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cine .ap-kind {
+  min-height: 44px; padding: 0 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: transparent;
+  font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--fg); cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.cine .ap-kind[aria-pressed="true"] { border-color: var(--mag); background: var(--mag); color: #fff; }
+.cine .ap-choice__note { margin-top: 0.55rem; font-size: 0.875rem; color: var(--fg-2); }
+.cine .ap-swatch {
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.34); border-radius: 50%; background: var(--sw); cursor: pointer;
+}
+.cine .ap-swatch[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: 3px; }
+.cine .ap-swatch:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 50%; }
+@media (hover: hover) and (pointer: fine) {
+  .cine .ap-kind:not([aria-pressed="true"]):hover { border-color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.06); }
+  .cine .ap-swatch:hover { border-color: #fff; }
+}
+
+/* =====================================================================
+   Demo: controles a un lado, celular al otro
+   ===================================================================== */
+.cine .ap-demo {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: 2.5rem clamp(2rem, 7vw, 7rem);
+}
+.cine .ap-controls { display: grid; gap: 1.35rem; max-width: 37rem; margin-top: 2rem; }
+.cine .ap-controls .ap-field { max-width: 26rem; }
+.cine .ap-controls .actions { margin-top: 0.25rem; }
+.cine .ap-demo__phone { display: grid; justify-items: center; gap: 0.9rem; }
+.cine .ap-demo__phone .tb-fine { margin-top: 0; max-width: 20rem; text-align: center; }
+
+/* =====================================================================
+   Marco del teléfono (demo y recorrido)
+   ===================================================================== */
+.cine .ap-phone {
+  --phone-w: min(19.5rem, 40vh);
+  --phone-w: min(19.5rem, 40svh);
+  position: relative; flex: none; width: var(--phone-w); padding: calc(var(--phone-w) * 0.032);
+  border: 1px solid rgba(255, 255, 255, 0.24); border-radius: calc(var(--phone-w) * 0.165);
+  background: #0b0b0d; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+/* Botones laterales. */
+.cine .ap-phone::before, .cine .ap-phone::after { content: ""; position: absolute; width: 3px; background: #2b2b30; }
+.cine .ap-phone::before { left: -4px; top: 24%; height: 8%; border-radius: 2px 0 0 2px; }
+.cine .ap-phone::after { right: -4px; top: 30%; height: 12%; border-radius: 0 2px 2px 0; }
+.cine .ap-screen {
+  position: relative; overflow: hidden; aspect-ratio: 390 / 844; border-radius: calc(var(--phone-w) * 0.135);
+  container-type: inline-size; background: #000;
+}
+
+/* =====================================================================
+   Pantallas. Todo se mide en --u: una unidad = 1/390 del ancho de la pantalla,
+   así el mismo dibujo sirve en cualquier tamaño de celular.
+   ===================================================================== */
+.cine .ap-ui {
+  --u: calc(100cqw / 390);
+  --ink: #17161a; --ink-2: rgba(23, 22, 26, 0.62); --rule: rgba(23, 22, 26, 0.09);
+  position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden;
+  background: #f5f5f6; color: var(--ink);
+  font-size: calc(15 * var(--u)); line-height: 1.3; text-align: left;
+}
+.cine .ap-ui :where(p, ul, ol, li) { margin: 0; padding: 0; list-style: none; }
+.cine .ap-ui :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: calc(8 * var(--u)); }
+
+.cine .ap-status {
+  position: relative; z-index: 4; flex: none; display: flex; align-items: center; justify-content: space-between;
+  height: calc(54 * var(--u)); padding: calc(8 * var(--u)) calc(30 * var(--u)) 0;
+  font-size: calc(15.5 * var(--u)); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.cine .ap-status__island {
+  position: absolute; left: 50%; top: calc(12 * var(--u)); width: calc(112 * var(--u)); height: calc(32 * var(--u));
+  border-radius: 999px; background: #000; translate: -50% 0;
+}
+.cine .ap-status__icons { display: flex; align-items: center; gap: calc(5 * var(--u)); }
+.cine .ap-status__icons svg { width: calc(17 * var(--u)); height: calc(17 * var(--u)); stroke-width: 2.4; }
+
+.cine .ap-homebar {
+  position: absolute; left: 50%; bottom: calc(8 * var(--u)); z-index: 5; width: calc(134 * var(--u)); height: calc(5 * var(--u));
+  border-radius: 999px; background: rgba(255, 255, 255, 0.9); translate: -50% 0; pointer-events: none;
+}
+.cine .ap-homebar--dark { background: rgba(23, 22, 26, 0.86); }
+
+/* Ícono del negocio: sus iniciales sobre su color. */
+.cine .ap-icon {
+  position: relative; flex: none; display: grid; place-items: center;
+  width: calc(44 * var(--u)); height: calc(44 * var(--u)); border-radius: 24%;
+  background: var(--app, #9E0060); color: #fff;
+  font-size: calc(17 * var(--u)); font-weight: 800; line-height: 1; letter-spacing: 0.01em;
+}
+
+/* Notificación */
+.cine .ap-note {
+  display: flex; align-items: flex-start; gap: calc(11 * var(--u)); padding: calc(13 * var(--u));
+  border-radius: calc(22 * var(--u)); background: rgba(246, 246, 248, 0.95); color: #17161a;
+  box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.28);
+}
+.cine .ap-note .ap-icon { width: calc(40 * var(--u)); height: calc(40 * var(--u)); font-size: calc(15 * var(--u)); }
+.cine .ap-note > div { flex: 1; min-width: 0; }
+.cine .ap-note__top { display: flex; align-items: baseline; justify-content: space-between; gap: calc(8 * var(--u)); font-size: calc(15 * var(--u)); }
+.cine .ap-note__top b { overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.cine .ap-note__top span { flex: none; font-size: calc(13 * var(--u)); color: rgba(23, 22, 26, 0.56); }
+.cine .ap-note__msg { margin-top: calc(2 * var(--u)); font-size: calc(15 * var(--u)); line-height: 1.3; color: rgba(23, 22, 26, 0.88); }
+.cine .ap-note--toast { position: absolute; z-index: 6; top: calc(50 * var(--u)); left: calc(10 * var(--u)); right: calc(10 * var(--u)); animation: ap-drop 320ms var(--ease-out) both; }
+
+/* ---------- Pantalla bloqueada y pantalla de inicio: fondo oscuro con el color del negocio ---------- */
+.cine .ap-lock, .cine .ap-spring {
+  background: #0b0a0d;
+  background: radial-gradient(130% 72% at 50% 0%, color-mix(in srgb, var(--app, #9E0060) 64%, #000) 0%, color-mix(in srgb, var(--app, #9E0060) 20%, #07070a) 56%, #07070a 100%);
+  color: #fff;
+}
+.cine .ap-lock__date { margin-top: calc(30 * var(--u)); text-align: center; font-size: calc(19 * var(--u)); font-weight: 500; color: rgba(255, 255, 255, 0.88); }
+.cine .ap-lock__date::first-letter { text-transform: uppercase; }
+.cine .ap-lock__time { text-align: center; font-size: calc(98 * var(--u)); font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.cine .ap-lock .ap-note { margin: auto calc(12 * var(--u)) calc(58 * var(--u)); }
+
+.cine .ap-spring__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(26 * var(--u)) calc(18 * var(--u)); padding: calc(28 * var(--u)) calc(26 * var(--u)) 0; }
+.cine .ap-spring__grid li { position: relative; display: flex; flex-direction: column; align-items: center; }
+.cine .ap-spring__grid li > span:not(.ap-icon), .cine .ap-spring__dock li {
+  width: calc(64 * var(--u)); height: calc(64 * var(--u)); border-radius: 24%; background: rgba(255, 255, 255, 0.15);
+}
+.cine .ap-spring__own .ap-icon { width: calc(64 * var(--u)); height: calc(64 * var(--u)); font-size: calc(24 * var(--u)); }
+.cine .ap-spring__own .ap-icon i {
+  position: absolute; top: calc(-7 * var(--u)); right: calc(-7 * var(--u)); display: grid; place-items: center;
+  min-width: calc(23 * var(--u)); height: calc(23 * var(--u)); border-radius: 999px; background: #e02a2f;
+  font-style: normal; font-size: calc(13 * var(--u)); font-weight: 700;
+}
+.cine .ap-spring__own em {
+  position: absolute; top: calc(70 * var(--u)); max-width: calc(96 * var(--u)); overflow: hidden;
+  font-style: normal; font-size: calc(12 * var(--u)); font-weight: 500; text-overflow: ellipsis; white-space: nowrap;
+}
+.cine .ap-spring__dock {
+  display: flex; justify-content: space-between; margin: auto calc(14 * var(--u)) calc(28 * var(--u)); padding: calc(14 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(34 * var(--u)); background: rgba(255, 255, 255, 0.13);
+}
+.cine .ap-ui .ap-spring__dock { margin: auto calc(14 * var(--u)) calc(28 * var(--u)); padding: calc(14 * var(--u)) calc(16 * var(--u)); }
+
+/* ---------- La app ---------- */
+.cine .ap-app { background: #f5f5f6; }
+
+/* Barra superior: ícono, nombre, ubicación y dos accesos */
+.cine .ap-bar { flex: none; display: flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(6 * var(--u)) calc(18 * var(--u)) calc(12 * var(--u)); }
+.cine .ap-bar .ap-icon { width: calc(40 * var(--u)); height: calc(40 * var(--u)); font-size: calc(15.5 * var(--u)); }
+.cine .ap-bar__id { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.cine .ap-bar__id b { overflow: hidden; font-size: calc(18 * var(--u)); font-weight: 800; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.cine .ap-bar__id span { display: flex; align-items: center; gap: calc(3 * var(--u)); font-size: calc(12.5 * var(--u)); color: var(--ink-2); }
+.cine .ap-bar__id svg { flex: none; width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
+.cine .ap-bar__act {
+  position: relative; flex: none; display: grid; place-items: center; width: calc(38 * var(--u)); height: calc(38 * var(--u));
+  border: 1px solid var(--rule); border-radius: 50%; background: #fff;
+}
+.cine .ap-bar__act svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+.cine .ap-bar__act--dot::after {
+  content: ""; position: absolute; top: calc(8 * var(--u)); right: calc(9 * var(--u)); width: calc(8 * var(--u)); height: calc(8 * var(--u));
+  border: calc(1.5 * var(--u)) solid #fff; border-radius: 50%; background: var(--app, #9E0060);
+}
+
+.cine .ap-app__body { flex: 1; min-height: 0; overflow: hidden; padding: 0 calc(18 * var(--u)) calc(12 * var(--u)); }
+/* En el celular que se puede tocar, el contenido se desplaza como en una app. */
+.cine .ap-app__body--scroll { overflow-y: auto; scrollbar-width: none; }
+.cine .ap-app__body--scroll::-webkit-scrollbar { display: none; }
+.cine .ap-app__body.has-bar { padding-bottom: calc(78 * var(--u)); }
+.cine .ap-app__label { margin: calc(16 * var(--u)) 0 calc(8 * var(--u)); font-size: calc(16 * var(--u)); font-weight: 800; line-height: 1.25; }
+
+/* Campaña: mitad color de la marca, mitad foto */
+.cine .ap-banner {
+  display: grid; grid-template-columns: 1.12fr 1fr; overflow: hidden; height: calc(128 * var(--u));
+  border-radius: calc(20 * var(--u)); background: var(--app, #9E0060); color: #fff;
+}
+.cine .ap-banner p { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 0 calc(8 * var(--u)) 0 calc(16 * var(--u)); }
+.cine .ap-banner span { font-size: calc(10.5 * var(--u)); font-weight: 700; letter-spacing: 0.1em; opacity: 0.86; }
+.cine .ap-banner b { margin-top: calc(4 * var(--u)); font-size: calc(20 * var(--u)); font-weight: 800; line-height: 1.12; text-wrap: balance; }
+.cine .ap-banner em { margin-top: calc(5 * var(--u)); font-style: normal; font-size: calc(12.5 * var(--u)); color: inherit; opacity: 0.92; }
+.cine .ap-ui img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+.cine .ap-chips { display: flex; gap: calc(7 * var(--u)); margin: calc(12 * var(--u)) calc(-18 * var(--u)) 0 0; overflow: hidden; }
+.cine .ap-chips li {
+  flex: none; padding: calc(7 * var(--u)) calc(13 * var(--u)); border: 1px solid var(--rule); border-radius: 999px; background: #fff;
+  font-size: calc(13 * var(--u)); font-weight: 600; white-space: nowrap;
+}
+.cine .ap-chips li.is-on { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+/* Catálogo. Toda la tarjeta se puede tocar; el círculo solo marca la acción. */
+.cine .ap-cat { display: grid; gap: calc(10 * var(--u)); }
+.cine .ap-cat li { position: relative; overflow: hidden; border: 1px solid var(--rule); border-radius: calc(16 * var(--u)); background: #fff; }
+.cine .ap-cat li.is-on { border-color: var(--app, #9E0060); }
+.cine .ap-cat__pic { display: grid; place-items: center; overflow: hidden; background: #ecebe8; }
+.cine .ap-cat p { display: flex; flex-direction: column; min-width: 0; }
+.cine .ap-cat p b { overflow: hidden; font-size: calc(14.5 * var(--u)); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.cine .ap-cat p span { overflow: hidden; font-size: calc(12 * var(--u)); color: var(--ink-2); text-overflow: ellipsis; white-space: nowrap; }
+.cine .ap-cat p em { margin-top: calc(4 * var(--u)); font-style: normal; font-size: calc(14.5 * var(--u)); font-weight: 800; color: inherit; font-variant-numeric: tabular-nums; }
+
+.cine .ap-cat--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cine .ap-cat--grid .ap-cat__pic { aspect-ratio: 1.36; }
+.cine .ap-cat--grid p { padding: calc(8 * var(--u)) calc(11 * var(--u)) calc(10 * var(--u)); }
+.cine .ap-cat--grid p span { margin-right: calc(36 * var(--u)); }
+
+.cine .ap-cat--rows li, .cine .ap-cat--big li { display: flex; align-items: center; gap: calc(12 * var(--u)); padding: calc(9 * var(--u)); }
+.cine .ap-cat--rows p, .cine .ap-cat--big p { flex: 1; padding-right: calc(42 * var(--u)); }
+.cine .ap-cat--rows .ap-cat__pic {
+  flex: none; width: calc(58 * var(--u)); height: calc(58 * var(--u)); border-radius: calc(13 * var(--u));
+  background: #f1eef0; background: color-mix(in srgb, var(--app, #9E0060) 10%, #fff); color: var(--app, #9E0060);
+}
+.cine .ap-cat--rows .ap-cat__pic svg { width: calc(27 * var(--u)); height: calc(27 * var(--u)); stroke-width: 1.7; }
+.cine .ap-cat--big .ap-cat__pic { flex: none; width: calc(112 * var(--u)); height: calc(96 * var(--u)); border-radius: calc(11 * var(--u)); }
+.cine .ap-cat--big p em { font-size: calc(13 * var(--u)); }
+
+.cine .ap-add { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; font: inherit; color: inherit; }
+.cine button.ap-add { cursor: pointer; }
+.cine .ap-add i {
+  position: absolute; right: calc(8 * var(--u)); bottom: calc(9 * var(--u)); display: grid; place-items: center;
+  width: calc(34 * var(--u)); height: calc(34 * var(--u)); border-radius: 50%; background: var(--ink); color: #fff;
+  font-style: normal; font-size: calc(14 * var(--u)); font-weight: 700; line-height: 1;
+}
+.cine .ap-add i.is-on { background: var(--app, #9E0060); }
+.cine .ap-add svg { width: calc(17 * var(--u)); height: calc(17 * var(--u)); stroke-width: 2.4; }
+.cine .ap-cat--rows .ap-add i, .cine .ap-cat--big .ap-add i { top: 50%; right: calc(10 * var(--u)); bottom: auto; translate: 0 -50%; }
+
+/* Barra del pedido: flota sobre las pestañas */
+.cine .ap-cartbar {
+  position: absolute; left: calc(14 * var(--u)); right: calc(14 * var(--u)); bottom: calc(92 * var(--u)); z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: calc(10 * var(--u));
+  height: calc(54 * var(--u)); padding: 0 calc(22 * var(--u));
+  border: 0; border-radius: 999px; background: var(--app, #9E0060); box-shadow: 0 calc(10 * var(--u)) calc(26 * var(--u)) rgba(0, 0, 0, 0.24);
+  font: inherit; font-size: calc(15 * var(--u)); font-weight: 700; color: #fff;
+}
+.cine button.ap-cartbar { cursor: pointer; animation: ap-rise 220ms var(--ease-out) both; }
+.cine .ap-cartbar span { flex: none; }
+.cine .ap-cartbar b { overflow: hidden; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+
+.cine .ap-tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); padding: calc(6 * var(--u)) calc(10 * var(--u)) calc(24 * var(--u)); border-top: 1px solid var(--rule); background: #fff; }
+.cine .ap-tabs > * {
+  display: flex; flex-direction: column; align-items: center; gap: calc(3 * var(--u)); padding: calc(6 * var(--u)) 0;
+  border: 0; background: none; font: inherit; font-size: calc(11.5 * var(--u)); font-weight: 600; color: rgba(23, 22, 26, 0.5);
+}
+.cine .ap-tabs button { cursor: pointer; }
+.cine .ap-tabs .is-on { color: var(--app, #9E0060); }
+.cine .ap-tabs svg { width: calc(23 * var(--u)); height: calc(23 * var(--u)); }
+
+/* Botón dentro de la app */
+.cine .ap-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: calc(50 * var(--u)); padding: 0 calc(22 * var(--u));
+  border: 0; border-radius: 999px; background: var(--app, #9E0060);
+  font: inherit; font-size: calc(15 * var(--u)); font-weight: 700; color: #fff; cursor: pointer;
+}
+.cine .ap-btn--full { width: 100%; }
+.cine .ap-btn:disabled { background: rgba(23, 22, 26, 0.1); color: rgba(23, 22, 26, 0.55); cursor: default; }
+
+/* Hoja del pedido, de la cita o de la visita */
+.cine .ap-sheet { position: absolute; inset: 0; z-index: 3; display: flex; align-items: flex-end; background: rgba(10, 10, 12, 0.45); animation: ap-fade 200ms ease both; }
+.cine .ap-sheet__in {
+  width: 100%; max-height: 92%; overflow-y: auto; scrollbar-width: none; padding: calc(18 * var(--u)) calc(20 * var(--u)) calc(30 * var(--u));
+  border-radius: calc(26 * var(--u)) calc(26 * var(--u)) 0 0; background: #fff; animation: ap-rise 260ms var(--ease-out) both;
+}
+.cine .ap-sheet__in::-webkit-scrollbar { display: none; }
+.cine .ap-sheet__head { display: flex; align-items: center; justify-content: space-between; font-size: calc(19 * var(--u)); font-weight: 800; }
+.cine .ap-sheet__head button { display: grid; place-items: center; width: calc(36 * var(--u)); height: calc(36 * var(--u)); padding: 0; border: 0; border-radius: 50%; background: rgba(23, 22, 26, 0.07); color: inherit; cursor: pointer; }
+.cine .ap-sheet__head svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+.cine .ap-lines { margin-top: calc(6 * var(--u)); }
+.cine .ap-lines li { display: flex; align-items: center; gap: calc(11 * var(--u)); padding: calc(10 * var(--u)) 0; border-bottom: 1px solid var(--rule); }
+.cine .ap-lines__pic { flex: none; overflow: hidden; width: calc(46 * var(--u)); height: calc(46 * var(--u)); border-radius: calc(10 * var(--u)); background: #ecebe8; }
+.cine .ap-lines p { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.cine .ap-lines p b { overflow: hidden; font-size: calc(15 * var(--u)); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.cine .ap-lines p span { font-size: calc(13 * var(--u)); color: var(--ink-2); }
+.cine .ap-qty { flex: none; display: flex; align-items: center; gap: calc(11 * var(--u)); font-size: calc(15 * var(--u)); font-weight: 700; font-variant-numeric: tabular-nums; }
+.cine .ap-qty button { display: grid; place-items: center; width: calc(32 * var(--u)); height: calc(32 * var(--u)); padding: 0; border: 1px solid rgba(23, 22, 26, 0.18); border-radius: 50%; background: #fff; color: inherit; cursor: pointer; }
+.cine .ap-qty svg { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+.cine .ap-sheet__label { margin-top: calc(14 * var(--u)); font-size: calc(13.5 * var(--u)); font-weight: 700; }
+.cine .ap-slots { display: grid; grid-template-columns: 1fr 1fr; gap: calc(8 * var(--u)); margin-top: calc(8 * var(--u)); }
+.cine .ap-slots button { padding: calc(11 * var(--u)) calc(6 * var(--u)); border: 1px solid rgba(23, 22, 26, 0.18); border-radius: calc(12 * var(--u)); background: #fff; font: inherit; font-size: calc(13.5 * var(--u)); font-weight: 600; color: inherit; cursor: pointer; }
+.cine .ap-slots button[aria-pressed="true"] { border-color: var(--app, #9E0060); background: var(--app, #9E0060); color: #fff; }
+.cine .ap-seg { display: grid; grid-template-columns: 1fr 1fr; margin-top: calc(14 * var(--u)); padding: calc(4 * var(--u)); border-radius: calc(14 * var(--u)); background: rgba(23, 22, 26, 0.07); }
+.cine .ap-seg button { padding: calc(10 * var(--u)) calc(4 * var(--u)); border: 0; border-radius: calc(11 * var(--u)); background: none; font: inherit; font-size: calc(13.5 * var(--u)); font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.cine .ap-seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, 0.14); }
+.cine .ap-paywith { display: flex; align-items: center; gap: calc(9 * var(--u)); margin-top: calc(12 * var(--u)); padding: calc(12 * var(--u)) calc(14 * var(--u)); border: 1px solid var(--rule); border-radius: calc(14 * var(--u)); font-size: calc(13.5 * var(--u)); font-weight: 600; }
+.cine .ap-paywith svg { flex: none; width: calc(19 * var(--u)); height: calc(19 * var(--u)); }
+.cine .ap-sheet__total { display: flex; justify-content: space-between; margin-top: calc(14 * var(--u)); font-size: calc(16 * var(--u)); }
+.cine .ap-sheet__total b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.cine .ap-sheet .ap-btn--full { margin-top: calc(14 * var(--u)); }
+
+/* Confirmación con el seguimiento */
+.cine .ap-done {
+  position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(8 * var(--u));
+  padding: calc(30 * var(--u)) calc(34 * var(--u)); background: #fff; text-align: center; animation: ap-fade 220ms ease both;
+}
+.cine .ap-done__ok { display: grid; place-items: center; width: calc(64 * var(--u)); height: calc(64 * var(--u)); margin-bottom: calc(8 * var(--u)); border-radius: 50%; background: var(--app, #9E0060); color: #fff; }
+.cine .ap-done__ok svg { width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
+.cine .ap-done b { font-size: calc(24 * var(--u)); font-weight: 800; line-height: 1.15; }
+.cine .ap-done p { max-width: 22em; font-size: calc(14.5 * var(--u)); color: var(--ink-2); text-wrap: balance; }
+.cine .ap-done p.ap-done__code { margin-top: calc(4 * var(--u)); padding: calc(7 * var(--u)) calc(13 * var(--u)); border-radius: 999px; background: rgba(23, 22, 26, 0.06); font-size: calc(12.5 * var(--u)); font-weight: 700; color: var(--ink); }
+.cine .ap-track { align-self: stretch; margin: calc(16 * var(--u)) calc(34 * var(--u)) calc(8 * var(--u)); text-align: left; }
+.cine .ap-track li { position: relative; padding: 0 0 calc(15 * var(--u)) calc(28 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.3; color: var(--ink-2); }
+.cine .ap-track li:last-child { padding-bottom: 0; }
+.cine .ap-track li::before {
+  content: ""; position: absolute; left: 0; top: calc(2 * var(--u)); box-sizing: border-box; width: calc(14 * var(--u)); height: calc(14 * var(--u));
+  border: calc(2 * var(--u)) solid rgba(23, 22, 26, 0.22); border-radius: 50%; background: #fff;
+}
+.cine .ap-track li:not(:last-child)::after { content: ""; position: absolute; left: calc(6.25 * var(--u)); top: calc(18 * var(--u)); bottom: 0; width: calc(1.5 * var(--u)); background: rgba(23, 22, 26, 0.16); }
+.cine .ap-track li.is-done { font-weight: 700; color: var(--ink); }
+.cine .ap-track li.is-done::before { border-color: var(--app, #9E0060); background: var(--app, #9E0060); }
+.cine .ap-track li.is-next { color: var(--ink); }
+.cine .ap-track li.is-next::before { border-color: var(--app, #9E0060); }
+.cine .ap-done .ap-btn { margin-top: calc(10 * var(--u)); }
+
+/* Beneficios, historial y panel */
+.cine .ap-card { margin-top: calc(4 * var(--u)); padding: calc(18 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--app, #9E0060); color: #fff; }
+.cine .ap-card__label { font-size: calc(11.5 * var(--u)); font-weight: 700; letter-spacing: 0.12em; opacity: 0.88; }
+.cine .ap-card__big { margin-top: calc(6 * var(--u)); font-size: calc(29 * var(--u)); font-weight: 800; line-height: 1.1; }
+.cine .ap-card__bar { display: block; overflow: hidden; height: calc(6 * var(--u)); margin-top: calc(13 * var(--u)); border-radius: 999px; background: rgba(255, 255, 255, 0.28); }
+.cine .ap-card__bar i { display: block; height: 100%; border-radius: inherit; background: #fff; }
+.cine .ap-card__text { margin-top: calc(10 * var(--u)); font-size: calc(13.5 * var(--u)); opacity: 0.94; }
+.cine .ap-card__code { display: flex; flex-direction: column; gap: calc(7 * var(--u)); margin-top: calc(14 * var(--u)); padding: calc(12 * var(--u)) calc(16 * var(--u)) calc(9 * var(--u)); border-radius: calc(12 * var(--u)); background: #fff; color: var(--ink); }
+.cine .ap-card__code i {
+  display: block; height: calc(34 * var(--u));
+  background: repeating-linear-gradient(90deg,
+    #17161a 0 calc(2 * var(--u)), transparent calc(2 * var(--u)) calc(5 * var(--u)),
+    #17161a calc(5 * var(--u)) calc(6 * var(--u)), transparent calc(6 * var(--u)) calc(9 * var(--u)),
+    #17161a calc(9 * var(--u)) calc(12 * var(--u)), transparent calc(12 * var(--u)) calc(14 * var(--u)),
+    #17161a calc(14 * var(--u)) calc(15 * var(--u)), transparent calc(15 * var(--u)) calc(19 * var(--u)));
+}
+.cine .ap-card__code span { font-size: calc(11.5 * var(--u)); font-weight: 600; text-align: center; color: var(--ink-2); }
+.cine .ap-rows { border-top: 1px solid var(--rule); }
+.cine .ap-rows li { display: flex; justify-content: space-between; gap: calc(10 * var(--u)); padding: calc(12 * var(--u)) 0; border-bottom: 1px solid var(--rule); font-size: calc(14.5 * var(--u)); }
+.cine .ap-rows b { font-weight: 600; }
+.cine .ap-rows span { color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+.cine .ap-last { display: flex; flex-wrap: wrap; align-items: center; gap: calc(12 * var(--u)); padding: calc(12 * var(--u)); border: 1px solid var(--rule); border-radius: calc(18 * var(--u)); background: #fff; }
+.cine .ap-last__pic { flex: none; overflow: hidden; width: calc(64 * var(--u)); height: calc(64 * var(--u)); border-radius: calc(12 * var(--u)); background: #ecebe8; }
+.cine .ap-last p { flex: 1; display: flex; flex-direction: column; gap: calc(2 * var(--u)); min-width: 0; }
+.cine .ap-last p b { font-size: calc(15 * var(--u)); font-weight: 700; line-height: 1.25; }
+.cine .ap-last p span { font-size: calc(12.5 * var(--u)); color: var(--ink-2); }
+.cine .ap-last .ap-btn { flex-basis: 100%; min-height: calc(46 * var(--u)); }
+
+.cine .ap-kpi { margin-top: calc(4 * var(--u)); padding: calc(18 * var(--u)); border-radius: calc(20 * var(--u)); background: #17161a; color: #fff; }
+.cine .ap-kpi p { font-size: calc(13 * var(--u)); opacity: 0.74; }
+.cine .ap-kpi b { display: block; margin-top: calc(2 * var(--u)); font-size: calc(34 * var(--u)); font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.cine .ap-kpi span { font-size: calc(13 * var(--u)); opacity: 0.84; }
+.cine .ap-bars { display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; gap: calc(8 * var(--u)); height: calc(132 * var(--u)); }
+.cine .ap-bars li { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: calc(5 * var(--u)); height: 100%; }
+.cine .ap-bars i { width: 100%; border-radius: calc(6 * var(--u)) calc(6 * var(--u)) 0 0; background: #dcdad6; background: color-mix(in srgb, var(--app, #9E0060) 26%, #fff); }
+.cine .ap-bars li.is-on i { background: var(--app, #9E0060); }
+.cine .ap-bars span { font-size: calc(11 * var(--u)); color: var(--ink-2); }
+
+@keyframes ap-fade { from { opacity: 0; } }
+@keyframes ap-rise { from { opacity: 0; transform: translateY(14%); } }
+@keyframes ap-drop { from { opacity: 0; transform: translateY(-110%); } }
+
+/* =====================================================================
+   Recorrido de una venta: celular fijo, pasos que pasan
+   ===================================================================== */
+.cine .ap-story {
+  --pw: min(18.5rem, 37vh);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0 clamp(2rem, 8vw, 8rem); margin-top: 1rem;
+}
+.cine .ap-story .ap-phone { --phone-w: var(--pw); }
+.cine .ap-story__stage { grid-column: 2; grid-row: 1; position: sticky; top: calc(50vh - var(--pw) * 1.1 + 1.75rem); padding-block: 1rem; }
+.cine .ap-story__screen { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 320ms ease, visibility 0s linear 320ms; }
+.cine .ap-story__screen.is-on { opacity: 1; visibility: visible; transition: opacity 320ms ease; }
+
+/* El espacio al final deja el celular quieto mientras se lee el último paso. */
+.cine .ap-steps { grid-column: 1; grid-row: 1; padding-bottom: max(0px, calc(var(--pw) * 1.07 + 4rem - 33vh)); }
+.cine .ap-steps > li { display: flex; flex-direction: column; justify-content: center; max-width: 31rem; min-height: 66vh; transition: opacity 300ms ease; }
+.cine .ap-story.is-live .ap-steps > li:not(.is-on) { opacity: 0.4; }
+.cine .ap-steps span { font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
+.cine .ap-steps h3 { margin-top: 0.5rem; font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 800; line-height: 1.12; text-wrap: balance; }
+.cine .ap-steps p { margin-top: 0.8rem; font-size: 1.05rem; color: var(--fg-2); text-wrap: pretty; }
+
+/* =====================================================================
+   Pauta + app
+   ===================================================================== */
+.cine .ap-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.cine .ap-vs > div { padding: clamp(1.25rem, 2.4vw, 2rem); border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, 0.04); }
+.cine .ap-vs > .ap-vs__yes { border-color: rgba(224, 33, 138, 0.45); background: rgba(158, 0, 96, 0.14); }
+.cine .ap-vs h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); }
+.cine .ap-vs__yes h3 { color: var(--fg); }
+.cine .ap-vs ul { margin-top: 1rem; border-bottom: 1px solid var(--line); }
+.cine .ap-vs li { padding-block: 0.85rem; border-top: 1px solid var(--line); font-size: 1.05rem; line-height: 1.4; text-wrap: pretty; }
+.cine .ap-vs__no li { color: var(--fg-2); }
+
+.cine .ap-six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* =====================================================================
+   Tablet y móvil
+   ===================================================================== */
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  /* Portada apilada: título, la foto recortada al celular, el campo del nombre y el resto. */
+  .cine .ap-hero { display: block; min-height: 0; }
+  .cine .ap-hero .scene__in { padding-block: calc(var(--top-h) + 0.75rem) 3rem; pointer-events: auto; }
+  .cine .ap-hero .col { max-width: none; align-items: stretch; }
+  .cine .ap-hero .title--xl { font-size: clamp(1.5rem, 7.6vw, 2.7rem); white-space: normal; }
+  .cine .ap-hero .lede { max-width: none; }
+  .cine .ap-hero .col > * { order: 5; }
+  .cine .ap-hero .col > .eyebrow, .cine .ap-hero .col > .title { order: 1; }
+  .cine .ap-hero .col > .ap-shot { order: 2; }
+  .cine .ap-hero .col > .ap-field { order: 3; max-width: none; margin-top: 1rem; }
+
+  /* Recorte de la foto: x de 1570 a 2440, y de 270 a 1200 (el celular, la mano y media cabeza). */
+  .cine .ap-shot { position: relative; inset: auto; z-index: 0; aspect-ratio: 870 / 930; margin: 1.25rem calc(-1 * var(--pad)) 0; container-type: inline-size; }
+  .cine .ap-shot__img { top: -31.03cqw; right: auto; left: -180.46cqw; width: 308.97cqw; translate: none; }
+  .cine .ap-shot__shade { background: linear-gradient(180deg, #0e0c10 0%, rgba(14, 12, 16, 0) 14%, rgba(14, 12, 16, 0) 82%, #0e0c10 100%); }
+  .cine .ap-shot .ap-note__top { font-size: calc(24 * var(--u)); }
+  .cine .ap-shot .ap-note__top span { font-size: calc(18 * var(--u)); }
+  .cine .ap-shot .ap-note__msg { font-size: calc(21 * var(--u)); }
+  .cine .ap-shot .ap-note { padding: calc(15 * var(--u)); }
+  .cine .ap-shot .ap-note .ap-icon { width: calc(48 * var(--u)); height: calc(48 * var(--u)); font-size: calc(18 * var(--u)); }
+
+  /* Demo: título, celular y debajo los controles, para que el celular se vea al cambiar tipo y color. */
+  .cine .ap-demo { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .cine .ap-demo__copy { display: contents; }
+  .cine .ap-demo__phone { order: 2; margin-top: 2rem; }
+  .cine .ap-controls { order: 3; max-width: none; margin-top: 2rem; }
+  .cine .ap-controls .ap-field { max-width: none; }
+  .cine .ap-phone { --phone-w: min(18rem, 78vw); }
+
+  /* Recorrido: el celular se queda arriba y los pasos pasan por debajo. */
+  .cine .ap-story { --pw: min(10.5rem, 22vh); display: block; }
+  .cine .ap-story .ap-phone { --phone-w: var(--pw); }
+  .cine .ap-story__stage {
+    top: 3.75rem; z-index: 2; display: grid; justify-items: center;
+    margin-inline: calc(-1 * var(--pad)); padding-block: 0.9rem 0.75rem;
+    background: #0e0c10; border-bottom: 1px solid var(--line);
+  }
+  .cine .ap-steps { padding-bottom: 0; }
+  .cine .ap-steps > li { justify-content: flex-start; max-width: none; min-height: 44vh; padding-top: 1.5rem; }
+
+  .cine .ap-vs, .cine .ap-six { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cine .ap-story__screen { transition: none; }
+}

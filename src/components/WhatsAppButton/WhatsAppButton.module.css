@@ -33,4 +33,14 @@
         right: 20px;
         font-size: 24px;
     }
+
+    /* El aviso de cookies ocupa el borde inferior: el botón se pone encima para no quedar tapado
+       (CookieConsent publica su alto en --cookie-h). Con las opciones desplegadas, se esconde. */
+    :global(html[data-cookies-open]) .floatBtn {
+        bottom: calc(var(--cookie-h, 0px) + 24px + env(safe-area-inset-bottom, 0px));
+    }
+
+    :global(html[data-cookies-open="panel"]) .floatBtn {
+        display: none;
+    }
 }

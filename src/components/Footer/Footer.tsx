@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Instagram, Facebook } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import { openCookiePreferences } from '@/lib/consent';
 
 export default function Footer() {
     const pathname = usePathname();
@@ -61,10 +62,17 @@ export default function Footer() {
 
                 <div className={styles.copyright}>
                     &copy; {new Date().getFullYear()} Turbo Brand. Todos los derechos reservados.
-                    <div style={{ display: 'flex', gap: '15px', justifyContent: 'center', marginTop: '10px' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 15px', justifyContent: 'center', marginTop: '10px' }}>
                         <Link href="/politicas" className={styles.adminLink}>
                             Políticas y Términos
                         </Link>
+                        <button
+                            type="button"
+                            className={`${styles.adminLink} ${styles.linkButton}`}
+                            onClick={openCookiePreferences}
+                        >
+                            Preferencias de cookies
+                        </button>
                     </div>
                 </div>
             </div>

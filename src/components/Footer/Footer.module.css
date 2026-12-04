@@ -175,7 +175,19 @@
 .adminLink:hover {
     background: rgba(158, 0, 96, 0.2);
     border-color: rgba(158, 0, 96, 0.4);
-    color: #9E0060;
+    color: #ffffff;
+}
+
+/* El mismo enlace cuando es un botón ("Preferencias de cookies"). */
+.linkButton {
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+}
+
+.linkButton:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
 }
 
 @media (max-width: 768px) {

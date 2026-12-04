@@ -76,7 +76,10 @@ export default function TurbiStory() {
                             <div className={styles.figure}>
                                 <Image src={c.src} alt={c.alt} width={c.width} height={c.height} sizes="(max-width: 900px) 62vw, 420px" />
                             </div>
-                            <p className={styles.count} aria-hidden="true">{num(i + 1)} — {num(TOTAL)}</p>
+                            {/* En el primer capítulo el contador espera a que el personaje ya haya asomado. */}
+                            <div className={i === 0 ? styles.countLate : undefined}>
+                                <p className={styles.count} aria-hidden="true">{num(i + 1)} — {num(TOTAL)}</p>
+                            </div>
                         </div>
                     </article>
                 );

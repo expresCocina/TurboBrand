@@ -74,7 +74,7 @@ Correo de contacto: turbobrandcol@gmail.com`
             },
             {
                 subtitle: "7. Cookies y herramientas de análisis",
-                text: "El sitio puede usar cookies para mejorar la experiencia de usuario y analizar el tráfico. Usted puede gestionar sus preferencias de cookies desde su navegador."
+                text: "El sitio usa cookies de terceros (Google Analytics y Meta) para analizar el tráfico y medir el resultado de sus campañas publicitarias. Estas cookies solo se activan si usted las autoriza en el aviso de cookies. Puede cambiar o retirar su autorización en cualquier momento desde el enlace «Preferencias de cookies» al final de la página, o gestionarlas desde su navegador."
             }
         ]
     },
