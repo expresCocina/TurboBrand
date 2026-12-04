@@ -1,7 +1,12 @@
 // Prueba de configuración de Resend
-import { resend, isResendConfigured, sendEmail } from '@/lib/resend';
+import { isResendConfigured, sendEmail } from '@/lib/resend';
+import { requireAdmin } from '@/lib/adminAuth';
 
-export async function GET() {
+export async function GET(req: Request) {
+    // Envía un correo en cada llamada: solo con sesión del panel.
+    const denied = await requireAdmin(req);
+    if (denied) return denied;
+
     try {
         // Verificar si Resend está configurado
         if (!isResendConfigured()) {
@@ -38,12 +43,12 @@ export async function GET() {
             message: 'Email de prueba enviado correctamente',
             result,
         });
-    } catch (error: any) {
+    } catch (error) {
         console.error('Error en prueba de Resend:', error);
         return Response.json(
             {
                 error: 'Error al enviar email de prueba',
-                details: error.message
+                details: error instanceof Error ? error.message : String(error)
             },
             { status: 500 }
         );

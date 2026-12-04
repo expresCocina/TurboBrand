@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { adminFetch } from '@/lib/adminFetch';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import styles from './page.module.css';
 
@@ -70,7 +71,7 @@ function AdminZonesPage() {
         const newStatus = currentStatus === 'available' ? 'occupied' : 'available';
 
         try {
-            const response = await fetch(`/api/zones/${zoneId}`, {
+            const response = await adminFetch(`/api/zones/${zoneId}`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status: newStatus })
@@ -81,6 +82,8 @@ function AdminZonesPage() {
             if (data.success) {
                 loadZones(); // Recargar zonas
                 alert(`Zona ${newStatus === 'available' ? 'liberada' : 'ocupada'} exitosamente`);
+            } else {
+                alert(response.status === 401 ? 'Tu sesión venció. Vuelve a iniciar sesión.' : `Error: ${data.error}`);
             }
         } catch (error) {
             console.error('Error updating zone:', error);
@@ -92,7 +95,7 @@ function AdminZonesPage() {
         if (!confirm(`¿Estás seguro de eliminar "${zoneName}"?`)) return;
 
         try {
-            const response = await fetch(`/api/zones/${zoneId}`, {
+            const response = await adminFetch(`/api/zones/${zoneId}`, {
                 method: 'DELETE'
             });
 
@@ -101,6 +104,8 @@ function AdminZonesPage() {
             if (data.success) {
                 loadZones();
                 alert('Zona eliminada exitosamente');
+            } else {
+                alert(response.status === 401 ? 'Tu sesión venció. Vuelve a iniciar sesión.' : `Error: ${data.error}`);
             }
         } catch (error) {
             console.error('Error deleting zone:', error);
@@ -117,7 +122,7 @@ function AdminZonesPage() {
         try {
             const coordinates = JSON.parse(newZone.coordinates);
 
-            const response = await fetch('/api/zones', {
+            const response = await adminFetch('/api/zones', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -301,7 +306,7 @@ function AdminZonesPage() {
 
             {/* Info */}
             <div className={styles.info}>
-                <p>💡 <strong>Tip:</strong> Puedes agregar zonas con el botón "Agregar Zona"</p>
+                <p>💡 <strong>Tip:</strong> Puedes agregar zonas con el botón «Agregar Zona»</p>
             </div>
 
             {/* Add Zone Modal */}

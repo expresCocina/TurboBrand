@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
+import { requireAdmin } from '@/lib/adminAuth';
 
 export interface Zone {
     id: string;
     name: string;
     type: 'comuna' | 'municipio';
     status: 'available' | 'occupied';
-    coordinates: any;
-    metadata?: any;
+    coordinates: unknown;
+    metadata?: unknown;
     created_at?: string;
     updated_at?: string;
 }
@@ -48,8 +49,11 @@ export async function GET() {
     }
 }
 
-// POST - Crear nueva zona
+// POST - Crear nueva zona (solo con sesión del panel)
 export async function POST(request: NextRequest) {
+    const denied = await requireAdmin(request);
+    if (denied) return denied;
+
     try {
         const newZone: Zone = await request.json();
 

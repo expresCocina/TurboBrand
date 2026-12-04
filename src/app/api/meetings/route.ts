@@ -5,6 +5,7 @@ import { google } from 'googleapis';
 import { getGoogleBusyIntervals, isSlotBusy } from '@/lib/googleCalendar';
 import { esc, formatDate, formatTime, requestEmail } from '@/lib/meetingEmails';
 import { SITE_URL, type Lang } from '@/lib/i18n';
+import { requireAdmin } from '@/lib/adminAuth';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -107,7 +108,9 @@ function ownerEmailHtml(data: {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, email, phone, meeting_type, message, date, time, scheduled_by = 'client' } = body;
+    const { name, email, phone, meeting_type, message, date, time } = body;
+    // Solo el panel (con sesión) puede marcar una reunión como agendada por el administrador.
+    const scheduled_by = body.scheduled_by === 'admin' && !(await requireAdmin(req)) ? 'admin' : 'client';
     // Idioma de la página desde la que se agendó (/agenda o /en/agenda): define el idioma del
     // correo que recibe la persona. No se guarda en la base de datos; viaja en el enlace de confirmar.
     const lang: Lang = body.lang === 'en' ? 'en' : 'es';
@@ -270,8 +273,12 @@ export async function POST(req: NextRequest) {
 }
 
 // ─── GET /api/meetings (para el panel admin) ─────────────────────────────────
+// Devuelve nombres, correos y teléfonos: solo con sesión del panel.
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
+
   try {
     const { data, error } = await supabaseAdmin
       .from('meetings')
@@ -293,6 +300,9 @@ export async function GET() {
 // ─── DELETE /api/meetings ────────────────────────────────────────────────────
 
 export async function DELETE(req: NextRequest) {
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
+
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');

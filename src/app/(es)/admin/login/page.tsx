@@ -29,8 +29,8 @@ export default function LoginPage() {
             if (data.user) {
                 router.push('/admin/zones');
             }
-        } catch (error: any) {
-            setError(error.message || 'Error al iniciar sesión');
+        } catch (error) {
+            setError((error instanceof Error && error.message) || 'Error al iniciar sesión');
         } finally {
             setLoading(false);
         }

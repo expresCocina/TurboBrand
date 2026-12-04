@@ -2,7 +2,9 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { adminFetch } from '@/lib/adminFetch';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import styles from './page.module.css';
 
@@ -98,7 +100,12 @@ function AdminMeetingsPage() {
   const loadMeetings = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/meetings');
+      const res = await adminFetch('/api/meetings');
+      // Sesión vencida o ausente: de vuelta al inicio de sesión.
+      if (res.status === 401) {
+        router.push('/admin/login');
+        return;
+      }
       const data = await res.json();
       if (data.success) setMeetings(data.meetings || []);
     } catch (e) {
@@ -106,7 +113,7 @@ function AdminMeetingsPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     loadMeetings();
@@ -148,7 +155,7 @@ function AdminMeetingsPage() {
         time: form.time,
         scheduled_by: 'admin',
       };
-      const res = await fetch('/api/meetings', {
+      const res = await adminFetch('/api/meetings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -184,7 +191,7 @@ function AdminMeetingsPage() {
   const handleDelete = async (id: string, name: string) => {
     if (!confirm(`¿Estás seguro de que quieres BORRAR definitivamente la reunión de ${name}? Esta acción NO se puede deshacer.`)) return;
     try {
-      const res = await fetch(`/api/meetings?id=${id}`, { method: 'DELETE' });
+      const res = await adminFetch(`/api/meetings?id=${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Error en el servidor al intentar borrar.');
       await loadMeetings();
     } catch (e) {
@@ -229,7 +236,7 @@ function AdminMeetingsPage() {
           <button className={styles.addBtn} onClick={() => setShowForm(!showForm)}>
             {showForm ? '✖ Cerrar formulario' : '➕ Agendar reunión'}
           </button>
-          <a href="/admin/zones" className={styles.navLink}>🗺️ Zonas</a>
+          <Link href="/admin/zones" className={styles.navLink}>🗺️ Zonas</Link>
           <button className={styles.logoutBtn} onClick={handleLogout} title="Cerrar sesión">
             🚪 Salir
           </button>

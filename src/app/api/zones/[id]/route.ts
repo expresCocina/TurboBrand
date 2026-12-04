@@ -1,11 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
+import { requireAdmin } from '@/lib/adminAuth';
 
 // PATCH - Actualizar zona
 export async function PATCH(
     request: NextRequest,
     context: { params: Promise<{ id: string }> }
 ) {
+    // Cambiar o borrar zonas: solo con sesión del panel.
+    const denied = await requireAdmin(request);
+    if (denied) return denied;
+
     try {
         const { id } = await context.params;
         const updates = await request.json();
@@ -61,6 +66,10 @@ export async function DELETE(
     request: NextRequest,
     context: { params: Promise<{ id: string }> }
 ) {
+    // Cambiar o borrar zonas: solo con sesión del panel.
+    const denied = await requireAdmin(request);
+    if (denied) return denied;
+
     try {
         const { id } = await context.params;
 
